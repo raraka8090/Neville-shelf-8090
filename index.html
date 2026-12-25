@@ -179,6 +179,21 @@
     white-space: nowrap;
   }
   .m-seg:hover { color: #ffffff; }
+  .m-seg.m-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffe8b3;
+    border: 1px solid rgba(245, 211, 136, 0.28);
+    background: rgba(245, 211, 136, 0.06);
+  }
+  .m-seg.m-link:hover {
+    color: #160d06;
+    background: linear-gradient(135deg, #f7d88f, #48e5f7);
+    border-color: transparent;
+    box-shadow: 0 0 11px rgba(72, 229, 247, 0.38);
+  }
+
   .m-seg.active[data-music="mysterious"] {
     background: linear-gradient(135deg, #48e5f7, #1c88b0);
     color: #06141a;
@@ -650,22 +665,6 @@
   .music-group { flex-wrap: wrap; justify-content: center; }
   .m-seg.active[data-music="xmas"] { background: linear-gradient(135deg, #2f855a, #b83232); color: #fff6e0; box-shadow: 0 0 11px rgba(72, 187, 120, 0.45); }
   .m-seg.active[data-music="doog"] { background: linear-gradient(135deg, #a78bfa, #ec4899); color: #14061c; box-shadow: 0 0 12px rgba(236, 72, 153, 0.48); }
-  .m-seg.active[data-music="mystery_q"] { background: linear-gradient(135deg, #f7d88f, #48e5f7); color: #0b141c; box-shadow: 0 0 12px rgba(72, 229, 247, 0.5); }
-
-  .yt-dock {
-    position: fixed; right: 14px; bottom: 58px; z-index: 90; width: min(300px, calc(100vw - 28px));
-    background: linear-gradient(155deg, rgba(20, 14, 10, 0.97), rgba(10, 20, 34, 0.97));
-    border: 1.5px solid var(--cyan); border-radius: 12px; padding: 8px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.9), 0 0 22px rgba(72, 229, 247, 0.25); display: none;
-  }
-  .yt-dock.open { display: block; }
-  .yt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .yt-title { font-size: 11px; font-weight: 800; color: var(--brass-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .yt-close { appearance: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; width: 24px; height: 24px; border-radius: 999px; font-size: 15px; line-height: 1; cursor: pointer; flex-shrink: 0; }
-  .yt-frame-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
-  .yt-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .yt-fallback { display: block; margin-top: 5px; text-align: center; font-size: 10.5px; color: #9eeeff; text-decoration: none; }
-  .yt-fallback:hover { text-decoration: underline; }
 
   .vault-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
   .v-tab { appearance: none; border: 1px solid rgba(214, 164, 78, 0.42); background: rgba(14, 18, 28, 0.9); color: #e6dac4; font-size: 12px; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
@@ -712,23 +711,6 @@
   @keyframes dogBounce {
     from { transform: translateY(0) rotate(-6deg) scale(1); }
     to { transform: translateY(-2.5px) rotate(6deg) scale(1.14); }
-  }
-  .yt-open-btn {
-    display: block; margin-top: 6px; padding: 7px 10px; border-radius: 8px;
-    background: linear-gradient(135deg, #f5d388, #c68e32); color: #160d06;
-    font-size: 11.5px; font-weight: 800; text-align: center; text-decoration: none;
-  }
-  .yt-open-btn:hover { filter: brightness(1.08); }
-  .yt-rick-banner {
-    padding: 12px 10px; text-align: center; border-radius: 8px;
-    background: linear-gradient(135deg, rgba(64, 24, 58, 0.92), rgba(16, 42, 68, 0.92));
-    border: 1px solid rgba(244, 114, 182, 0.55);
-    color: #ffe8a3; font-size: 12.5px; font-weight: 800; line-height: 1.35;
-  }
-  .m-seg.active[data-music="mystery_q2"] {
-    background: linear-gradient(135deg, #f472b6, #fbbf24);
-    color: #1c0814;
-    box-shadow: 0 0 12px rgba(244, 114, 182, 0.48);
   }
 
   .fb-btn {
@@ -973,8 +955,8 @@
         <button class="m-seg" type="button" data-music="epic" title="Upbeat Epic Adventure Music">&#9889; Epic</button>
         <button class="m-seg" type="button" data-music="xmas" title="Cozy Holiday Music">&#127876; Xmas</button>
         <button class="m-seg dog-btn" type="button" data-music="doog" title="Taco — doog doog doog" aria-label="Taco: doog doog doog"><svg class="dog-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 24.5 Q16 21.8 26.5 24.5 L25.2 29.8 Q16 31.2 6.8 29.8 Z" fill="#c39557" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M8 26.6 Q16 25.1 24 26.6" fill="none" stroke="#8f6331" stroke-width="0.9" stroke-dasharray="2.1 1.6" stroke-linecap="round"/><path d="M7.6 10.6 C4.4 11.4 2.7 15.6 4.0 19.6 C4.8 21.8 7.5 21.6 9.0 19.3 C10.0 17.7 9.9 13.0 7.6 10.6 Z" fill="#d49b5a" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M24.4 10.6 C27.6 11.4 29.3 15.6 28.0 19.6 C27.2 21.8 24.5 21.6 23.0 19.3 C22.0 17.7 22.1 13.0 24.4 10.6 Z" fill="#d49b5a" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.8 13.2 C5.4 14.2 5.0 16.8 5.6 18.8" fill="none" stroke="#edd0a0" stroke-width="1.3" stroke-linecap="round"/><path d="M25.2 13.2 C26.6 14.2 27.0 16.8 26.4 18.8" fill="none" stroke="#edd0a0" stroke-width="1.3" stroke-linecap="round"/><path d="M8.0 13.8 C7.3 9.2 10.2 5.6 13.4 5.2 C14.9 4.2 17.1 4.2 18.6 5.2 C21.8 5.6 24.7 9.2 24.0 13.8 C24.7 17.6 22.5 22.2 16 22.5 C9.5 22.2 7.3 17.6 8.0 13.8 Z" fill="#f5e2c1" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M12.2 7.4 Q16 5.8 19.8 7.4" fill="none" stroke="#fff7e9" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="16" cy="17.7" rx="5.6" ry="3.9" fill="#fff6e6"/><circle cx="12.2" cy="13.5" r="1.9" fill="#1b1008"/><circle cx="19.8" cy="13.5" r="1.9" fill="#1b1008"/><circle cx="11.6" cy="12.9" r="0.62" fill="#ffffff"/><circle cx="19.2" cy="12.9" r="0.62" fill="#ffffff"/><path d="M14.1 16.0 C14.1 15.1 17.9 15.1 17.9 16.0 C17.9 17.2 16.8 17.9 16.0 17.9 C15.2 17.9 14.1 17.2 14.1 16.0 Z" fill="#1d1108"/><ellipse cx="15.3" cy="15.7" rx="0.7" ry="0.32" fill="#5e4330"/><path d="M16 17.8 L16 19.3" stroke="#472b14" stroke-width="1.15" stroke-linecap="round"/><path d="M13.2 18.8 Q14.6 20.5 16 19.3 Q17.4 20.5 18.8 18.8" fill="none" stroke="#472b14" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="10.4" cy="23.6" rx="3.0" ry="2.2" fill="#f5e2c1" stroke="#472b14" stroke-width="1.15"/><ellipse cx="21.6" cy="23.6" rx="3.0" ry="2.2" fill="#f5e2c1" stroke="#472b14" stroke-width="1.15"/><path d="M9.6 24.4 L9.6 23.2 M11.2 24.4 L11.2 23.2 M20.8 24.4 L20.8 23.2 M22.4 24.4 L22.4 23.2" stroke="#b98a52" stroke-width="0.9" stroke-linecap="round"/></svg></button>
-        <button class="m-seg" type="button" data-music="mystery_q" title="Mystery Track">?</button>
-        <button class="m-seg" type="button" data-music="mystery_q2" title="Mystery Track">??</button>
+        <a class="m-seg m-link" id="freeCakeLink" href="https://www.youtube.com/watch?v=86RKEKEXsXE" target="_blank" rel="noopener noreferrer">Free Cake</a>
+        <a class="m-seg m-link" id="customerLink" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">Another Satisfied Customer</a>
         <button class="m-seg" type="button" data-music="silent" title="Silent / Bedtime Quiet">&#128263; Silent</button>
       </div>
     </div>
@@ -1211,14 +1193,6 @@
   </div>
 </div>
 
-<div class="yt-dock" id="ytDock" aria-label="Mystery Music Player">
-  <div class="yt-head">
-    <div class="yt-title">&#127925; Lovebomber Baby — Gagni Porwal</div>
-    <button class="yt-close" id="ytClose" type="button" aria-label="Close music player">&times;</button>
-  </div>
-  <div class="yt-frame-wrap" id="ytFrameWrap"></div>
-  <a class="yt-open-btn" id="ytOpenBtn" href="https://www.youtube.com/watch?v=86RKEKEXsXE" target="_blank" rel="noopener noreferrer">Play on YouTube &#8599;</a>
-</div>
 
 <!-- Suggest an Update / Feedback Modal (localStorage only — no personal email in public repo) -->
 <div class="modal-bg" id="fbBg" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
@@ -1261,7 +1235,7 @@
   const PROFILES = ["Finn", "Duncan", "Poorva", "Matt"];
   const BOOK_ORDER = ["b1","b2","b3","b4","b5","b6","b7","b8"];
 
-  const MUSIC_MODES = ["mysterious", "epic", "xmas", "doog", "mystery_q", "mystery_q2", "silent"];
+  const MUSIC_MODES = ["mysterious", "epic", "xmas", "doog", "silent"];
   function loadState() {
     const def = {
       profile: "Finn",
@@ -1351,9 +1325,6 @@
   const vaultBg = document.getElementById("vaultBg");
   const closeVault = document.getElementById("closeVault");
   const lightningFlash = document.getElementById("lightningFlash");
-  const ytDock = document.getElementById("ytDock");
-  const ytFrameWrap = document.getElementById("ytFrameWrap");
-  const ytClose = document.getElementById("ytClose");
   const trophyBtn = document.getElementById("trophyBtn");
   const mTrophyBtn = document.getElementById("mTrophyBtn");
   const trophyBg = document.getElementById("trophyBg");
@@ -1417,20 +1388,18 @@
     setTimeout(() => { confettiLayer.innerHTML = ""; }, 3100);
   }
 
-  // ---- 6-Mode Sound Engine (Mysterious | Epic | Xmas | doog doog doog | ? YT | Silent) ----
+  // ---- 5-Mode Web Audio Sound Engine (Mysterious | Epic | Xmas | Taco doog | Silent) ----
   let audioCtx = null;
   let masterGain = null;
   let mysGain = null;
   let epicGain = null;
   let xmasGain = null;
   let doogGain = null;
-  let rickGain = null;
   let noiseBuf = null;
   let mysStarted = false;
   let epicTimer = null;
   let xmasTimer = null;
   let doogTimer = null;
-  let rickTimer = null;
   let activeMusicRunning = false;
 
   const MYS_SCALE = [293.66, 349.23, 440.00, 523.25, 659.25, 392.00, 466.16, 587.33];
@@ -1470,13 +1439,12 @@
       if (!AC) return null;
       audioCtx = new AC();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = (state.musicMode === "silent" || state.musicMode === "mystery_q") ? 0.0001 : 0.24;
+      masterGain.gain.value = (state.musicMode === "silent") ? 0.0001 : 0.24;
       masterGain.connect(audioCtx.destination);
       mysGain = audioCtx.createGain(); mysGain.gain.value = 0.0001; mysGain.connect(masterGain);
       epicGain = audioCtx.createGain(); epicGain.gain.value = 0.0001; epicGain.connect(masterGain);
       xmasGain = audioCtx.createGain(); xmasGain.gain.value = 0.0001; xmasGain.connect(masterGain);
       doogGain = audioCtx.createGain(); doogGain.gain.value = 0.0001; doogGain.connect(masterGain);
-      rickGain = audioCtx.createGain(); rickGain.gain.value = 0.0001; rickGain.connect(masterGain);
       const len = audioCtx.sampleRate * 0.2;
       noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const data = noiseBuf.getChannelData(0);
@@ -1631,72 +1599,6 @@
     doogTimer = setInterval(playDoogStep, 230);
   }
 
-  // ---- Instant Pure Web Audio API 80s Synth-Pop Rickroll Hook ('??') ----
-  // Classic bright chorus groove (~114 BPM, ~132 ms per 16th/8th step feel)
-  const RICK_MELODY = [
-    // "Ne-ver gon-na give you up"
-    [293.66,1],[329.63,1],[392.00,1],[329.63,1],[493.88,2],[493.88,2],[440.00,4],
-    // "Ne-ver gon-na let you down"
-    [293.66,1],[329.63,1],[392.00,1],[329.63,1],[440.00,2],[440.00,2],[392.00,2],[369.99,1],[329.63,1],
-    // "Ne-ver gon-na run a-round and de-sert you"
-    [293.66,1],[329.63,1],[392.00,1],[329.63,1],[392.00,2],[440.00,2],[369.99,2],[329.63,1],[293.66,2],[293.66,1],[440.00,2],[392.00,4]
-  ];
-  const RICK_BASS = [196.00, 146.83, 164.81, 130.81]; // G - D - Em - C bounce
-  let rickNoteIdx = 0;
-  let rickTick = 0;
-  let rickWait = 0;
-
-  function startRickLoop() {
-    if (rickTimer) return;
-    const playRickTick = () => {
-      if (state.musicMode !== "mystery_q2" || !audioCtx || audioCtx.state !== "running") return;
-      const t = audioCtx.currentTime;
-      const beatInBar = rickTick % 8;
-      const chordIdx = Math.floor(rickTick / 8) % RICK_BASS.length;
-
-      // 80s kick on 0, 2, 4, 6 + crisp gated snare on 2 & 6
-      if (beatInBar % 2 === 0) {
-        const k = audioCtx.createOscillator(); const ke = audioCtx.createGain();
-        k.type = "sine"; k.frequency.setValueAtTime(135, t); k.frequency.exponentialRampToValueAtTime(46, t + 0.11);
-        ke.gain.setValueAtTime(0.001, t); ke.gain.linearRampToValueAtTime(0.24, t + 0.006); ke.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-        k.connect(ke); ke.connect(rickGain); k.start(t); k.stop(t + 0.2);
-      }
-      if ((beatInBar === 2 || beatInBar === 6) && noiseBuf) {
-        const sn = audioCtx.createBufferSource(); sn.buffer = noiseBuf;
-        const bp = audioCtx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1850; bp.Q.value = 0.85;
-        const se = audioCtx.createGain();
-        se.gain.setValueAtTime(0.001, t); se.gain.linearRampToValueAtTime(0.16, t + 0.005); se.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-        sn.connect(bp); bp.connect(se); se.connect(rickGain); sn.start(t); sn.stop(t + 0.15);
-      }
-
-      // Bouncy 80s FM/saw bassline on every 8th note
-      const bf = RICK_BASS[chordIdx] * (beatInBar % 2 === 0 ? 0.5 : 1.0);
-      const bo = audioCtx.createOscillator(); const bfl = audioCtx.createBiquadFilter(); const be = audioCtx.createGain();
-      bo.type = "sawtooth"; bo.frequency.setValueAtTime(bf, t);
-      bfl.type = "lowpass"; bfl.frequency.setValueAtTime(680, t); bfl.frequency.exponentialRampToValueAtTime(220, t + 0.14);
-      be.gain.setValueAtTime(0.001, t); be.gain.linearRampToValueAtTime(0.15, t + 0.01); be.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-      bo.connect(bfl); bfl.connect(be); be.connect(rickGain); bo.start(t); bo.stop(t + 0.2);
-
-      // Iconic bright 80s synth-brass chorus melody
-      if (rickWait <= 0) {
-        const [freq, dur] = RICK_MELODY[rickNoteIdx % RICK_MELODY.length];
-        rickNoteIdx++;
-        rickWait = dur;
-        const mo = audioCtx.createOscillator(); const m2 = audioCtx.createOscillator();
-        const mf = audioCtx.createBiquadFilter(); const me = audioCtx.createGain();
-        mo.type = "sawtooth"; m2.type = "triangle";
-        mo.frequency.setValueAtTime(freq, t); m2.frequency.setValueAtTime(freq * 1.004, t);
-        mf.type = "lowpass"; mf.frequency.setValueAtTime(2600, t); mf.frequency.exponentialRampToValueAtTime(1100, t + dur * 0.22);
-        me.gain.setValueAtTime(0.001, t); me.gain.linearRampToValueAtTime(0.12, t + 0.018); me.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.24);
-        mo.connect(mf); m2.connect(mf); mf.connect(me); me.connect(rickGain);
-        mo.start(t); m2.start(t); mo.stop(t + dur * 0.26); m2.stop(t + dur * 0.26);
-      }
-      rickWait--;
-      rickTick++;
-    };
-    playRickTick();
-    rickTimer = setInterval(playRickTick, 210);
-  }
 
   // ---- Speak "doog" three times in 3 distinct voices (iOS Safari safe!) ----
   let dogBarkTimer = null;
@@ -1746,49 +1648,42 @@
     speakNext();
   }
 
-  const YT_TRACKS = {
-    mystery_q: {
-      id: "86RKEKEXsXE",
-      title: "🎵 Lovebomber Baby — Gagni Porwal",
-      url: "https://www.youtube.com/watch?v=86RKEKEXsXE"
-    },
-    mystery_q2: {
-      id: "dQw4w9WgXcQ",
-      title: "🎵 Never Gonna Give You Up — Rick Astley",
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-    }
-  };
-  function openMysteryYouTube(modeKey) {
-    if (!ytDock || !ytFrameWrap) return;
-    const tr = YT_TRACKS[modeKey] || YT_TRACKS.mystery_q;
-    const titleEl = ytDock.querySelector(".yt-title");
-    const openBtn = document.getElementById("ytOpenBtn");
-    if (titleEl) titleEl.textContent = tr.title;
-    if (openBtn) openBtn.setAttribute("href", tr.url);
-    if (modeKey === "mystery_q2") {
-      // Instant synth-pop Rickroll plays immediately via Web Audio — zero YouTube embed error!
-      ytFrameWrap.innerHTML =
-        '<div class="yt-rick-banner">GOTCHA!<br>80s Synth-Pop Surprise Playing Live &#127929;</div>';
-      ytDock.classList.add("open");
-      return;
-    }
-    ytFrameWrap.innerHTML =
-      '<iframe src="https://www.youtube.com/embed/' + tr.id + '?autoplay=1&rel=0&playsinline=1" ' +
-      'title="' + tr.title.replace(/"/g, "&quot;") + '" ' +
-      'referrerpolicy="strict-origin-when-cross-origin" ' +
-      'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    ytDock.classList.add("open");
-  }
-  function closeMysteryYouTube() {
-    if (ytFrameWrap) ytFrameWrap.innerHTML = "";
-    if (ytDock) ytDock.classList.remove("open");
-  }
 
   function applyMusicMode(mode, fromGesture) {
     if (!MUSIC_MODES.includes(mode)) mode = "mysterious";
     state.musicMode = mode;
     saveState();
-    // ---- Subtle 3D Diorama Parallax Tilt (desktop cursor + iPad deviceorientation) ----
+    updateMusicUI();
+    if (mode !== "doog") stopDogSpeech();
+    if (mode === "silent") { fadeMusicOut(250); return; }
+    if (!fromGesture && !activeMusicRunning) return;
+
+    const ctx = ensureAudio();
+    if (!ctx || !masterGain) return;
+    activeMusicRunning = true;
+    startMysteriousLoops();
+    startEpicLoop();
+    startXmasLoop();
+    startDoogLoop();
+
+    const now = ctx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+    masterGain.gain.linearRampToValueAtTime(0.24, now + 0.4);
+    [
+      [mysGain, mode === "mysterious"],
+      [epicGain, mode === "epic"],
+      [xmasGain, mode === "xmas"],
+      [doogGain, mode === "doog"]
+    ].forEach(([g, on]) => {
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+      g.gain.linearRampToValueAtTime(on ? 1.0 : 0.0001, now + 0.35);
+    });
+    if (mode === "doog" && fromGesture) speakThreeDoogs();
+  }
+
+  // ---- Subtle 3D Diorama Parallax Tilt (desktop cursor + iPad deviceorientation) ----
   const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!prefersReducedMotion && cabinetStage) {
     let px = 0, py = 0, rafPending = false;
@@ -1834,41 +1729,6 @@
         localStorage.setItem(SPARKLE_KEY, "1");
       }
     } catch (e) {}
-  }
-
-  updateMusicUI();
-    if (mode !== "doog") stopDogSpeech();
-    if (mode !== "mystery_q" && mode !== "mystery_q2") closeMysteryYouTube();
-    if (mode === "silent") { fadeMusicOut(250); return; }
-    if (mode === "mystery_q") { fadeMusicOut(220); if (fromGesture) openMysteryYouTube(mode); return; }
-    if (!fromGesture && !activeMusicRunning) return;
-
-    const ctx = ensureAudio();
-    if (!ctx || !masterGain) return;
-    activeMusicRunning = true;
-    startMysteriousLoops();
-    startEpicLoop();
-    startXmasLoop();
-    startDoogLoop();
-    startRickLoop();
-
-    const now = ctx.currentTime;
-    masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(0.24, now + 0.4);
-    [
-      [mysGain, mode === "mysterious"],
-      [epicGain, mode === "epic"],
-      [xmasGain, mode === "xmas"],
-      [doogGain, mode === "doog"],
-      [rickGain, mode === "mystery_q2"]
-    ].forEach(([g, on]) => {
-      g.gain.cancelScheduledValues(now);
-      g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
-      g.gain.linearRampToValueAtTime(on ? 1.0 : 0.0001, now + 0.35);
-    });
-    if (mode === "mystery_q2" && fromGesture) openMysteryYouTube("mystery_q2");
-    if (mode === "doog" && fromGesture) speakThreeDoogs();
   }
 
   function updateMusicUI() {
@@ -1934,17 +1794,15 @@
   }
 
   function armFirstGesture() {
-    if (!isMuted() && !activeMusicRunning && state.musicMode !== "mystery_q") {
+    if (!isMuted() && !activeMusicRunning) {
       applyMusicMode(state.musicMode, true);
-    } else if (state.musicMode === "mystery_q" && (!ytDock || !ytDock.classList.contains("open"))) {
-      openMysteryYouTube("mystery_q");
     }
   }
   document.addEventListener("pointerdown", armFirstGesture, { once: true, passive: true });
   document.addEventListener("keydown", armFirstGesture, { once: true, passive: true });
 
   if (musicBar) {
-    musicBar.querySelectorAll(".m-seg").forEach(btn => {
+    musicBar.querySelectorAll("button.m-seg").forEach(btn => {
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const mode = btn.dataset.music;
@@ -1954,15 +1812,21 @@
           epic: "Music: Upbeat Epic",
           xmas: "Music: Cozy Xmas",
           doog: "doog doog doog!",
-          mystery_q: "Playing Mystery Track...",
-          mystery_q2: "Playing Mystery Track...",
           silent: "Music: Silent"
         };
         showToast(labels[mode] || mode);
       });
     });
   }
-  if (ytClose) ytClose.addEventListener("click", () => applyMusicMode("silent", true));
+  ["freeCakeLink", "customerLink"].forEach(id => {
+    const link = document.getElementById(id);
+    if (!link) return;
+    link.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      stopDogSpeech();
+      applyMusicMode("silent", true);
+    });
+  });
 
   // ---- Profiles / Family TV / Progress ----
   function getProfileData() {
