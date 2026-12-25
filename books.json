@@ -5,8 +5,8 @@
     "title": "Neville Longbottom Goes to Walmart",
     "subtitle": "The Multiverse Portal Hub",
     "pages": 81,
-    "status": "partial",
-    "voicing": "28 / 81 voiced",
+    "status": "full",
+    "voicing": "81 / 81 voiced",
     "shelf": 1,
     "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken",
     "themeColor": "#1b3b5c",
@@ -56,8 +56,8 @@
     "title": "Aisle Infinity: The Bramble Heist",
     "subtitle": "The Mastermind Reveal",
     "pages": 58,
-    "status": "partial",
-    "voicing": "17 tracks · 5 art swaps queued",
+    "status": "full",
+    "voicing": "52 / 52 voiced",
     "shelf": 1,
     "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Finn, Duncan, Insect Allies",
     "themeColor": "#1e3a32",
@@ -65,7 +65,7 @@
     "emblem": "∞",
     "audioFile": "book-03-readalong.html",
     "pdfFile": "https://drive.google.com/file/d/1OJHMi8HEb5UQadxRipt_d7JSYu64nTs1/view?usp=drivesdk",
-    "notes": "Clockwork Patchwork Jester & Seraphine crash Aisle Infinity as Ken Bramble's deadpan cosmic influence and Walter Finch's rivalry step into the light."
+    "notes": "Fully voiced (52 / 52); 5 art swaps remain queued. Clockwork Patchwork Jester & Seraphine crash Aisle Infinity as Ken Bramble's deadpan cosmic influence and Walter Finch's rivalry step into the light."
   },
   {
     "id": "b4",
@@ -73,8 +73,8 @@
     "title": "The Liberty Downs Reckoning",
     "subtitle": "Ken Bramble vs. Walter Finch",
     "pages": 56,
-    "status": "partial",
-    "voicing": "18 / 50 voiced",
+    "status": "full",
+    "voicing": "50 / 50 voiced",
     "shelf": 2,
     "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicken",
     "themeColor": "#142642",
@@ -83,7 +83,7 @@
     "emblem": "✂",
     "audioFile": "book-04-readalong.html",
     "pdfFile": "https://drive.google.com/file/d/1yw5l3M1j3G_QzzGZZNZVZVYKYXAsAKFv/view?usp=drivesdk",
-    "notes": "50 unobstructed full-color comic pages with 18 multi-voice MP3 chapters featuring deadpan Ken Bramble, icy Walter Finch, the evil Dark Sorcerer, Duncan, and Finn."
+    "notes": "50 unobstructed full-color comic pages fully voiced (50 / 50), featuring deadpan Ken Bramble, icy Walter Finch, the evil Dark Sorcerer, Duncan, and Finn."
   },
   {
     "id": "b5",
