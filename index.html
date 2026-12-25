@@ -32,30 +32,61 @@
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: radial-gradient(circle at 50% 42%, #1d120b 0%, #090604 100%);
+    background: radial-gradient(circle at 50% 42%, #21140c 0%, #080503 100%);
+    position: relative;
   }
 
+  /* Living-cabinet drifting dust motes (never blocks clicks) */
+  .mote-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+  }
+  .mote {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatMote var(--dur, 14s) linear var(--delay, 0s) infinite;
+    will-change: transform, opacity;
+  }
+  .mote.gold {
+    background: radial-gradient(circle, rgba(255, 228, 152, 0.92), rgba(214, 164, 78, 0) 72%);
+  }
+  .mote.cyan {
+    background: radial-gradient(circle, rgba(114, 241, 255, 0.88), rgba(72, 229, 247, 0) 72%);
+  }
+  @keyframes floatMote {
+    0% { transform: translate3d(0, 18px, 0) scale(0.7); opacity: 0; }
+    18% { opacity: 0.65; }
+    72% { opacity: 0.42; }
+    100% { transform: translate3d(var(--drift, 28px), -120px, 0) scale(1.15); opacity: 0; }
+  }
+
+  /* Top Bar */
   .topbar {
     position: relative;
-    z-index: 20;
+    z-index: 25;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 12px;
-    padding: 8px 16px;
-    background: linear-gradient(180deg, rgba(16, 10, 7, 0.96), rgba(16, 10, 7, 0.88));
-    border-bottom: 1px solid rgba(214, 164, 78, 0.34);
+    padding: 8px 14px;
+    background: linear-gradient(180deg, rgba(16, 10, 7, 0.97), rgba(16, 10, 7, 0.9));
+    border-bottom: 1px solid rgba(214, 164, 78, 0.36);
   }
 
   .brand {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
   .kicker {
     font-size: 9.5px;
     font-weight: 800;
-    letter-spacing: 1.7px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
     color: var(--cyan);
     text-shadow: 0 0 8px var(--cyan-glow);
@@ -68,17 +99,46 @@
     line-height: 1.15;
   }
 
-  .controls {
+  .topbar-right {
     display: flex;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
   }
 
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(10, 7, 4, 0.9);
+    border: 1px solid rgba(214, 164, 78, 0.42);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #dfd0b8;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--brass-bright); }
+  .seg-btn.active {
+    background: linear-gradient(135deg, #f5d388, #c68e32);
+    color: #160d06;
+    box-shadow: 0 0 10px rgba(245, 211, 136, 0.35);
+  }
+
   .pill-btn {
     appearance: none;
     border: 1px solid rgba(214, 164, 78, 0.42);
-    background: rgba(24, 15, 10, 0.9);
+    background: rgba(24, 15, 10, 0.92);
     color: #efe3cf;
     font-size: 11px;
     font-weight: 700;
@@ -88,10 +148,13 @@
     cursor: pointer;
     transition: all 0.16s ease;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   .pill-btn:hover {
     border-color: var(--brass-bright);
-    background: rgba(58, 37, 22, 0.95);
+    background: rgba(58, 37, 22, 0.96);
   }
   .pill-btn.active {
     background: linear-gradient(135deg, #f5d388, #c68e32);
@@ -99,8 +162,26 @@
     border-color: #ffe4a3;
     box-shadow: 0 0 12px rgba(245, 211, 136, 0.36);
   }
+  .pill-music {
+    border-color: rgba(72, 229, 247, 0.5);
+    color: #d6f7ff;
+  }
+  .pill-music.playing {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(72, 229, 247, 0.32);
+  }
+  .pill-tv {
+    border-color: rgba(247, 216, 143, 0.48);
+    color: #f7e4b6;
+  }
+  .pill-tv.active {
+    background: linear-gradient(135deg, #ffe292, #c98f2e);
+    color: #160d06;
+    border-color: #fff0be;
+    box-shadow: 0 0 14px rgba(255, 226, 146, 0.45);
+  }
 
-  /* Centered 16:9 Cabinet Stage — exact alignment across iPhone portrait, iPad & desktop */
+  /* Centered 16:9 Cabinet Stage */
   .stage-wrap {
     flex: 1;
     display: flex;
@@ -109,26 +190,46 @@
     justify-content: center;
     padding: 10px 12px 6px;
     min-height: 0;
+    position: relative;
+    z-index: 10;
   }
 
   .cabinet-stage {
     position: relative;
     width: 100%;
-    max-width: min(1480px, calc((100dvh - 118px) * 16 / 9));
+    max-width: min(1480px, calc((100dvh - 128px) * 16 / 9));
     aspect-ratio: 16 / 9;
     background-image: var(--shelf-bg);
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(214, 164, 78, 0.24);
+    border-radius: 9px;
+    overflow: visible;
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(214, 164, 78, 0.28),
+      0 0 42px rgba(72, 229, 247, 0.12);
+    animation: cabinetBreath 7.5s ease-in-out infinite;
+  }
+  @keyframes cabinetBreath {
+    0%, 100% {
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(214, 164, 78, 0.26),
+        0 0 36px rgba(72, 229, 247, 0.10);
+    }
+    50% {
+      box-shadow:
+        0 24px 68px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(247, 216, 143, 0.42),
+        0 0 54px rgba(72, 229, 247, 0.20);
+    }
   }
 
-  /* Clean invisible hotspots directly over Books 1–8 (subtle cyan/gold glow on hover/focus) */
+  /* Primary 8 book hotspots */
   .book-hotspot {
     position: absolute;
-    z-index: 10;
+    z-index: 12;
     appearance: none;
     display: block;
     border: 2px solid transparent;
@@ -140,22 +241,20 @@
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     outline: none;
   }
-
   .book-hotspot:hover,
-  .book-hotspot:focus-visible {
-    border-color: rgba(72, 229, 247, 0.9);
+  .book-hotspot:focus-visible,
+  .book-hotspot.tv-focus {
+    border-color: rgba(72, 229, 247, 0.92);
     background: rgba(72, 229, 247, 0.08);
     box-shadow:
-      0 0 20px rgba(72, 229, 247, 0.52),
+      0 0 22px rgba(72, 229, 247, 0.56),
       inset 0 0 16px rgba(72, 229, 247, 0.18);
   }
-
   .book-hotspot:active {
     border-color: var(--brass-bright);
-    background: rgba(247, 216, 143, 0.16);
-    box-shadow: 0 0 22px rgba(247, 216, 143, 0.58);
+    background: rgba(247, 216, 143, 0.18);
+    box-shadow: 0 0 24px rgba(247, 216, 143, 0.6);
   }
-
   .book-hotspot.dimmed {
     background: rgba(8, 5, 3, 0.72);
     border-color: transparent;
@@ -163,47 +262,135 @@
     pointer-events: none;
   }
 
-  /* Subtle Footer with Book 2B Coming Soon badge */
+  /* Invisible side-cubby Easter egg zones (zero permanent clutter) */
+  .egg-hotspot {
+    position: absolute;
+    z-index: 11;
+    appearance: none;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+  }
+  .egg-hotspot:hover,
+  .egg-hotspot:focus-visible {
+    border-color: rgba(247, 216, 143, 0.55);
+    box-shadow: 0 0 16px rgba(247, 216, 143, 0.25);
+  }
+  .egg-hotspot.pop {
+    animation: eggPop 0.42s ease;
+  }
+  @keyframes eggPop {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(72, 229, 247, 0); }
+    45% { transform: scale(1.04); box-shadow: 0 0 26px rgba(72, 229, 247, 0.72); }
+    100% { transform: scale(1); box-shadow: 0 0 0 rgba(72, 229, 247, 0); }
+  }
+
+  /* Cheeky floating speech bubble on Easter egg tap */
+  .quip-bubble {
+    position: absolute;
+    z-index: 40;
+    max-width: min(260px, 70%);
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: linear-gradient(155deg, rgba(28, 19, 12, 0.97), rgba(11, 22, 36, 0.97));
+    border: 1.5px solid var(--cyan);
+    color: #f4f9ff;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 18px rgba(72, 229, 247, 0.28);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .quip-bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .quip-name {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--brass-bright);
+    margin-bottom: 2px;
+  }
+
+  /* Footer & subtle achievement strip */
   .footer {
     position: relative;
-    z-index: 15;
+    z-index: 20;
     width: 100%;
-    padding: 8px 14px 12px;
-    background: rgba(12, 8, 5, 0.9);
-    border-top: 1px solid rgba(214, 164, 78, 0.18);
+    padding: 7px 14px 10px;
+    background: rgba(12, 8, 5, 0.93);
+    border-top: 1px solid rgba(214, 164, 78, 0.2);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px 12px;
+    gap: 7px 10px;
   }
-
   .footer-note {
     font-size: 11px;
     color: #c8b89f;
     text-align: center;
   }
-
-  .soon-badge {
+  .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     font-size: 10.5px;
     font-weight: 700;
-    color: #e9d5ff;
-    background: rgba(39, 22, 48, 0.88);
-    border: 1px solid rgba(192, 132, 252, 0.48);
     border-radius: 999px;
     padding: 4px 10px;
     white-space: nowrap;
   }
+  .continue-pill {
+    color: #d6f7ff;
+    background: rgba(14, 30, 48, 0.92);
+    border: 1px solid rgba(72, 229, 247, 0.48);
+    cursor: pointer;
+    appearance: none;
+  }
+  .continue-pill:hover { border-color: var(--brass-bright); color: var(--brass-bright); }
+  .badge-pill {
+    color: #ffe8a3;
+    background: rgba(54, 36, 12, 0.88);
+    border: 1px solid rgba(245, 211, 136, 0.48);
+  }
+  .soon-badge {
+    color: #e9d5ff;
+    background: rgba(39, 22, 48, 0.88);
+    border: 1px solid rgba(192, 132, 252, 0.48);
+  }
+  .vault-key-btn {
+    appearance: none;
+    border: 1px solid rgba(247, 216, 143, 0.65);
+    background: rgba(42, 26, 12, 0.92);
+    color: var(--brass-bright);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(247, 216, 143, 0.35);
+    display: none;
+    align-items: center;
+    gap: 5px;
+  }
+  .vault-key-btn.unlocked { display: inline-flex; }
 
-  /* Sleek Format Choice Modal */
+  /* Format Choice Modal & Secret Vault Modal */
   .modal-bg {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(5, 3, 2, 0.82);
+    background: rgba(5, 3, 2, 0.84);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: none;
@@ -214,7 +401,9 @@
   .modal-bg.open { display: flex; }
 
   .modal {
-    width: min(100%, 440px);
+    width: min(100%, 455px);
+    max-height: 92dvh;
+    overflow-y: auto;
     background: linear-gradient(155deg, #21150e 0%, #0d1624 100%);
     border: 1.5px solid var(--cyan);
     border-radius: 16px;
@@ -222,7 +411,11 @@
     box-shadow: 0 28px 72px rgba(0, 0, 0, 0.92), 0 0 32px rgba(72, 229, 247, 0.24);
     animation: modalPop 0.16s ease-out;
   }
-
+  .vault-modal {
+    width: min(100%, 820px);
+    border-color: var(--brass-bright);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95), 0 0 36px rgba(247, 216, 143, 0.26);
+  }
   @keyframes modalPop {
     from { opacity: 0; transform: scale(0.95) translateY(6px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
@@ -233,17 +426,15 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-
   .modal-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(19px, 4.4vw, 23px);
+    font-size: clamp(19px, 4.4vw, 24px);
     color: var(--brass-bright);
     line-height: 1.18;
     margin-top: 3px;
   }
-
   .close-btn {
     appearance: none;
     border: 1px solid rgba(255, 255, 255, 0.24);
@@ -259,7 +450,6 @@
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.14s ease, border-color 0.14s ease;
   }
   .close-btn:hover,
   .close-btn:focus-visible {
@@ -272,7 +462,7 @@
     display: flex;
     gap: 7px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .m-badge {
     font-size: 10.5px;
@@ -285,13 +475,14 @@
   .mb-full { background: #14532d; color: #86efac; border: 1px solid #4ade80; }
   .mb-partial { background: #3b2f0b; color: #fde68a; border: 1px solid #f59e0b; }
   .mb-pages { background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
+  .mb-last { background: rgba(14, 48, 68, 0.9); color: #9ff3ff; border: 1px solid rgba(72, 229, 247, 0.55); }
+  .mb-done { background: rgba(68, 48, 12, 0.92); color: #ffe7a3; border: 1px solid rgba(245, 211, 136, 0.72); }
 
   .choice-stack {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-
   .choice-btn {
     display: flex;
     align-items: center;
@@ -305,79 +496,229 @@
     font-weight: 800;
     letter-spacing: 0.2px;
     text-align: center;
-    transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.14s ease;
   }
   .choice-btn:hover,
-  .choice-btn:focus-visible {
-    filter: brightness(1.08);
-    outline: none;
-  }
-  .choice-btn:active {
-    transform: scale(0.985);
-  }
+  .choice-btn:focus-visible { filter: brightness(1.08); outline: none; }
+  .choice-btn:active { transform: scale(0.985); }
 
   .btn-audio {
     background: linear-gradient(135deg, #f5d388, #c68e32);
     color: #160d06;
     box-shadow: 0 8px 20px rgba(245, 211, 136, 0.28);
   }
-
   .btn-pdf {
     background: rgba(16, 28, 48, 0.96);
     color: #d6f6ff;
     border: 1.5px solid rgba(72, 229, 247, 0.62);
-    box-shadow: 0 6px 18px rgba(72, 229, 247, 0.14);
+  }
+  .btn-finish {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f3e4c7;
+    border: 1px solid rgba(214, 164, 78, 0.45);
+    min-height: 40px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .btn-finish.is-done {
+    background: rgba(20, 83, 45, 0.72);
+    border-color: #4ade80;
+    color: #bbf7d0;
+  }
+  .btn-vault-open {
+    background: linear-gradient(135deg, #4d2c68, #1d3557);
+    color: #ffe8a3;
+    border: 1.5px solid var(--brass-bright);
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  /* Lore cards grid inside Secret Vault */
+  .lore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .lore-card {
+    background: rgba(8, 12, 20, 0.84);
+    border: 1px solid rgba(214, 164, 78, 0.32);
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .lore-card.sneak {
+    grid-column: 1 / -1;
+    border-color: rgba(192, 132, 252, 0.68);
+    background: linear-gradient(135deg, rgba(44, 18, 42, 0.92), rgba(14, 34, 32, 0.92));
+  }
+  .lore-tag {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 3px;
+  }
+  .lore-card.sneak .lore-tag { color: #e9d5ff; }
+  .lore-name {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: var(--brass-bright);
+    margin-bottom: 4px;
+  }
+  .lore-desc {
+    font-size: 12px;
+    color: #dde5f0;
+    line-height: 1.42;
+  }
+
+  /* Family TV mode: bigger modal, high-contrast buttons & text */
+  body.mode-tv .modal {
+    width: min(100%, 640px);
+    padding: 30px 32px 28px;
+    border-width: 2.5px;
+  }
+  body.mode-tv .modal-title { font-size: clamp(26px, 3.2vw, 34px); }
+  body.mode-tv .m-badge { font-size: 13px; padding: 5px 12px; }
+  body.mode-tv .choice-btn {
+    min-height: 64px;
+    font-size: 19px;
+    border-radius: 14px;
+  }
+  body.mode-tv .btn-finish { min-height: 52px; font-size: 16px; }
+  body.mode-tv .close-btn { width: 44px; height: 44px; font-size: 26px; }
+  body.mode-tv .book-hotspot.tv-focus {
+    border-width: 4px;
+    border-color: #ffe89e;
+    box-shadow: 0 0 32px rgba(255, 232, 158, 0.85), inset 0 0 22px rgba(72, 229, 247, 0.3);
+  }
+  body.mode-tv .footer-note { font-size: 12.5px; }
+
+  /* Subtle toast & confetti */
+  .toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    background: rgba(12, 22, 38, 0.96);
+    border: 1.5px solid var(--brass-bright);
+    color: #fff2cc;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    text-align: center;
+    max-width: 92vw;
+  }
+  .toast.show { opacity: 1; }
+
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 130;
+    overflow: hidden;
+  }
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    animation: confettiFall 2.4s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(var(--dx, 0px), 100vh, 0) rotate(680deg); opacity: 0; }
   }
 
   @media (max-width: 680px) {
-    .topbar { padding: 8px 12px; }
-    .stage-wrap {
-      padding: 8px 4px;
-      justify-content: center;
-    }
-    .cabinet-stage {
-      max-width: 100%;
-      border-radius: 6px;
-    }
+    .topbar { padding: 8px 10px; gap: 6px; }
+    .topbar-right { width: 100%; justify-content: space-between; }
+    .stage-wrap { padding: 8px 4px; }
+    .cabinet-stage { max-width: 100%; border-radius: 6px; }
     .book-hotspot { border-radius: 3px; }
+    .quip-bubble { font-size: 11px; padding: 6px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mote-layer, .confetti-layer { display: none !important; }
+    .cabinet-stage { animation: none !important; }
+    .modal, .egg-hotspot.pop { animation: none !important; }
   }
 </style>
 </head>
 <body>
+<div class="mote-layer" id="moteLayer" aria-hidden="true"></div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
 <div class="app-shell">
   <header class="topbar">
     <div class="brand">
-      <div class="kicker">Enchanted Series Archive &bull; Tap Any Book to Choose PDF or Audio</div>
+      <div class="kicker">Enchanted Series Archive &bull; Tap Any Book</div>
       <h1>Neville Longbottom Library</h1>
     </div>
-    <div class="controls" id="filterBar">
-      <button class="pill-btn active" type="button" data-filter="all">All (8)</button>
-      <button class="pill-btn" type="button" data-filter="full">Fully Voiced (5)</button>
-      <button class="pill-btn" type="button" data-filter="partial">Partially Voiced (3)</button>
+    <div class="topbar-right">
+      <div class="seg-group" id="profileBar" role="group" aria-label="Reader Profile">
+        <button class="seg-btn" type="button" data-profile="Finn">Finn</button>
+        <button class="seg-btn" type="button" data-profile="Duncan">Duncan</button>
+        <button class="seg-btn" type="button" data-profile="Poorva">Poorva</button>
+        <button class="seg-btn" type="button" data-profile="Matt">Matt</button>
+      </div>
+      <button class="pill-btn pill-tv" id="tvBtn" type="button" aria-pressed="false">&#128250; Family TV</button>
+      <div class="controls" id="filterBar">
+        <button class="pill-btn active" type="button" data-filter="all">All (8)</button>
+        <button class="pill-btn" type="button" data-filter="full">Full (8)</button>
+      </div>
+      <button class="pill-btn pill-music" id="musicBtn" type="button" aria-pressed="true">&#128266; Music</button>
     </div>
   </header>
 
   <main class="stage-wrap">
     <div class="cabinet-stage" id="cabinetStage" aria-label="Neville Longbottom Library Bookshelf">
-      <!-- Top Row -->
-      <button class="book-hotspot" type="button" data-book-id="b1" data-status="partial" style="left:18.55%;top:33.4%;width:14.6%;height:29.2%;" aria-label="Book 1: Neville Longbottom Goes to Walmart — Choose Audiobook or PDF" title="Book 1: Goes to Walmart"></button>
-      <button class="book-hotspot" type="button" data-book-id="b2" data-status="full" style="left:34.65%;top:33.4%;width:14.6%;height:29.2%;" aria-label="Book 2: Aisle Zero: The Portal Vault — Choose Audiobook or PDF" title="Book 2: Aisle Zero"></button>
-      <button class="book-hotspot" type="button" data-book-id="b3" data-status="partial" style="left:50.7%;top:33.4%;width:14.65%;height:29.2%;" aria-label="Book 3: Aisle Infinity: The Bramble Heist — Choose Audiobook or PDF" title="Book 3: The Bramble Heist"></button>
-      <button class="book-hotspot" type="button" data-book-id="b4" data-status="partial" style="left:66.75%;top:33.4%;width:14.65%;height:29.2%;" aria-label="Book 4: The Liberty Downs Reckoning — Choose Audiobook or PDF" title="Book 4: Liberty Downs Reckoning"></button>
-      <!-- Bottom Row -->
-      <button class="book-hotspot" type="button" data-book-id="b5" data-status="full" style="left:18.55%;top:65.4%;width:14.6%;height:29.8%;" aria-label="Book 5: The Department of Unreturned Trolleys — Choose Audiobook or PDF" title="Book 5: Unreturned Trolleys"></button>
-      <button class="book-hotspot" type="button" data-book-id="b6" data-status="full" style="left:34.65%;top:65.4%;width:14.6%;height:29.8%;" aria-label="Book 6: The Awning of Liberty Downs — Choose Audiobook or PDF" title="Book 6: The Awning"></button>
-      <button class="book-hotspot" type="button" data-book-id="b7" data-status="full" style="left:50.7%;top:65.4%;width:14.65%;height:29.8%;" aria-label="Book 7: The Last Receipt of Liberty Downs — Choose Audiobook or PDF" title="Book 7: The Last Receipt"></button>
-      <button class="book-hotspot" type="button" data-book-id="b8" data-status="full" style="left:66.75%;top:65.4%;width:14.65%;height:29.8%;" aria-label="Book 8: The Architect of Every Shelf — Choose Audiobook or PDF" title="Book 8: Architect of Every Shelf"></button>
+      <!-- Top Row Books (exact 16:9 hotspots) -->
+      <button class="book-hotspot" type="button" data-book-id="b1" data-status="full" style="left:18.55%;top:33.4%;width:14.6%;height:29.2%;" aria-label="Book 1: Neville Longbottom Goes to Walmart" title="Book 1: Goes to Walmart"></button>
+      <button class="book-hotspot" type="button" data-book-id="b2" data-status="full" style="left:34.65%;top:33.4%;width:14.6%;height:29.2%;" aria-label="Book 2: Aisle Zero: The Portal Vault" title="Book 2: Aisle Zero"></button>
+      <button class="book-hotspot" type="button" data-book-id="b3" data-status="full" style="left:50.7%;top:33.4%;width:14.65%;height:29.2%;" aria-label="Book 3: Aisle Infinity: The Bramble Heist" title="Book 3: The Bramble Heist"></button>
+      <button class="book-hotspot" type="button" data-book-id="b4" data-status="full" style="left:66.75%;top:33.4%;width:14.65%;height:29.2%;" aria-label="Book 4: The Liberty Downs Reckoning" title="Book 4: Liberty Downs Reckoning"></button>
+      <!-- Bottom Row Books -->
+      <button class="book-hotspot" type="button" data-book-id="b5" data-status="full" style="left:18.55%;top:65.4%;width:14.6%;height:29.8%;" aria-label="Book 5: The Department of Unreturned Trolleys" title="Book 5: Unreturned Trolleys"></button>
+      <button class="book-hotspot" type="button" data-book-id="b6" data-status="full" style="left:34.65%;top:65.4%;width:14.6%;height:29.8%;" aria-label="Book 6: The Awning of Liberty Downs" title="Book 6: The Awning"></button>
+      <button class="book-hotspot" type="button" data-book-id="b7" data-status="full" style="left:50.7%;top:65.4%;width:14.65%;height:29.8%;" aria-label="Book 7: The Last Receipt of Liberty Downs" title="Book 7: The Last Receipt"></button>
+      <button class="book-hotspot" type="button" data-book-id="b8" data-status="full" style="left:66.75%;top:65.4%;width:14.65%;height:29.8%;" aria-label="Book 8: The Architect of Every Shelf" title="Book 8: Architect of Every Shelf"></button>
+
+      <!-- Interactive Side-Cubby Easter Eggs (invisible, zero permanent art clutter) -->
+      <button class="egg-hotspot" type="button" data-egg="trevor" style="left:1.8%;top:22.8%;width:4.8%;height:8.4%;" aria-label="Trevor the toad"></button>
+      <button class="egg-hotspot" type="button" data-egg="chicken" style="left:1.8%;top:38.5%;width:14.5%;height:25.2%;" aria-label="Armored Jetpack Evil Chicken and chicks"></button>
+      <button class="egg-hotspot" type="button" data-egg="bugs" style="left:1.8%;top:69.0%;width:14.5%;height:26.5%;" aria-label="Subterranean Bug Knights"></button>
+      <button class="egg-hotspot" type="button" data-egg="trolleys" style="left:84.0%;top:38.5%;width:14.5%;height:25.2%;" aria-label="Animated shopping trolleys and patrol drone"></button>
+      <button class="egg-hotspot" type="button" data-egg="vex" style="left:83.8%;top:69.5%;width:6.2%;height:25.5%;" aria-label="Vex and clockwork brass spiders"></button>
+      <button class="egg-hotspot" type="button" data-egg="frogaletto" style="left:90.0%;top:75.5%;width:8.5%;height:19.5%;" aria-label="Frogaletto and brass spiders"></button>
+
+      <div class="quip-bubble" id="quipBubble" role="status" aria-live="polite">
+        <div class="quip-name" id="quipName"></div>
+        <div id="quipText"></div>
+      </div>
     </div>
   </main>
 
   <footer class="footer">
-    <span class="footer-note" id="sourceNote">Tap any book frame to choose Audiobook (Read-Along) or PDF</span>
-    <span class="soon-badge" id="soonBadge">&#129694; Book 2B: Mirror Aisle — Coming Soon</span>
+    <button class="status-pill continue-pill" id="continueBtn" type="button" style="display:none;"></button>
+    <span class="status-pill badge-pill" id="progressPill">0 / 8 Finished</span>
+    <span class="status-pill badge-pill" id="achPill" style="display:none;"></span>
+    <span class="status-pill soon-badge" id="soonBadge">&#129694; Book 2B: Mirror Aisle — Coming Soon</span>
+    <button class="vault-key-btn" id="vaultKeyBtn" type="button">&#128477; Secret Vault</button>
+    <span class="footer-note" id="sourceNote">Tap any book to choose Audiobook or PDF &bull; Try tapping the figurines</span>
   </footer>
 </div>
 
+<!-- Book Format Choice Modal -->
 <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal">
     <div class="modal-top">
@@ -391,28 +732,581 @@
     <div class="choice-stack">
       <a class="choice-btn btn-audio" id="mAudioLink" href="#">&#127911; Audiobook (Read-Along)</a>
       <a class="choice-btn btn-pdf" id="mPdfLink" href="#" target="_blank" rel="noopener noreferrer">&#128214; PDF (Read Book Only)</a>
+      <button class="choice-btn btn-finish" id="mFinishBtn" type="button">&#9734; Mark Finished</button>
+      <button class="choice-btn btn-vault-open" id="mVaultBtn" type="button" style="display:none;">&#128477; Open Vault of Aisle &infin;</button>
     </div>
   </div>
 </div>
 
+<!-- Secret Vault Modal -->
+<div class="modal-bg" id="vaultBg" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="modal vault-modal">
+    <div class="modal-top">
+      <div>
+        <div class="kicker">Secret Archive Unlocked &bull; Aisle &infin;</div>
+        <h2 class="modal-title" id="vTitle">Vault of Aisle &infin; — Lore &amp; Villain Files</h2>
+      </div>
+      <button class="close-btn" id="closeVault" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="lore-grid">
+      <div class="lore-card">
+        <div class="lore-tag">Sole Lead &bull; Books 1–8</div>
+        <div class="lore-name">Neville Longbottom</div>
+        <div class="lore-desc">Herbologist turned reluctant multiverse librarian. Carries a worn wand, quiet courage, and an uncanny knack for finding doors behind discount shelves.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Home Crew</div>
+        <div class="lore-name">Poorva &amp; Taco</div>
+        <div class="lore-desc">Sharp, grounded, and never rattled by a glowing aisle portal. Taco keeps watch over snacks and multiverse perimeter security alike.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Field Strategist</div>
+        <div class="lore-name">Duncan</div>
+        <div class="lore-desc">Quick-thinking older brother with tactical gear, sharp instincts, and the knack for spotting a trap before the aisle floor flips.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Explorer Duo</div>
+        <div class="lore-name">Finn &amp; Creeper</div>
+        <div class="lore-desc">Fearless, curious, and always first through a suspicious portal—with his loyal boxy green companion bouncing faithfully behind him.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Vermontology Rivalry</div>
+        <div class="lore-name">Ken Bramble vs. Walter Finch</div>
+        <div class="lore-desc">Deadpan cosmic tactician Ken Bramble squares off against icy, scissor-wielding bureaucrat Walter Finch across Liberty Downs—until a crimson summons forces them onto the same Tuesday desk.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Liberty Downs Escalation</div>
+        <div class="lore-name">Boss 1 &amp; Boss 2</div>
+        <div class="lore-desc">Towering shadow entities looming behind the strip-mall sky during the Reckoning—fueling every unreturned trolley storm and fluorescent flicker.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Chaos &amp; Balance</div>
+        <div class="lore-name">Clockwork Patchwork Jester &amp; Seraphine</div>
+        <div class="lore-desc">First crashing Aisle Infinity with stitched gears and violet riddles, testing whether the shelf can hold when every rule bends at once.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Amphibian Guard</div>
+        <div class="lore-name">Trevor &amp; Frogaletto</div>
+        <div class="lore-desc">Trevor keeps Neville honest from the top shelf, while oversized Frogaletto anchors the lower-right vault alongside the humming brass spiders.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Upper-Left Squadron</div>
+        <div class="lore-name">Evil Chicken &amp; Chicks</div>
+        <div class="lore-desc">Armored, jetpack-equipped, and inexplicably leading a disciplined flock of tiny yellow chicks in tiny black sunglasses.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-tag">Brief Cameo &bull; Books 3 &amp; 7</div>
+        <div class="lore-name">Vex</div>
+        <div class="lore-desc">Quiet tech-visor specialist glimpsed in tasteful cameo appearances across Books 3 and 7—watching the brass spiders and shelf telemetry.</div>
+      </div>
+      <div class="lore-card sneak">
+        <div class="lore-tag">Sneak Peek &bull; Coming Soon</div>
+        <div class="lore-name">Book 2B: Mirror Aisle — The Inverted Checkout</div>
+        <div class="lore-desc">Beyond the fluorescent reflection of Aisle Zero waits an emerald-and-crimson side volume where every price tag runs backward, mirror variants guard the registers, and one misplaced receipt unlocks the hidden lane between Books 2 and 3.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function() {
-  const FALLBACK_BOOKS = [{"id": "b1", "num": "Book 1", "title": "Neville Longbottom Goes to Walmart", "subtitle": "The Multiverse Portal Hub", "pages": 81, "status": "partial", "voicing": "28 / 81 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#1b3b5c", "accent": "#38dcf0", "emblem": "🌀", "audioFile": "book-01-readalong.html", "pdfFile": "https://drive.google.com/file/d/1KvUa15nl6CeY7DpInrvpnZZaX-SMuRre/view?usp=drivesdk", "notes": "Canon v4 (Neville sole lead). Fluorescent Walmart aisles open into a Multiverse Portal Hub linking Hogwarts, Lockwood Glen, Cybertron, Chicken Palace, and Frogonia."}, {"id": "b2", "num": "Book 2", "title": "Aisle Zero: The Portal Vault", "subtitle": "Deeper Into the Vault", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#232e4a", "accent": "#f0c36d", "emblem": "🔒", "audioFile": "book-02-readalong.html", "pdfFile": "https://drive.google.com/file/d/1zj6JZ7oV-SemG-iCVp11uKZsz_YHth15/view?usp=drivesdk", "notes": "Fully voiced LargeText edition deeper inside Aisle Zero with upgraded portal vaults and silent Lockwood Glen clues."}, {"id": "b2b", "num": "Book 2B", "title": "Mirror Aisle", "subtitle": "The Inverted Checkout", "pages": 52, "status": "queued", "voicing": "Coming Soon / Queued", "shelf": 1, "cast": "Mirror Variants, Neville Longbottom, Trevor, Duncan, Finn", "themeColor": "#351b2a", "accent": "#e05b72", "emblem": "🪞", "audioFile": "", "pdfFile": "", "notes": "Inverted emerald-and-crimson side volume queued for illustration and Read-Along voicing."}, {"id": "b3", "num": "Book 3", "title": "Aisle Infinity: The Bramble Heist", "subtitle": "The Mastermind Reveal", "pages": 58, "status": "partial", "voicing": "17 tracks · 5 art swaps queued", "shelf": 1, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Finn, Duncan, Insect Allies", "themeColor": "#1e3a32", "accent": "#5eead4", "emblem": "∞", "audioFile": "book-03-readalong.html", "pdfFile": "https://drive.google.com/file/d/1OJHMi8HEb5UQadxRipt_d7JSYu64nTs1/view?usp=drivesdk", "notes": "Clockwork Patchwork Jester & Seraphine crash Aisle Infinity as Ken Bramble's deadpan cosmic influence and Walter Finch's rivalry step into the light."}, {"id": "b4", "num": "Book 4", "title": "The Liberty Downs Reckoning", "subtitle": "Ken Bramble vs. Walter Finch", "pages": 56, "status": "partial", "voicing": "18 / 50 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicken", "themeColor": "#142642", "accent": "#f0c36d", "coverImg": "", "emblem": "✂", "audioFile": "book-04-readalong.html", "pdfFile": "https://drive.google.com/file/d/1yw5l3M1j3G_QzzGZZNZVZVYKYXAsAKFv/view?usp=drivesdk", "notes": "50 unobstructed full-color comic pages with 18 multi-voice MP3 chapters featuring deadpan Ken Bramble, icy Walter Finch, the evil Dark Sorcerer, Duncan, and Finn."}, {"id": "b5", "num": "Book 5", "title": "The Department of Unreturned Trolleys", "subtitle": "Bureaucracy Unleashed", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicks", "themeColor": "#3b1c20", "accent": "#f59e0b", "emblem": "🛒", "audioFile": "book-05-readalong.html", "pdfFile": "https://drive.google.com/file/d/1K413s2aG0cdh0VE4NU9sWGT0wroderoy/view?usp=drivesdk", "notes": "Fully voiced! A scorched crimson summons forces Ken Bramble and Walter Finch onto the same Tuesday committee desk."}, {"id": "b6", "num": "Book 6", "title": "The Awning of Liberty Downs", "subtitle": "Unified Multiverse Front", "pages": 52, "status": "full", "voicing": "52 / 52 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn, Poorva", "themeColor": "#1f2b4d", "accent": "#a78bfa", "emblem": "☁", "audioFile": "book-06-readalong.html", "pdfFile": "https://drive.google.com/file/d/1q9t8Anr_mRbx6oMEXQ40GsSa9yqfKsI9/view?usp=drivesdk", "notes": "Fully voiced! The unified cast from Books 1, 4, and 5 converges beneath the legendary awning."}, {"id": "b7", "num": "Book 7", "title": "The Last Receipt of Liberty Downs", "subtitle": "The Grand Finale", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Full Unified Ensemble (Books 1, 4, 5 & 6)", "themeColor": "#2c2214", "accent": "#fbbf24", "emblem": "🧾", "audioFile": "book-07-readalong.html", "pdfFile": "https://drive.google.com/file/d/1_4iJ6K8JfmoISCG4AD1JmoaicroF4iwy/view?usp=drivesdk", "notes": "Fully voiced grand finale! Every punch card, sidewalk citation, and portal key converges across the Multiverse Portal Hub."}, {"id": "b8", "num": "Book 8", "title": "The Architect of Every Shelf", "subtitle": "Bonus Epilogue Volume", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn", "themeColor": "#152936", "accent": "#38dcf0", "emblem": "📚", "audioFile": "book-08-readalong.html", "pdfFile": "https://drive.google.com/file/d/1dL7m4oVxFyeblo4psn_W7RyoiMiuk92l/view?usp=drivesdk", "notes": "Fully voiced meta-archive coda exploring the hidden blueprint behind every shelf, aisle, and universe — full-color edition."}];
+  const FALLBACK_BOOKS = [{"id": "b1", "num": "Book 1", "title": "Neville Longbottom Goes to Walmart", "subtitle": "The Multiverse Portal Hub", "pages": 81, "status": "full", "voicing": "81 / 81 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#1b3b5c", "accent": "#38dcf0", "emblem": "🌀", "audioFile": "book-01-readalong.html", "pdfFile": "https://drive.google.com/file/d/1KvUa15nl6CeY7DpInrvpnZZaX-SMuRre/view?usp=drivesdk", "notes": "Canon v4 (Neville sole lead). Fluorescent Walmart aisles open into a Multiverse Portal Hub linking Hogwarts, Lockwood Glen, Cybertron, Chicken Palace, and Frogonia."}, {"id": "b2", "num": "Book 2", "title": "Aisle Zero: The Portal Vault", "subtitle": "Deeper Into the Vault", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#232e4a", "accent": "#f0c36d", "emblem": "🔒", "audioFile": "book-02-readalong.html", "pdfFile": "https://drive.google.com/file/d/1zj6JZ7oV-SemG-iCVp11uKZsz_YHth15/view?usp=drivesdk", "notes": "Fully voiced LargeText edition deeper inside Aisle Zero with upgraded portal vaults and silent Lockwood Glen clues."}, {"id": "b2b", "num": "Book 2B", "title": "Mirror Aisle", "subtitle": "The Inverted Checkout", "pages": 52, "status": "queued", "voicing": "Coming Soon / Queued", "shelf": 1, "cast": "Mirror Variants, Neville Longbottom, Trevor, Duncan, Finn", "themeColor": "#351b2a", "accent": "#e05b72", "emblem": "🪞", "audioFile": "", "pdfFile": "", "notes": "Inverted emerald-and-crimson side volume queued for illustration and Read-Along voicing."}, {"id": "b3", "num": "Book 3", "title": "Aisle Infinity: The Bramble Heist", "subtitle": "The Mastermind Reveal", "pages": 58, "status": "full", "voicing": "52 / 52 voiced", "shelf": 1, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Finn, Duncan, Insect Allies", "themeColor": "#1e3a32", "accent": "#5eead4", "emblem": "∞", "audioFile": "book-03-readalong.html", "pdfFile": "https://drive.google.com/file/d/1OJHMi8HEb5UQadxRipt_d7JSYu64nTs1/view?usp=drivesdk", "notes": "Fully voiced (52 / 52); 5 art swaps remain queued. Clockwork Patchwork Jester & Seraphine crash Aisle Infinity as Ken Bramble's deadpan cosmic influence and Walter Finch's rivalry step into the light."}, {"id": "b4", "num": "Book 4", "title": "The Liberty Downs Reckoning", "subtitle": "Ken Bramble vs. Walter Finch", "pages": 56, "status": "full", "voicing": "50 / 50 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicken", "themeColor": "#142642", "accent": "#f0c36d", "coverImg": "", "emblem": "✂", "audioFile": "book-04-readalong.html", "pdfFile": "https://drive.google.com/file/d/1yw5l3M1j3G_QzzGZZNZVZVYKYXAsAKFv/view?usp=drivesdk", "notes": "50 unobstructed full-color comic pages fully voiced (50 / 50), featuring deadpan Ken Bramble, icy Walter Finch, the evil Dark Sorcerer, Duncan, and Finn."}, {"id": "b5", "num": "Book 5", "title": "The Department of Unreturned Trolleys", "subtitle": "Bureaucracy Unleashed", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicks", "themeColor": "#3b1c20", "accent": "#f59e0b", "emblem": "🛒", "audioFile": "book-05-readalong.html", "pdfFile": "https://drive.google.com/file/d/1K413s2aG0cdh0VE4NU9sWGT0wroderoy/view?usp=drivesdk", "notes": "Fully voiced! A scorched crimson summons forces Ken Bramble and Walter Finch onto the same Tuesday committee desk."}, {"id": "b6", "num": "Book 6", "title": "The Awning of Liberty Downs", "subtitle": "Unified Multiverse Front", "pages": 52, "status": "full", "voicing": "52 / 52 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn, Poorva", "themeColor": "#1f2b4d", "accent": "#a78bfa", "emblem": "☁", "audioFile": "book-06-readalong.html", "pdfFile": "https://drive.google.com/file/d/1q9t8Anr_mRbx6oMEXQ40GsSa9yqfKsI9/view?usp=drivesdk", "notes": "Fully voiced! The unified cast from Books 1, 4, and 5 converges beneath the legendary awning."}, {"id": "b7", "num": "Book 7", "title": "The Last Receipt of Liberty Downs", "subtitle": "The Grand Finale", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Full Unified Ensemble (Books 1, 4, 5 & 6)", "themeColor": "#2c2214", "accent": "#fbbf24", "emblem": "🧾", "audioFile": "book-07-readalong.html", "pdfFile": "https://drive.google.com/file/d/1_4iJ6K8JfmoISCG4AD1JmoaicroF4iwy/view?usp=drivesdk", "notes": "Fully voiced grand finale! Every punch card, sidewalk citation, and portal key converges across the Multiverse Portal Hub."}, {"id": "b8", "num": "Book 8", "title": "The Architect of Every Shelf", "subtitle": "Bonus Epilogue Volume", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn", "themeColor": "#152936", "accent": "#38dcf0", "emblem": "📚", "audioFile": "book-08-readalong.html", "pdfFile": "https://drive.google.com/file/d/1dL7m4oVxFyeblo4psn_W7RyoiMiuk92l/view?usp=drivesdk", "notes": "Fully voiced meta-archive coda exploring the hidden blueprint behind every shelf, aisle, and universe — full-color edition."}];
+  const STORAGE_KEY = "nevilleShelfStateV3";
+  const PROFILES = ["Finn", "Duncan", "Poorva", "Matt"];
+  const BOOK_ORDER = ["b1","b2","b3","b4","b5","b6","b7","b8"];
+
+  const EGG_DATA = {
+    trevor: {
+      name: "Trevor",
+      lines: [
+        "Ribbit! Psst—check the armored chicken next.",
+        "Ribbit. Neville forgot my worm budget again.",
+        "Top-shelf lookout reporting: zero dark wizards spotted."
+      ],
+      pitch: 185,
+      type: "ribbit"
+    },
+    chicken: {
+      name: "Evil Chicken Squadron",
+      lines: [
+        "BKAWK! Jetpack fueled. Sunglasses mandatory.",
+        "Tiny chicks in formation—now try Book 8's Key!",
+        "Tactical coop alert: someone left a trolley unreturned."
+      ],
+      pitch: 520,
+      type: "cluck"
+    },
+    bugs: {
+      name: "Subterranean Bug Knights",
+      lines: [
+        "Shells polished. Horns sharpened. Ready for the lower shelf.",
+        "Clink! We guard every footnote beneath Liberty Downs.",
+        "No receipt? No passage through the cavern aisle."
+      ],
+      pitch: 280,
+      type: "chime"
+    },
+    trolleys: {
+      name: "Department of Unreturned Trolleys",
+      lines: [
+        "Beep-boop! Rogue trolley detected on Aisle Infinity.",
+        "Patrol drone online—please return carts before midnight.",
+        "Squeaky left wheel calibrated to maximum chaos."
+      ],
+      pitch: 660,
+      type: "drone"
+    },
+    vex: {
+      name: "Vex (Cameo Telemetry)",
+      lines: [
+        "Cameo signal steady. Brass spiders humming at 98%.",
+        "Shelf diagnostics nominal—logged for Books 3 and 7.",
+        "Visor scan complete: zero unapproved reboots."
+      ],
+      pitch: 590,
+      type: "chime"
+    },
+    frogaletto: {
+      name: "Frogaletto",
+      lines: [
+        "BRR-RBBIT! Watch the brass spiders—they tickle.",
+        "Guardian of the lower-right vault. Snacks accepted.",
+        "Frogaletto approves of full-color Book 8."
+      ],
+      pitch: 140,
+      type: "ribbit"
+    }
+  };
+
+  function loadState() {
+    const def = {
+      profile: "Finn",
+      tvMode: false,
+      muted: false,
+      vaultUnlocked: false,
+      profiles: {
+        "Finn": { lastOpened: "", finished: [] },
+        "Duncan": { lastOpened: "", finished: [] },
+        "Poorva": { lastOpened: "", finished: [] },
+        "Matt": { lastOpened: "", finished: [] }
+      }
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return def;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return def;
+      const out = {
+        profile: PROFILES.includes(parsed.profile) ? parsed.profile : "Finn",
+        tvMode: Boolean(parsed.tvMode),
+        muted: Boolean(parsed.muted),
+        vaultUnlocked: Boolean(parsed.vaultUnlocked),
+        profiles: {}
+      };
+      PROFILES.forEach(p => {
+        const src = (parsed.profiles && parsed.profiles[p]) || {};
+        out.profiles[p] = {
+          lastOpened: typeof src.lastOpened === "string" ? src.lastOpened : "",
+          finished: Array.isArray(src.finished) ? src.finished.filter(x => BOOK_ORDER.includes(x)) : []
+        };
+      });
+      return out;
+    } catch (e) {
+      return def;
+    }
+  }
+
+  let state = loadState();
+  let booksById = Object.fromEntries(FALLBACK_BOOKS.map(b => [b.id, b]));
+  let activeFilter = "all";
+  let currentBookId = null;
+  let tvFocusIdx = 0;
+  let vaultStep = 0; // 0 -> trevor (1) -> chicken (2) -> b8 (unlocked!)
+  let toastTimer = null;
+  let quipTimer = null;
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // DOM refs
+  const moteLayer = document.getElementById("moteLayer");
+  const confettiLayer = document.getElementById("confettiLayer");
+  const profileBar = document.getElementById("profileBar");
+  const tvBtn = document.getElementById("tvBtn");
   const filterBar = document.getElementById("filterBar");
+  const musicBtn = document.getElementById("musicBtn");
   const cabinetStage = document.getElementById("cabinetStage");
-  const sourceNote = document.getElementById("sourceNote");
+  const quipBubble = document.getElementById("quipBubble");
+  const quipName = document.getElementById("quipName");
+  const quipText = document.getElementById("quipText");
+  const continueBtn = document.getElementById("continueBtn");
+  const progressPill = document.getElementById("progressPill");
+  const achPill = document.getElementById("achPill");
   const soonBadge = document.getElementById("soonBadge");
+  const vaultKeyBtn = document.getElementById("vaultKeyBtn");
+  const sourceNote = document.getElementById("sourceNote");
+  const toastEl = document.getElementById("toast");
+
   const modalBg = document.getElementById("modalBg");
   const mVol = document.getElementById("mVol");
   const mTitle = document.getElementById("mTitle");
   const mBadges = document.getElementById("mBadges");
   const mAudioLink = document.getElementById("mAudioLink");
   const mPdfLink = document.getElementById("mPdfLink");
+  const mFinishBtn = document.getElementById("mFinishBtn");
+  const mVaultBtn = document.getElementById("mVaultBtn");
   const closeModal = document.getElementById("closeModal");
 
-  let booksById = Object.fromEntries(FALLBACK_BOOKS.map(b => [b.id, b]));
-  let activeFilter = "all";
+  const vaultBg = document.getElementById("vaultBg");
+  const closeVault = document.getElementById("closeVault");
 
+  // Drifting dust motes (respects prefers-reduced-motion)
+  function spawnMotes() {
+    if (!moteLayer) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 24; i++) {
+      const m = document.createElement("span");
+      m.className = "mote " + (i % 2 === 0 ? "gold" : "cyan");
+      const size = 2 + (i % 4) * 1.1;
+      m.style.width = size + "px";
+      m.style.height = size + "px";
+      m.style.left = ((i * 37) % 100) + "%";
+      m.style.top = (18 + ((i * 29) % 78)) + "%";
+      m.style.setProperty("--dur", (11 + (i % 7) * 2.2) + "s");
+      m.style.setProperty("--delay", (-1 * (i * 1.7)) + "s");
+      m.style.setProperty("--drift", ((i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 12)) + "px");
+      frag.appendChild(m);
+    }
+    moteLayer.appendChild(frag);
+  }
+  spawnMotes();
+
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms || 2600);
+  }
+
+  function fireConfetti() {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const colors = ["#f7d88f", "#48e5f7", "#4ade80", "#d8b4fe", "#fbbf24"];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 42; i++) {
+      const c = document.createElement("span");
+      c.className = "confetti";
+      c.style.left = (Math.random() * 100) + "%";
+      c.style.top = "-14px";
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random() * 0.45) + "s";
+      c.style.setProperty("--dx", (Math.random() * 140 - 70) + "px");
+      frag.appendChild(c);
+    }
+    confettiLayer.appendChild(frag);
+    setTimeout(() => { confettiLayer.innerHTML = ""; }, 3100);
+  }
+
+  // ---- Pure Web Audio API Mysterious Enchanted Library Soundscape ----
+  let audioCtx = null;
+  let masterGain = null;
+  let arpTimer = null;
+  let shimmerTimer = null;
+  let musicStarted = false;
+  let padStarted = false;
+
+  const SCALE = [293.66, 349.23, 440.00, 523.25, 659.25, 392.00, 466.16, 587.33]; // D minor mystical
+  let noteStep = 0;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = state.muted ? 0.0 : 0.22;
+      masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function startAmbientMusic() {
+    if (state.muted) return;
+    const ctx = ensureAudio();
+    if (!ctx || !masterGain) return;
+    musicStarted = true;
+
+    const now = ctx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    masterGain.gain.linearRampToValueAtTime(0.22, now + 1.2);
+
+    if (!padStarted) {
+      padStarted = true;
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 340;
+      const padGain = ctx.createGain();
+      padGain.gain.value = 0.14;
+      lp.connect(padGain);
+      padGain.connect(masterGain);
+
+      // Soft warm D2 + A2 + F3 minor chord drone
+      [73.42, 110.0, 174.61].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.value = freq;
+        osc.detune.value = idx === 1 ? -4 : (idx === 2 ? 5 : 0);
+        osc.connect(lp);
+        osc.start();
+      });
+
+      // Gentle filter breathing LFO
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 0.07;
+      lfoGain.gain.value = 95;
+      lfo.connect(lfoGain);
+      lfoGain.connect(lp.frequency);
+      lfo.start();
+    }
+
+    if (!arpTimer) {
+      const playCelesta = () => {
+        if (state.muted || !audioCtx || audioCtx.state !== "running") return;
+        const t = audioCtx.currentTime;
+        const freq = SCALE[(noteStep * 3 + Math.floor(Math.random() * 2)) % SCALE.length];
+        noteStep++;
+
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.11, t + 0.06);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+
+        // Soft sparkle overtone
+        const over = audioCtx.createOscillator();
+        const oEnv = audioCtx.createGain();
+        over.type = "triangle";
+        over.frequency.setValueAtTime(freq * 2, t);
+        oEnv.gain.setValueAtTime(0.0001, t);
+        oEnv.gain.linearRampToValueAtTime(0.025, t + 0.03);
+        oEnv.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+
+        osc.connect(env); env.connect(masterGain);
+        over.connect(oEnv); oEnv.connect(masterGain);
+        osc.start(t); osc.stop(t + 2.9);
+        over.start(t); over.stop(t + 1.2);
+      };
+      playCelesta();
+      arpTimer = setInterval(playCelesta, 2350);
+    }
+
+    if (!shimmerTimer) {
+      shimmerTimer = setInterval(() => {
+        if (state.muted || !audioCtx || audioCtx.state !== "running") return;
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1174.66, t); // D6 shimmer
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.028, t + 0.08);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+        osc.connect(env); env.connect(masterGain);
+        osc.start(t); osc.stop(t + 2.5);
+      }, 9200);
+    }
+    updateMusicUI();
+  }
+
+  function updateMusicUI() {
+    if (state.muted) {
+      musicBtn.innerHTML = "&#128263; Muted";
+      musicBtn.classList.remove("playing");
+      musicBtn.setAttribute("aria-pressed", "false");
+    } else {
+      musicBtn.innerHTML = "&#128266; Music";
+      musicBtn.classList.toggle("playing", musicStarted);
+      musicBtn.setAttribute("aria-pressed", "true");
+    }
+  }
+
+  function playSfx(kind, pitch) {
+    if (state.muted) return;
+    const ctx = ensureAudio();
+    if (!ctx || !masterGain) return;
+    const t = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const env = ctx.createGain();
+
+    if (kind === "open") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, t);
+      osc.frequency.exponentialRampToValueAtTime(783.99, t + 0.14);
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.14, t + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      osc.connect(env); env.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.48);
+    } else if (kind === "ribbit") {
+      osc.type = "sawtooth";
+      const lp = ctx.createBiquadFilter();
+      lp.type = "bandpass";
+      lp.frequency.value = (pitch || 180) * 2.2;
+      osc.frequency.setValueAtTime(pitch || 180, t);
+      osc.frequency.exponentialRampToValueAtTime((pitch || 180) * 1.65, t + 0.09);
+      osc.frequency.exponentialRampToValueAtTime((pitch || 180) * 0.9, t + 0.18);
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.08, t + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(lp); lp.connect(env); env.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.24);
+    } else if (kind === "cluck") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(480, t);
+      osc.frequency.exponentialRampToValueAtTime(760, t + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(340, t + 0.14);
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.1, t + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      osc.connect(env); env.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.2);
+    } else if (kind === "vault") {
+      [587.33, 739.99, 880, 1174.66].forEach((f, idx) => {
+        const o = ctx.createOscillator();
+        const e = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        const st = t + idx * 0.08;
+        e.gain.setValueAtTime(0.0001, st);
+        e.gain.linearRampToValueAtTime(0.12, st + 0.03);
+        e.gain.exponentialRampToValueAtTime(0.0001, st + 0.9);
+        o.connect(e); e.connect(ctx.destination);
+        o.start(st); o.stop(st + 0.95);
+      });
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(pitch || 600, t);
+      osc.frequency.exponentialRampToValueAtTime((pitch || 600) * 1.25, t + 0.12);
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(0.09, t + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc.connect(env); env.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.3);
+    }
+  }
+
+  function fadeMusicOut(ms) {
+    if (!audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    masterGain.gain.linearRampToValueAtTime(0.0001, now + (ms || 240) / 1000);
+  }
+
+  // Arm music on very first gesture anywhere on the page (iOS Safari safe)
+  function armFirstGesture() {
+    if (!state.muted && !musicStarted) startAmbientMusic();
+  }
+  document.addEventListener("pointerdown", armFirstGesture, { once: true, passive: true });
+  document.addEventListener("keydown", armFirstGesture, { once: true, passive: true });
+
+  musicBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    state.muted = !state.muted;
+    saveState();
+    if (state.muted) {
+      fadeMusicOut(200);
+    } else {
+      startAmbientMusic();
+      playSfx("chime", 659);
+    }
+    updateMusicUI();
+  });
+
+  // ---- Profile / Progress / Achievements ----
+  function getProfileData() {
+    return state.profiles[state.profile] || (state.profiles[state.profile] = { lastOpened: "", finished: [] });
+  }
+
+  function getAchievement(count, finished) {
+    if (count >= 8) return "&#128081; Master of Every Shelf — All 8!";
+    if (count >= 4) return "&#11088; Halfway Hero (" + count + "/8)";
+    if (finished.includes("b2")) return "&#128275; Aisle Zero Unlocked";
+    return "";
+  }
+
+  function renderProfileUI() {
+    document.body.classList.toggle("mode-tv", state.tvMode);
+    if (tvBtn) {
+      tvBtn.classList.toggle("active", state.tvMode);
+      tvBtn.setAttribute("aria-pressed", state.tvMode ? "true" : "false");
+    }
+    profileBar.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.profile === state.profile);
+    });
+
+    const p = getProfileData();
+    const count = p.finished.length;
+    progressPill.textContent = state.profile + ": " + count + " / 8 Finished";
+
+    const ach = getAchievement(count, p.finished);
+    if (ach) {
+      achPill.innerHTML = ach;
+      achPill.style.display = "inline-flex";
+    } else {
+      achPill.style.display = "none";
+    }
+
+    if (p.lastOpened && booksById[p.lastOpened]) {
+      const lb = booksById[p.lastOpened];
+      continueBtn.textContent = "Continue: " + lb.num;
+      continueBtn.style.display = "inline-flex";
+    } else {
+      continueBtn.style.display = "none";
+    }
+
+    vaultKeyBtn.classList.toggle("unlocked", state.vaultUnlocked);
+  }
+
+  profileBar.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.profile = btn.dataset.profile;
+      saveState();
+      renderProfileUI();
+      showToast("Switched to " + state.profile);
+      updateTvFocus();
+    });
+  });
+
+  if (tvBtn) {
+    tvBtn.addEventListener("click", () => {
+      state.tvMode = !state.tvMode;
+      saveState();
+      renderProfileUI();
+      updateTvFocus();
+      showToast(state.tvMode ? "Family TV mode ON" : "Family TV mode OFF");
+    });
+  }
+
+  continueBtn.addEventListener("click", () => {
+    const p = getProfileData();
+    if (p.lastOpened && booksById[p.lastOpened]) openChoiceModal(p.lastOpened);
+  });
+
+  // ---- Filters ----
   function applyFilter() {
     filterBar.querySelectorAll(".pill-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.filter === activeFilter);
@@ -422,15 +1316,42 @@
       btn.classList.toggle("dimmed", activeFilter !== "all" && st !== activeFilter);
     });
   }
+  filterBar.querySelectorAll(".pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
 
+  // ---- Book Choice Modal ----
   function openChoiceModal(bookId) {
     const b = booksById[bookId];
     if (!b) return;
+    currentBookId = bookId;
+
+    const p = getProfileData();
+    const isLast = p.lastOpened === bookId;
+    const isDone = p.finished.includes(bookId);
+
+    // Secret 3-tap unlock check: Trevor -> Evil Chicken -> Book 8
+    if (bookId === "b8" && vaultStep === 2 && !state.vaultUnlocked) {
+      state.vaultUnlocked = true;
+      vaultStep = 0;
+      saveState();
+      playSfx("vault");
+      fireConfetti();
+      showToast("Secret Vault of Aisle ∞ Unlocked!", 3600);
+      renderProfileUI();
+    }
+
     mVol.textContent = b.num + (b.subtitle ? " • " + b.subtitle : "");
     mTitle.textContent = b.title;
 
     const statusCls = b.status === "full" ? "mb-full" : "mb-partial";
-    mBadges.innerHTML = `<span class="m-badge ${statusCls}">${b.voicing}</span><span class="m-badge mb-pages">${b.pages} pp.</span>`;
+    let badgesHtml = `<span class="m-badge ${statusCls}">${b.voicing}</span><span class="m-badge mb-pages">${b.pages} pp.</span>`;
+    if (isLast) badgesHtml += `<span class="m-badge mb-last">Last Opened</span>`;
+    if (isDone) badgesHtml += `<span class="m-badge mb-done">&#10003; Finished</span>`;
+    mBadges.innerHTML = badgesHtml;
 
     mAudioLink.setAttribute("href", b.audioFile || "#");
     mPdfLink.setAttribute("href", b.pdfFile || "#");
@@ -442,33 +1363,174 @@
       mPdfLink.removeAttribute("rel");
     }
 
+    mFinishBtn.classList.toggle("is-done", isDone);
+    mFinishBtn.innerHTML = isDone ? "&#10003; Finished (" + state.profile + ")" : "&#9734; Mark Finished (" + state.profile + ")";
+
+    mVaultBtn.style.display = (bookId === "b8" && state.vaultUnlocked) ? "flex" : "none";
+
     modalBg.classList.add("open");
+    playSfx("open");
     closeModal.focus({ preventScroll: true });
   }
 
   function closeChoiceModal() {
     modalBg.classList.remove("open");
+    currentBookId = null;
   }
 
-  cabinetStage.querySelectorAll(".book-hotspot").forEach(btn => {
-    btn.addEventListener("click", () => openChoiceModal(btn.dataset.bookId));
+  mAudioLink.addEventListener("click", (ev) => {
+    if (!currentBookId) return;
+    const p = getProfileData();
+    p.lastOpened = currentBookId;
+    saveState();
+    renderProfileUI();
+    const href = mAudioLink.getAttribute("href");
+    if (href && href !== "#" && !state.muted) {
+      ev.preventDefault();
+      fadeMusicOut(220);
+      setTimeout(() => { window.location.href = href; }, 190);
+    }
   });
 
-  filterBar.querySelectorAll(".pill-btn").forEach(btn => {
+  mPdfLink.addEventListener("click", () => {
+    if (!currentBookId) return;
+    const p = getProfileData();
+    p.lastOpened = currentBookId;
+    saveState();
+    renderProfileUI();
+  });
+
+  mFinishBtn.addEventListener("click", () => {
+    if (!currentBookId) return;
+    const p = getProfileData();
+    const idx = p.finished.indexOf(currentBookId);
+    const prevCount = p.finished.length;
+    if (idx === -1) {
+      p.finished.push(currentBookId);
+      if (p.finished.length === 8) {
+        playSfx("vault");
+        fireConfetti();
+        showToast("Master of Every Shelf — All 8 finished!", 3600);
+      } else if (p.finished.length === 4 && prevCount < 4) {
+        fireConfetti();
+        showToast("Badge Unlocked: Halfway Hero!");
+      } else if (currentBookId === "b2") {
+        showToast("Badge Unlocked: Aisle Zero Unlocked!");
+      }
+    } else {
+      p.finished.splice(idx, 1);
+    }
+    saveState();
+    renderProfileUI();
+    openChoiceModal(currentBookId);
+  });
+
+  mVaultBtn.addEventListener("click", () => {
+    closeChoiceModal();
+    openVault();
+  });
+
+  cabinetStage.querySelectorAll(".book-hotspot").forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.filter;
-      applyFilter();
+      tvFocusIdx = idx;
+      openChoiceModal(btn.dataset.bookId);
     });
   });
 
   closeModal.addEventListener("click", closeChoiceModal);
-  modalBg.addEventListener("click", (ev) => {
-    if (ev.target === modalBg) closeChoiceModal();
-  });
-  window.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape" && modalBg.classList.contains("open")) closeChoiceModal();
+  modalBg.addEventListener("click", (ev) => { if (ev.target === modalBg) closeChoiceModal(); });
+
+  // ---- Secret Vault Modal ----
+  function openVault() {
+    vaultBg.classList.add("open");
+    playSfx("vault");
+    closeVault.focus({ preventScroll: true });
+  }
+  function closeVaultModal() {
+    vaultBg.classList.remove("open");
+  }
+  vaultKeyBtn.addEventListener("click", openVault);
+  closeVault.addEventListener("click", closeVaultModal);
+  vaultBg.addEventListener("click", (ev) => { if (ev.target === vaultBg) closeVaultModal(); });
+
+  // ---- Side-Cubby Easter Eggs + Secret Sequence ----
+  const eggCounts = {};
+  cabinetStage.querySelectorAll(".egg-hotspot").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.egg;
+      const data = EGG_DATA[key];
+      if (!data) return;
+
+      btn.classList.remove("pop");
+      void btn.offsetWidth;
+      btn.classList.add("pop");
+
+      eggCounts[key] = (eggCounts[key] || 0) + 1;
+      const line = data.lines[(eggCounts[key] - 1) % data.lines.length];
+
+      // Position speech bubble cleanly inside cabinet near tapped cubby
+      const leftVal = parseFloat(btn.style.left) || 5;
+      const topVal = parseFloat(btn.style.top) || 40;
+      if (leftVal > 50) {
+        quipBubble.style.left = "auto";
+        quipBubble.style.right = "3%";
+      } else {
+        quipBubble.style.right = "auto";
+        quipBubble.style.left = "3%";
+      }
+      quipBubble.style.top = Math.max(8, topVal - 14) + "%";
+
+      quipName.textContent = data.name;
+      quipText.textContent = line;
+      quipBubble.classList.add("show");
+      if (quipTimer) clearTimeout(quipTimer);
+      quipTimer = setTimeout(() => quipBubble.classList.remove("show"), 3200);
+
+      playSfx(data.type, data.pitch);
+
+      // Secret 3-tap sequence: Trevor -> Evil Chicken -> Book 8
+      if (key === "trevor") {
+        vaultStep = 1;
+      } else if (key === "chicken" && vaultStep === 1) {
+        vaultStep = 2;
+        showToast("Clue 2/3 lit! Now tap Book 8...", 2400);
+      } else if (key !== "chicken") {
+        vaultStep = 0;
+      }
+    });
   });
 
+  // ---- Keyboard navigation for Family TV remote / desktop ----
+  function updateTvFocus() {
+    const btns = cabinetStage.querySelectorAll(".book-hotspot");
+    btns.forEach((b, i) => b.classList.toggle("tv-focus", state.tvMode && i === tvFocusIdx));
+  }
+
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      if (vaultBg.classList.contains("open")) { closeVaultModal(); return; }
+      if (modalBg.classList.contains("open")) { closeChoiceModal(); return; }
+      return;
+    }
+    if (modalBg.classList.contains("open") || vaultBg.classList.contains("open")) return;
+
+    const btns = cabinetStage.querySelectorAll(".book-hotspot");
+    if (!btns.length) return;
+    if (["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(ev.key)) {
+      ev.preventDefault();
+      if (ev.key === "ArrowRight") tvFocusIdx = (tvFocusIdx + 1) % btns.length;
+      if (ev.key === "ArrowLeft") tvFocusIdx = (tvFocusIdx - 1 + btns.length) % btns.length;
+      if (ev.key === "ArrowDown") tvFocusIdx = (tvFocusIdx + 4) % btns.length;
+      if (ev.key === "ArrowUp") tvFocusIdx = (tvFocusIdx - 4 + btns.length) % btns.length;
+      btns[tvFocusIdx].focus({ preventScroll: true });
+      updateTvFocus();
+    } else if (ev.key === "Enter" && state.tvMode) {
+      ev.preventDefault();
+      openChoiceModal(btns[tvFocusIdx].dataset.bookId);
+    }
+  });
+
+  // ---- Sync live books.json ----
   function syncFromBooks(data) {
     if (!Array.isArray(data)) return;
     booksById = Object.fromEntries(data.map(b => [b.id, b]));
@@ -476,12 +1538,22 @@
     const fullCount = mainBooks.filter(b => b.status === "full").length;
     const partialCount = mainBooks.filter(b => b.status === "partial").length;
 
-    const btnAll = filterBar.querySelector('[data-filter="all"]');
-    const btnFull = filterBar.querySelector('[data-filter="full"]');
-    const btnPartial = filterBar.querySelector('[data-filter="partial"]');
-    if (btnAll) btnAll.textContent = "All (" + mainBooks.length + ")";
-    if (btnFull) btnFull.textContent = "Fully Voiced (" + fullCount + ")";
-    if (btnPartial) btnPartial.textContent = "Partially Voiced (" + partialCount + ")";
+    filterBar.innerHTML = "";
+    const makeFilter = (key, label) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill-btn" + (activeFilter === key ? " active" : "");
+      btn.dataset.filter = key;
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        activeFilter = key;
+        applyFilter();
+      });
+      return btn;
+    };
+    filterBar.appendChild(makeFilter("all", "All (" + mainBooks.length + ")"));
+    filterBar.appendChild(makeFilter("full", "Full (" + fullCount + ")"));
+    if (partialCount > 0) filterBar.appendChild(makeFilter("partial", "Partial (" + partialCount + ")"));
 
     cabinetStage.querySelectorAll(".book-hotspot").forEach(btn => {
       const b = booksById[btn.dataset.bookId];
@@ -496,9 +1568,12 @@
       soonBadge.textContent = (queued.emblem ? queued.emblem + " " : "") + queued.num + ": " + queued.title + " — Coming Soon";
     }
 
+    renderProfileUI();
     applyFilter();
   }
 
+  updateMusicUI();
+  renderProfileUI();
   fetch("./books.json", { cache: "no-store" })
     .then(res => {
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -506,7 +1581,7 @@
     })
     .then(data => {
       syncFromBooks(data);
-      sourceNote.textContent = "Tap any book frame to choose Audiobook (Read-Along) or PDF • Synced with books.json";
+      sourceNote.textContent = "Tap any book to choose Audiobook or PDF • Try tapping the figurines";
     })
     .catch(() => {
       syncFromBooks(FALLBACK_BOOKS);
