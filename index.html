@@ -115,9 +115,10 @@
     border: none;
     background: transparent;
     color: #dfd0b8;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 5px 10px;
+    min-height: 32px;
+    padding: 6px 11px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -135,10 +136,10 @@
     border: 1px solid rgba(214, 164, 78, 0.42);
     background: rgba(24, 15, 10, 0.92);
     color: #efe3cf;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
-    min-height: 30px;
-    padding: 0 11px;
+    min-height: 32px;
+    padding: 0 12px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.16s ease;
@@ -168,9 +169,10 @@
     border: none;
     background: transparent;
     color: #cfe9f2;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 5px 9px;
+    min-height: 32px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -702,6 +704,27 @@
     .trophy-actions, #closeTrophy { display: none !important; }
   }
 
+  .m-seg.dog-btn { display: inline-flex; align-items: center; justify-content: center; padding: 2px 9px; min-height: 32px; }
+  .dog-svg { width: 23px; height: 23px; display: block; transition: transform 0.14s ease; }
+  body.tv-mode .dog-svg { width: 28px; height: 28px; }
+  .seg-btn:active, .pill-btn:active, .m-seg:active { transform: scale(0.94); }
+  .m-seg.dog-btn.barking .dog-svg { animation: dogBounce 0.32s ease-in-out infinite alternate; }
+  @keyframes dogBounce {
+    from { transform: translateY(0) rotate(-6deg) scale(1); }
+    to { transform: translateY(-2.5px) rotate(6deg) scale(1.14); }
+  }
+  .yt-open-btn {
+    display: block; margin-top: 6px; padding: 7px 10px; border-radius: 8px;
+    background: linear-gradient(135deg, #f5d388, #c68e32); color: #160d06;
+    font-size: 11.5px; font-weight: 800; text-align: center; text-decoration: none;
+  }
+  .yt-open-btn:hover { filter: brightness(1.08); }
+  .yt-rick-banner {
+    padding: 12px 10px; text-align: center; border-radius: 8px;
+    background: linear-gradient(135deg, rgba(64, 24, 58, 0.92), rgba(16, 42, 68, 0.92));
+    border: 1px solid rgba(244, 114, 182, 0.55);
+    color: #ffe8a3; font-size: 12.5px; font-weight: 800; line-height: 1.35;
+  }
   .m-seg.active[data-music="mystery_q2"] {
     background: linear-gradient(135deg, #f472b6, #fbbf24);
     color: #1c0814;
@@ -813,7 +836,109 @@
   body.mode-tv .fb-modal { width: min(100%, 660px); }
   body.mode-tv .fb-text { font-size: 17px; }
   body.mode-tv .fb-cat { font-size: 14px; padding: 8px 14px; }
+
+  /* Subtle 3D diorama tilt / parallax */
+  .stage-wrap { perspective: 1400px; }
+  .cabinet-stage {
+    transform-style: preserve-3d;
+    transition: transform 0.22s ease-out;
+  }
+  .mote-layer { transition: transform 0.25s ease-out; }
+
+  /* One-time "discover me" sparkle wave (fades cleanly to zero) */
+  .egg-hotspot.sparkle-wave {
+    animation: discoverWave 1.45s ease-in-out 1 both;
+  }
+  @keyframes discoverWave {
+    0% { border-color: transparent; box-shadow: none; background: transparent; }
+    30% {
+      border-color: rgba(247, 216, 143, 0.92);
+      background: rgba(72, 229, 247, 0.12);
+      box-shadow: 0 0 24px rgba(247, 216, 143, 0.8), inset 0 0 14px rgba(72, 229, 247, 0.35);
+    }
+    65% {
+      border-color: rgba(72, 229, 247, 0.7);
+      background: rgba(72, 229, 247, 0.05);
+      box-shadow: 0 0 16px rgba(72, 229, 247, 0.45);
+    }
+    100% { border-color: transparent; box-shadow: none; background: transparent; }
+  }
+
+  /* Connected Story Timeline inside Secret Vault */
+  .timeline-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 24px;
+    margin-top: 6px;
+  }
+  .timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--brass-bright), #c084fc, var(--cyan));
+    border-radius: 2px;
+  }
+  .tl-node {
+    position: relative;
+    background: rgba(8, 12, 20, 0.86);
+    border: 1px solid rgba(214, 164, 78, 0.34);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .tl-node::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid #0b0704;
+    box-shadow: 0 0 10px rgba(72, 229, 247, 0.8);
+  }
+  .tl-node.teaser {
+    border-color: rgba(192, 132, 252, 0.62);
+    background: linear-gradient(135deg, rgba(44, 18, 42, 0.88), rgba(14, 34, 32, 0.88));
+  }
+  .tl-node.teaser::before { background: #c084fc; box-shadow: 0 0 10px rgba(192, 132, 252, 0.85); }
+  .tl-node.finale {
+    border-color: rgba(247, 216, 143, 0.72);
+    box-shadow: 0 0 18px rgba(247, 216, 143, 0.16);
+  }
+  .tl-node.finale::before { background: var(--brass-bright); box-shadow: 0 0 12px rgba(247, 216, 143, 0.9); }
+  .tl-tag {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 2px;
+  }
+  .tl-node.teaser .tl-tag { color: #e9d5ff; }
+  .tl-node.finale .tl-tag { color: var(--brass-bright); }
+  .tl-title {
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    color: var(--brass-bright);
+    margin-bottom: 3px;
+  }
+  .tl-desc {
+    font-size: 12px;
+    color: #dde5f0;
+    line-height: 1.42;
+  }
+  body.mode-tv .tl-title { font-size: 19px; }
+  body.mode-tv .tl-desc { font-size: 15.5px; line-height: 1.5; }
+  body.mode-tv .tl-tag { font-size: 11.5px; }
   @media (prefers-reduced-motion: reduce) {
+    .cabinet-stage, .mote-layer { transform: none !important; transition: none !important; }
+    .egg-hotspot.sparkle-wave { animation: none !important; }
     .lightning-flash { display: none !important; }
     .mote-layer, .confetti-layer { display: none !important; }
     .cabinet-stage { animation: none !important; }
@@ -847,7 +972,7 @@
         <button class="m-seg" type="button" data-music="mysterious" title="Mysterious Library Music">&#127769; Mysterious</button>
         <button class="m-seg" type="button" data-music="epic" title="Upbeat Epic Adventure Music">&#9889; Epic</button>
         <button class="m-seg" type="button" data-music="xmas" title="Cozy Holiday Music">&#127876; Xmas</button>
-        <button class="m-seg" type="button" data-music="doog" title="Bouncy doog doog doog groove">doog doog doog</button>
+        <button class="m-seg dog-btn" type="button" data-music="doog" title="Taco — doog doog doog" aria-label="Taco: doog doog doog"><svg class="dog-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 24.5 Q16 21.8 26.5 24.5 L25.2 29.8 Q16 31.2 6.8 29.8 Z" fill="#c39557" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M8 26.6 Q16 25.1 24 26.6" fill="none" stroke="#8f6331" stroke-width="0.9" stroke-dasharray="2.1 1.6" stroke-linecap="round"/><path d="M7.6 10.6 C4.4 11.4 2.7 15.6 4.0 19.6 C4.8 21.8 7.5 21.6 9.0 19.3 C10.0 17.7 9.9 13.0 7.6 10.6 Z" fill="#d49b5a" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M24.4 10.6 C27.6 11.4 29.3 15.6 28.0 19.6 C27.2 21.8 24.5 21.6 23.0 19.3 C22.0 17.7 22.1 13.0 24.4 10.6 Z" fill="#d49b5a" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.8 13.2 C5.4 14.2 5.0 16.8 5.6 18.8" fill="none" stroke="#edd0a0" stroke-width="1.3" stroke-linecap="round"/><path d="M25.2 13.2 C26.6 14.2 27.0 16.8 26.4 18.8" fill="none" stroke="#edd0a0" stroke-width="1.3" stroke-linecap="round"/><path d="M8.0 13.8 C7.3 9.2 10.2 5.6 13.4 5.2 C14.9 4.2 17.1 4.2 18.6 5.2 C21.8 5.6 24.7 9.2 24.0 13.8 C24.7 17.6 22.5 22.2 16 22.5 C9.5 22.2 7.3 17.6 8.0 13.8 Z" fill="#f5e2c1" stroke="#472b14" stroke-width="1.25" stroke-linejoin="round"/><path d="M12.2 7.4 Q16 5.8 19.8 7.4" fill="none" stroke="#fff7e9" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="16" cy="17.7" rx="5.6" ry="3.9" fill="#fff6e6"/><circle cx="12.2" cy="13.5" r="1.9" fill="#1b1008"/><circle cx="19.8" cy="13.5" r="1.9" fill="#1b1008"/><circle cx="11.6" cy="12.9" r="0.62" fill="#ffffff"/><circle cx="19.2" cy="12.9" r="0.62" fill="#ffffff"/><path d="M14.1 16.0 C14.1 15.1 17.9 15.1 17.9 16.0 C17.9 17.2 16.8 17.9 16.0 17.9 C15.2 17.9 14.1 17.2 14.1 16.0 Z" fill="#1d1108"/><ellipse cx="15.3" cy="15.7" rx="0.7" ry="0.32" fill="#5e4330"/><path d="M16 17.8 L16 19.3" stroke="#472b14" stroke-width="1.15" stroke-linecap="round"/><path d="M13.2 18.8 Q14.6 20.5 16 19.3 Q17.4 20.5 18.8 18.8" fill="none" stroke="#472b14" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="10.4" cy="23.6" rx="3.0" ry="2.2" fill="#f5e2c1" stroke="#472b14" stroke-width="1.15"/><ellipse cx="21.6" cy="23.6" rx="3.0" ry="2.2" fill="#f5e2c1" stroke="#472b14" stroke-width="1.15"/><path d="M9.6 24.4 L9.6 23.2 M11.2 24.4 L11.2 23.2 M20.8 24.4 L20.8 23.2 M22.4 24.4 L22.4 23.2" stroke="#b98a52" stroke-width="0.9" stroke-linecap="round"/></svg></button>
         <button class="m-seg" type="button" data-music="mystery_q" title="Mystery Track">?</button>
         <button class="m-seg" type="button" data-music="mystery_q2" title="Mystery Track">??</button>
         <button class="m-seg" type="button" data-music="silent" title="Silent / Bedtime Quiet">&#128263; Silent</button>
@@ -959,6 +1084,7 @@
     <div class="vault-tabs" role="tablist">
       <button class="v-tab active" type="button" id="tabLoreBtn" role="tab" aria-selected="true">&#128220; Lore &amp; Villain Files</button>
       <button class="v-tab" type="button" id="tabQuizBtn" role="tab" aria-selected="false">&#127918; Lore Trivia Quiz</button>
+      <button class="v-tab" type="button" id="tabTimelineBtn" role="tab" aria-selected="false">&#128506; Story Timeline</button>
     </div>
     <div id="vaultLoreView" class="lore-grid">
       <div class="lore-card">
@@ -1018,6 +1144,53 @@
       </div>
     </div>
     <div id="vaultQuizView" class="quiz-box" style="display:none;"></div>
+    <div id="vaultTimelineView" class="timeline-list" style="display:none;">
+      <div class="tl-node">
+        <div class="tl-tag">Book 1 &bull; Opening Portal</div>
+        <div class="tl-title">Neville Longbottom Goes to Walmart</div>
+        <div class="tl-desc">Fluorescent aisles crack open into the Multiverse Portal Hub—linking Hogwarts, Lockwood Glen, Cybertron, Chicken Palace, and Frogonia as Neville rallies Poorva, Taco, Duncan, Finn, and Trevor.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-tag">Book 2 &bull; Vault Clue</div>
+        <div class="tl-title">Aisle Zero: The Portal Vault</div>
+        <div class="tl-desc">Deeper inside Aisle Zero, upgraded portal vaults reveal silent Lockwood Glen clues and hint that someone is rewriting the rules behind the shelves.</div>
+      </div>
+      <div class="tl-node teaser">
+        <div class="tl-tag">Book 2B &bull; Coming Soon Teaser</div>
+        <div class="tl-title">Mirror Aisle: The Inverted Checkout</div>
+        <div class="tl-desc">An emerald-and-crimson side volume waiting between Books 2 and 3, where price tags run backward, mirror variants guard the registers, and one misplaced receipt holds a secret lane.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-tag">Book 3 &bull; Chaos &amp; Cameo</div>
+        <div class="tl-title">Aisle Infinity: The Bramble Heist</div>
+        <div class="tl-desc">Clockwork Patchwork Jester and Seraphine crash Aisle Infinity as Ken Bramble's deadpan Vermontology influence and Walter Finch's rivalry step into the light (with a brief Vex cameo alongside Poorva).</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-tag">Book 4 &bull; Shadow Escalation</div>
+        <div class="tl-title">The Liberty Downs Reckoning</div>
+        <div class="tl-desc">Ken Bramble vs. Walter Finch escalates beneath towering skies—as Boss 1, the 4-eyed Boss 2, and the Dark Sorcerer test Duncan's coding/portal hacks, Finn's Creeper &amp; scope, and Evil Chicken's chaotic arrival.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-tag">Book 5 &bull; Bureaucracy Unleashed</div>
+        <div class="tl-title">The Department of Unreturned Trolleys</div>
+        <div class="tl-desc">A scorched crimson summons drags Ken Bramble and Walter Finch onto the exact same Tuesday committee desk while animated trolleys spin out of control.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-tag">Book 6 &bull; Unified Front</div>
+        <div class="tl-title">The Awning of Liberty Downs</div>
+        <div class="tl-desc">Every rival and hero from Books 1, 4, and 5 converges beneath the legendary awning as storm clouds gather for the final countdown.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-tag">Book 7 &bull; Grand Convergence</div>
+        <div class="tl-title">The Last Receipt of Liberty Downs</div>
+        <div class="tl-desc">Every punch card, sidewalk citation, portal key, and friend collides across the Hub (including one more tasteful Vex cameo alongside Poorva) to seal the storm.</div>
+      </div>
+      <div class="tl-node finale">
+        <div class="tl-tag">Book 8 &bull; Golden Key Cliffhanger</div>
+        <div class="tl-title">The Architect of Every Shelf</div>
+        <div class="tl-desc">Full-color meta-archive finale revealing the blueprint behind every aisle, shelf, and universe—ending with the glowing golden key humming toward the next chapter.</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1044,7 +1217,7 @@
     <button class="yt-close" id="ytClose" type="button" aria-label="Close music player">&times;</button>
   </div>
   <div class="yt-frame-wrap" id="ytFrameWrap"></div>
-  <a class="yt-fallback" href="https://www.youtube.com/watch?v=86RKEKEXsXE" target="_blank" rel="noopener noreferrer">Open on YouTube if player doesn't autoplay &#8599;</a>
+  <a class="yt-open-btn" id="ytOpenBtn" href="https://www.youtube.com/watch?v=86RKEKEXsXE" target="_blank" rel="noopener noreferrer">Play on YouTube &#8599;</a>
 </div>
 
 <!-- Suggest an Update / Feedback Modal (localStorage only — no personal email in public repo) -->
@@ -1192,6 +1365,8 @@
   const tabQuizBtn = document.getElementById("tabQuizBtn");
   const vaultLoreView = document.getElementById("vaultLoreView");
   const vaultQuizView = document.getElementById("vaultQuizView");
+  const tabTimelineBtn = document.getElementById("tabTimelineBtn");
+  const vaultTimelineView = document.getElementById("vaultTimelineView");
 
   // Drifting dust motes
   function spawnMotes() {
@@ -1249,11 +1424,13 @@
   let epicGain = null;
   let xmasGain = null;
   let doogGain = null;
+  let rickGain = null;
   let noiseBuf = null;
   let mysStarted = false;
   let epicTimer = null;
   let xmasTimer = null;
   let doogTimer = null;
+  let rickTimer = null;
   let activeMusicRunning = false;
 
   const MYS_SCALE = [293.66, 349.23, 440.00, 523.25, 659.25, 392.00, 466.16, 587.33];
@@ -1293,12 +1470,13 @@
       if (!AC) return null;
       audioCtx = new AC();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = (state.musicMode === "silent" || state.musicMode === "mystery_q" || state.musicMode === "mystery_q2") ? 0.0001 : 0.24;
+      masterGain.gain.value = (state.musicMode === "silent" || state.musicMode === "mystery_q") ? 0.0001 : 0.24;
       masterGain.connect(audioCtx.destination);
       mysGain = audioCtx.createGain(); mysGain.gain.value = 0.0001; mysGain.connect(masterGain);
       epicGain = audioCtx.createGain(); epicGain.gain.value = 0.0001; epicGain.connect(masterGain);
       xmasGain = audioCtx.createGain(); xmasGain.gain.value = 0.0001; xmasGain.connect(masterGain);
       doogGain = audioCtx.createGain(); doogGain.gain.value = 0.0001; doogGain.connect(masterGain);
+      rickGain = audioCtx.createGain(); rickGain.gain.value = 0.0001; rickGain.connect(masterGain);
       const len = audioCtx.sampleRate * 0.2;
       noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const data = noiseBuf.getChannelData(0);
@@ -1453,6 +1631,121 @@
     doogTimer = setInterval(playDoogStep, 230);
   }
 
+  // ---- Instant Pure Web Audio API 80s Synth-Pop Rickroll Hook ('??') ----
+  // Classic bright chorus groove (~114 BPM, ~132 ms per 16th/8th step feel)
+  const RICK_MELODY = [
+    // "Ne-ver gon-na give you up"
+    [293.66,1],[329.63,1],[392.00,1],[329.63,1],[493.88,2],[493.88,2],[440.00,4],
+    // "Ne-ver gon-na let you down"
+    [293.66,1],[329.63,1],[392.00,1],[329.63,1],[440.00,2],[440.00,2],[392.00,2],[369.99,1],[329.63,1],
+    // "Ne-ver gon-na run a-round and de-sert you"
+    [293.66,1],[329.63,1],[392.00,1],[329.63,1],[392.00,2],[440.00,2],[369.99,2],[329.63,1],[293.66,2],[293.66,1],[440.00,2],[392.00,4]
+  ];
+  const RICK_BASS = [196.00, 146.83, 164.81, 130.81]; // G - D - Em - C bounce
+  let rickNoteIdx = 0;
+  let rickTick = 0;
+  let rickWait = 0;
+
+  function startRickLoop() {
+    if (rickTimer) return;
+    const playRickTick = () => {
+      if (state.musicMode !== "mystery_q2" || !audioCtx || audioCtx.state !== "running") return;
+      const t = audioCtx.currentTime;
+      const beatInBar = rickTick % 8;
+      const chordIdx = Math.floor(rickTick / 8) % RICK_BASS.length;
+
+      // 80s kick on 0, 2, 4, 6 + crisp gated snare on 2 & 6
+      if (beatInBar % 2 === 0) {
+        const k = audioCtx.createOscillator(); const ke = audioCtx.createGain();
+        k.type = "sine"; k.frequency.setValueAtTime(135, t); k.frequency.exponentialRampToValueAtTime(46, t + 0.11);
+        ke.gain.setValueAtTime(0.001, t); ke.gain.linearRampToValueAtTime(0.24, t + 0.006); ke.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        k.connect(ke); ke.connect(rickGain); k.start(t); k.stop(t + 0.2);
+      }
+      if ((beatInBar === 2 || beatInBar === 6) && noiseBuf) {
+        const sn = audioCtx.createBufferSource(); sn.buffer = noiseBuf;
+        const bp = audioCtx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1850; bp.Q.value = 0.85;
+        const se = audioCtx.createGain();
+        se.gain.setValueAtTime(0.001, t); se.gain.linearRampToValueAtTime(0.16, t + 0.005); se.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+        sn.connect(bp); bp.connect(se); se.connect(rickGain); sn.start(t); sn.stop(t + 0.15);
+      }
+
+      // Bouncy 80s FM/saw bassline on every 8th note
+      const bf = RICK_BASS[chordIdx] * (beatInBar % 2 === 0 ? 0.5 : 1.0);
+      const bo = audioCtx.createOscillator(); const bfl = audioCtx.createBiquadFilter(); const be = audioCtx.createGain();
+      bo.type = "sawtooth"; bo.frequency.setValueAtTime(bf, t);
+      bfl.type = "lowpass"; bfl.frequency.setValueAtTime(680, t); bfl.frequency.exponentialRampToValueAtTime(220, t + 0.14);
+      be.gain.setValueAtTime(0.001, t); be.gain.linearRampToValueAtTime(0.15, t + 0.01); be.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      bo.connect(bfl); bfl.connect(be); be.connect(rickGain); bo.start(t); bo.stop(t + 0.2);
+
+      // Iconic bright 80s synth-brass chorus melody
+      if (rickWait <= 0) {
+        const [freq, dur] = RICK_MELODY[rickNoteIdx % RICK_MELODY.length];
+        rickNoteIdx++;
+        rickWait = dur;
+        const mo = audioCtx.createOscillator(); const m2 = audioCtx.createOscillator();
+        const mf = audioCtx.createBiquadFilter(); const me = audioCtx.createGain();
+        mo.type = "sawtooth"; m2.type = "triangle";
+        mo.frequency.setValueAtTime(freq, t); m2.frequency.setValueAtTime(freq * 1.004, t);
+        mf.type = "lowpass"; mf.frequency.setValueAtTime(2600, t); mf.frequency.exponentialRampToValueAtTime(1100, t + dur * 0.22);
+        me.gain.setValueAtTime(0.001, t); me.gain.linearRampToValueAtTime(0.12, t + 0.018); me.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.24);
+        mo.connect(mf); m2.connect(mf); mf.connect(me); me.connect(rickGain);
+        mo.start(t); m2.start(t); mo.stop(t + dur * 0.26); m2.stop(t + dur * 0.26);
+      }
+      rickWait--;
+      rickTick++;
+    };
+    playRickTick();
+    rickTimer = setInterval(playRickTick, 210);
+  }
+
+  // ---- Speak "doog" three times in 3 distinct voices (iOS Safari safe!) ----
+  let dogBarkTimer = null;
+  function stopDogSpeech() {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (dogBarkTimer) { clearTimeout(dogBarkTimer); dogBarkTimer = null; }
+    const db = musicBar && musicBar.querySelector('[data-music="doog"]');
+    if (db) db.classList.remove("barking");
+  }
+
+  function speakThreeDoogs() {
+    if (!("speechSynthesis" in window) || isMuted()) return;
+    stopDogSpeech();
+    const db = musicBar && musicBar.querySelector('[data-music="doog"]');
+    if (db) db.classList.add("barking");
+
+    const allVoices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+    const enVoices = allVoices.filter(v => /^en/i.test(v.lang || ""));
+    const pool = enVoices.length >= 3 ? enVoices : allVoices;
+
+    // Pick up to 3 distinct voices when available + unmistakably different pitch/rate
+    const specs = [
+      { text: "doog", pitch: 0.45, rate: 0.85, voiceIdx: 0 },
+      { text: "doog", pitch: 1.05, rate: 1.05, voiceIdx: Math.min(1, Math.max(0, pool.length - 1)) },
+      { text: "doog", pitch: 1.85, rate: 1.25, voiceIdx: Math.min(2, Math.max(0, pool.length - 1)) }
+    ];
+
+    let step = 0;
+    const speakNext = () => {
+      if (state.musicMode !== "doog" || isMuted() || step >= specs.length) {
+        if (db) db.classList.remove("barking");
+        return;
+      }
+      const sp = specs[step++];
+      const u = new SpeechSynthesisUtterance(sp.text);
+      if (pool.length && pool[sp.voiceIdx]) u.voice = pool[sp.voiceIdx];
+      u.lang = "en-US";
+      u.pitch = sp.pitch;
+      u.rate = sp.rate;
+      u.volume = 1.0;
+      u.onend = () => { dogBarkTimer = setTimeout(speakNext, 140); };
+      u.onerror = () => { dogBarkTimer = setTimeout(speakNext, 140); };
+      try { window.speechSynthesis.speak(u); } catch (e) { if (db) db.classList.remove("barking"); }
+    };
+    speakNext();
+  }
+
   const YT_TRACKS = {
     mystery_q: {
       id: "86RKEKEXsXE",
@@ -1469,13 +1762,21 @@
     if (!ytDock || !ytFrameWrap) return;
     const tr = YT_TRACKS[modeKey] || YT_TRACKS.mystery_q;
     const titleEl = ytDock.querySelector(".yt-title");
-    const fbLink = ytDock.querySelector(".yt-fallback");
+    const openBtn = document.getElementById("ytOpenBtn");
     if (titleEl) titleEl.textContent = tr.title;
-    if (fbLink) fbLink.setAttribute("href", tr.url);
+    if (openBtn) openBtn.setAttribute("href", tr.url);
+    if (modeKey === "mystery_q2") {
+      // Instant synth-pop Rickroll plays immediately via Web Audio — zero YouTube embed error!
+      ytFrameWrap.innerHTML =
+        '<div class="yt-rick-banner">GOTCHA!<br>80s Synth-Pop Surprise Playing Live &#127929;</div>';
+      ytDock.classList.add("open");
+      return;
+    }
     ytFrameWrap.innerHTML =
       '<iframe src="https://www.youtube.com/embed/' + tr.id + '?autoplay=1&rel=0&playsinline=1" ' +
       'title="' + tr.title.replace(/"/g, "&quot;") + '" ' +
-      'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      'referrerpolicy="strict-origin-when-cross-origin" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     ytDock.classList.add("open");
   }
   function closeMysteryYouTube() {
@@ -1487,10 +1788,59 @@
     if (!MUSIC_MODES.includes(mode)) mode = "mysterious";
     state.musicMode = mode;
     saveState();
-    updateMusicUI();
+    // ---- Subtle 3D Diorama Parallax Tilt (desktop cursor + iPad deviceorientation) ----
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion && cabinetStage) {
+    let px = 0, py = 0, rafPending = false;
+    function applyParallax() {
+      rafPending = false;
+      const rx = (py * -1.8).toFixed(2);
+      const ry = (px * 1.8).toFixed(2);
+      cabinetStage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      if (moteLayer) {
+        moteLayer.style.transform = `translate3d(${(px * -12).toFixed(1)}px, ${(py * -9).toFixed(1)}px, 0)`;
+      }
+    }
+    window.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType === "touch") return;
+      px = Math.max(-1, Math.min(1, (ev.clientX / (window.innerWidth || 1)) * 2 - 1));
+      py = Math.max(-1, Math.min(1, (ev.clientY / (window.innerHeight || 1)) * 2 - 1));
+      if (!rafPending) { rafPending = true; requestAnimationFrame(applyParallax); }
+    }, { passive: true });
+    window.addEventListener("deviceorientation", (ev) => {
+      if (ev.gamma == null || ev.beta == null) return;
+      px = Math.max(-1, Math.min(1, ev.gamma / 22));
+      py = Math.max(-1, Math.min(1, (ev.beta - 35) / 22));
+      if (!rafPending) { rafPending = true; requestAnimationFrame(applyParallax); }
+    }, { passive: true });
+  }
+
+  // ---- One-Time "Discover Me" Sparkle Wave across top-shelf figures ----
+  if (!prefersReducedMotion && cabinetStage) {
+    try {
+      const SPARKLE_KEY = "nevilleSparkleSeenV1";
+      if (!localStorage.getItem(SPARKLE_KEY)) {
+        const waveIds = ["trevor", "neville", "poorva", "duncan", "finn"];
+        setTimeout(() => {
+          waveIds.forEach((cid, idx) => {
+            const el = cabinetStage.querySelector(`.egg-hotspot[data-char-id="${cid}"]`);
+            if (!el) return;
+            setTimeout(() => {
+              el.classList.add("sparkle-wave");
+              setTimeout(() => el.classList.remove("sparkle-wave"), 1550);
+            }, idx * 420);
+          });
+        }, 700);
+        localStorage.setItem(SPARKLE_KEY, "1");
+      }
+    } catch (e) {}
+  }
+
+  updateMusicUI();
+    if (mode !== "doog") stopDogSpeech();
     if (mode !== "mystery_q" && mode !== "mystery_q2") closeMysteryYouTube();
     if (mode === "silent") { fadeMusicOut(250); return; }
-    if (mode === "mystery_q" || mode === "mystery_q2") { fadeMusicOut(220); if (fromGesture) openMysteryYouTube(mode); return; }
+    if (mode === "mystery_q") { fadeMusicOut(220); if (fromGesture) openMysteryYouTube(mode); return; }
     if (!fromGesture && !activeMusicRunning) return;
 
     const ctx = ensureAudio();
@@ -1500,16 +1850,25 @@
     startEpicLoop();
     startXmasLoop();
     startDoogLoop();
+    startRickLoop();
 
     const now = ctx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
     masterGain.gain.linearRampToValueAtTime(0.24, now + 0.4);
-    [[mysGain, mode === "mysterious"], [epicGain, mode === "epic"], [xmasGain, mode === "xmas"], [doogGain, mode === "doog"]].forEach(([g, on]) => {
+    [
+      [mysGain, mode === "mysterious"],
+      [epicGain, mode === "epic"],
+      [xmasGain, mode === "xmas"],
+      [doogGain, mode === "doog"],
+      [rickGain, mode === "mystery_q2"]
+    ].forEach(([g, on]) => {
       g.gain.cancelScheduledValues(now);
       g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
-      g.gain.linearRampToValueAtTime(on ? 1.0 : 0.0001, now + 0.45);
+      g.gain.linearRampToValueAtTime(on ? 1.0 : 0.0001, now + 0.35);
     });
+    if (mode === "mystery_q2" && fromGesture) openMysteryYouTube("mystery_q2");
+    if (mode === "doog" && fromGesture) speakThreeDoogs();
   }
 
   function updateMusicUI() {
@@ -1575,10 +1934,10 @@
   }
 
   function armFirstGesture() {
-    if (!isMuted() && !activeMusicRunning && state.musicMode !== "mystery_q" && state.musicMode !== "mystery_q2") {
+    if (!isMuted() && !activeMusicRunning && state.musicMode !== "mystery_q") {
       applyMusicMode(state.musicMode, true);
-    } else if ((state.musicMode === "mystery_q" || state.musicMode === "mystery_q2") && (!ytDock || !ytDock.classList.contains("open"))) {
-      openMysteryYouTube(state.musicMode);
+    } else if (state.musicMode === "mystery_q" && (!ytDock || !ytDock.classList.contains("open"))) {
+      openMysteryYouTube("mystery_q");
     }
   }
   document.addEventListener("pointerdown", armFirstGesture, { once: true, passive: true });
@@ -1890,15 +2249,20 @@
     nextBtn.addEventListener("click", () => { qIdx++; qAnswered = false; renderQuiz(); });
   }
   function showVaultTab(which) {
+    const isLore = which === "lore";
     const isQuiz = which === "quiz";
-    if (tabLoreBtn) { tabLoreBtn.classList.toggle("active", !isQuiz); tabLoreBtn.setAttribute("aria-selected", String(!isQuiz)); }
+    const isTime = which === "timeline";
+    if (tabLoreBtn) { tabLoreBtn.classList.toggle("active", isLore); tabLoreBtn.setAttribute("aria-selected", String(isLore)); }
     if (tabQuizBtn) { tabQuizBtn.classList.toggle("active", isQuiz); tabQuizBtn.setAttribute("aria-selected", String(isQuiz)); }
-    if (vaultLoreView) vaultLoreView.style.display = isQuiz ? "none" : "grid";
+    if (tabTimelineBtn) { tabTimelineBtn.classList.toggle("active", isTime); tabTimelineBtn.setAttribute("aria-selected", String(isTime)); }
+    if (vaultLoreView) vaultLoreView.style.display = isLore ? "grid" : "none";
     if (vaultQuizView) vaultQuizView.style.display = isQuiz ? "block" : "none";
+    if (vaultTimelineView) vaultTimelineView.style.display = isTime ? "flex" : "none";
     if (isQuiz) { qIdx = 0; qScore = 0; qAnswered = false; renderQuiz(); }
   }
   if (tabLoreBtn) tabLoreBtn.addEventListener("click", () => showVaultTab("lore"));
   if (tabQuizBtn) tabQuizBtn.addEventListener("click", () => showVaultTab("quiz"));
+  if (tabTimelineBtn) tabTimelineBtn.addEventListener("click", () => showVaultTab("timeline"));
 
   // ---- Feedback / Idea Box (localStorage only) ----
   const fbBtn = document.getElementById("fbBtn");
