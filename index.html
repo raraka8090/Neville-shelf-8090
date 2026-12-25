@@ -926,6 +926,146 @@
     .cabinet-stage { animation: none !important; }
     .modal, .egg-hotspot.pop { animation: none !important; }
   }
+
+  /* ---- Wonder Upgrades: Living Shelf, Relics, Mini Synth, Mirror Mode, Night/Dec Lighting, Tonight's Mission ---- */
+  .living-layer, .snow-layer {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 4;
+  }
+  .spine-flicker {
+    position: absolute; left: 50.7%; top: 33.4%; width: 14.65%; height: 29.2%;
+    border-radius: 6px;
+    box-shadow: inset 0 0 24px rgba(72, 229, 247, 0.0), 0 0 22px rgba(72, 229, 247, 0.0);
+    animation: spineFlicker 14s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes spineFlicker {
+    0%, 88%, 94%, 100% { box-shadow: inset 0 0 18px rgba(72, 229, 247, 0), 0 0 14px rgba(72, 229, 247, 0); }
+    90% { box-shadow: inset 0 0 26px rgba(72, 229, 247, 0.34), 0 0 24px rgba(72, 229, 247, 0.28); }
+    91.5% { box-shadow: inset 0 0 10px rgba(72, 229, 247, 0.10), 0 0 10px rgba(72, 229, 247, 0.10); }
+    92.5% { box-shadow: inset 0 0 28px rgba(245, 211, 136, 0.32), 0 0 22px rgba(72, 229, 247, 0.24); }
+  }
+  .chicken-glint {
+    position: absolute; left: 8.8%; top: 44.5%; width: 14px; height: 14px;
+    margin-left: -7px; margin-top: -7px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(72,229,247,0.75) 38%, rgba(72,229,247,0) 72%);
+    opacity: 0; transform: scale(0.4);
+    animation: chickenGlint 29s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes chickenGlint {
+    0%, 94%, 100% { opacity: 0; transform: scale(0.35); }
+    95.6% { opacity: 0.92; transform: scale(1.25); }
+    97% { opacity: 0; transform: scale(0.5); }
+  }
+  .portal-mote {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: radial-gradient(circle, #aef6ff, #36c5f0 60%, transparent 100%);
+    opacity: 0; animation: portalRise var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  }
+  @keyframes portalRise {
+    0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+    25% { opacity: 0.65; }
+    70% { opacity: 0.4; }
+    100% { transform: translateY(-48px) translateX(8px) scale(1.1); opacity: 0; }
+  }
+  .snow-flake {
+    position: absolute; top: -8px; width: 3.5px; height: 3.5px; border-radius: 50%;
+    background: rgba(236, 248, 255, 0.72);
+    box-shadow: 0 0 6px rgba(176, 232, 255, 0.55);
+    animation: snowFall var(--sdur, 14s) linear var(--sdelay, 0s) infinite;
+  }
+  @keyframes snowFall {
+    0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+    10% { opacity: 0.7; }
+    85% { opacity: 0.55; }
+    100% { transform: translate3d(26px, 420px, 0); opacity: 0; }
+  }
+  body.night-mode {
+    background-image: radial-gradient(circle at 50% 0%, #102138 0%, #070d18 65%, #04070e 100%);
+  }
+  body.night-mode .cabinet-stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: radial-gradient(circle at 50% 42%, rgba(56, 148, 224, 0.08), rgba(6, 18, 42, 0.24));
+    border-radius: inherit;
+  }
+  body.mirror-mode {
+    background: radial-gradient(circle at 50% 15%, #053542 0%, #041320 60%, #020810 100%) !important;
+  }
+  body.mirror-mode .cabinet-stage {
+    filter: hue-rotate(168deg) saturate(1.22) contrast(1.06);
+    box-shadow: 0 0 42px rgba(72, 229, 247, 0.55), inset 0 0 28px rgba(16, 255, 198, 0.35);
+    transition: filter 0.45s ease, box-shadow 0.45s ease;
+  }
+  body.mirror-mode .topbar { border-bottom-color: rgba(72, 229, 247, 0.55); }
+  .mirror-exit-pill {
+    display: none; appearance: none;
+    border: 1px solid rgba(72, 229, 247, 0.72);
+    background: linear-gradient(135deg, #10f5c6, #32a8e6);
+    color: #04161e; font-size: 11px; font-weight: 800;
+    min-height: 32px; padding: 0 12px; border-radius: 999px;
+    cursor: pointer; box-shadow: 0 0 14px rgba(16, 245, 198, 0.48);
+  }
+  body.mirror-mode .mirror-exit-pill { display: inline-flex; align-items: center; gap: 5px; }
+  .relic-hotspot {
+    position: absolute; z-index: 6; appearance: none; border: none; padding: 0;
+    background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    opacity: 0.46; transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+  }
+  .relic-hotspot svg { width: 100%; height: 100%; max-width: 24px; max-height: 24px; filter: drop-shadow(0 0 4px rgba(72, 229, 247, 0.4)); }
+  .relic-hotspot:hover, .relic-hotspot:focus-visible { opacity: 1; transform: scale(1.22); outline: none; }
+  .relic-hotspot.found { opacity: 0.96; filter: drop-shadow(0 0 8px rgba(245, 211, 136, 0.85)); }
+  .relic-strip-pill {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    border: 1px solid rgba(72, 229, 247, 0.38); background: rgba(14, 24, 34, 0.92); color: #d8f6ff;
+  }
+  .relic-dots { display: inline-flex; gap: 3px; align-items: center; }
+  .relic-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s ease;
+  }
+  .relic-dot.on { background: #48e5f7; border-color: #fff; box-shadow: 0 0 6px #48e5f7; }
+  .mission-pill {
+    appearance: none; cursor: pointer;
+    border: 1px solid rgba(245, 211, 136, 0.48);
+    background: linear-gradient(135deg, rgba(46, 30, 14, 0.94), rgba(20, 32, 42, 0.94));
+    color: #ffebc0; font-size: 11px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+    max-width: 100%; transition: all 0.16s ease;
+  }
+  .mission-pill:hover { border-color: #ffe4a3; box-shadow: 0 0 12px rgba(245, 211, 136, 0.28); }
+  .mission-pill.done { border-color: rgba(72, 229, 247, 0.65); color: #b8faff; }
+  .synth-wrap { display: none; margin-top: 10px; }
+  .synth-hint { font-size: 12px; color: #cde8f0; margin: 0 0 10px; line-height: 1.45; }
+  .synth-seq {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 30px; margin-bottom: 12px;
+    background: rgba(5, 16, 24, 0.72); border: 1px solid rgba(72, 229, 247, 0.25);
+    border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 800; color: #7ff0ff;
+    letter-spacing: 0.04em;
+  }
+  .synth-keys { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .synth-key {
+    appearance: none; border: 1px solid rgba(245, 211, 136, 0.45);
+    background: linear-gradient(180deg, #fff8eb 0%, #e9d9bd 100%);
+    color: #1d1208; font-size: 12px; font-weight: 800;
+    min-height: 76px; border-radius: 0 0 10px 10px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding-bottom: 9px; box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+  }
+  .synth-key:active, .synth-key.hit {
+    transform: translateY(3px);
+    background: linear-gradient(180deg, #7ff4ff 0%, #28b6dc 100%);
+    color: #04151c;
+    box-shadow: 0 0 16px rgba(72, 229, 247, 0.78);
+  }
+  .synth-key.target-hint { border-bottom: 3px solid #36c5f0; }
+  @media (prefers-reduced-motion: reduce) {
+    .spine-flicker, .chicken-glint, .portal-mote, .snow-flake { animation: none !important; opacity: 0 !important; }
+    body.mirror-mode .cabinet-stage { transition: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -946,6 +1086,7 @@
         <button class="seg-btn" type="button" data-profile="Matt">Matt</button>
       </div>
       <button class="pill-btn pill-tv" id="tvBtn" type="button" aria-pressed="false">&#128250; Family TV</button>
+      <button class="mirror-exit-pill" id="mirrorExitBtn" type="button">&#129694; Exit Mirror Mode</button>
       <div class="controls" id="filterBar">
         <button class="pill-btn active" type="button" data-filter="all">All (8)</button>
         <button class="pill-btn" type="button" data-filter="full">Full (8)</button>
@@ -965,6 +1106,34 @@
   <main class="stage-wrap">
     <div class="cabinet-stage" id="cabinetStage" aria-label="Neville Longbottom Library Bookshelf">
       <div class="lightning-flash" id="lightningFlash" aria-hidden="true"></div>
+      <div class="living-layer" aria-hidden="true">
+        <div class="spine-flicker"></div>
+        <div class="chicken-glint"></div>
+        <span class="portal-mote" style="left:25%;top:56%;--dur:8s;--delay:0s;"></span>
+        <span class="portal-mote" style="left:41%;top:58%;--dur:9.5s;--delay:1.8s;"></span>
+        <span class="portal-mote" style="left:58%;top:57%;--dur:8.6s;--delay:3.2s;"></span>
+        <span class="portal-mote" style="left:73%;top:59%;--dur:10s;--delay:0.9s;"></span>
+        <span class="portal-mote" style="left:57%;top:88%;--dur:9.2s;--delay:2.4s;"></span>
+      </div>
+      <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+      <button class="relic-hotspot" type="button" data-relic="axolotl" style="left:1.5%;top:14.5%;width:3.1%;height:5.5%;" aria-label="Hidden Relic: Glowing Axolotl" title="Something glowing...">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6" ry="4.4" fill="#ff9ad5" stroke="#451635" stroke-width="1.3"/><path d="M5 11 L3 9 M5 13 L2.5 13 M5 15 L3 17 M19 11 L21 9 M19 13 L21.5 13 M19 15 L21 17" stroke="#ff5fb8" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.8" cy="12.2" r="1.1" fill="#1a0914"/><circle cx="14.2" cy="12.2" r="1.1" fill="#1a0914"/><path d="M10 15 Q12 16.4 14 15" fill="none" stroke="#451635" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="relic-hotspot" type="button" data-relic="smoothie" style="left:12.6%;top:3.5%;width:3.1%;height:5.2%;" aria-label="Hidden Relic: Golden Smoothie" title="Something shiny...">
+        <svg viewBox="0 0 24 24"><path d="M7 9 L17 9 L15.5 21 L8.5 21 Z" fill="#ffd15c" stroke="#543608" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 9 Q12 4.5 18 9 Z" fill="#fff4d4" stroke="#543608" stroke-width="1.2"/><path d="M12 9 L15 2.8" stroke="#48e5f7" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="relic-hotspot" type="button" data-relic="brass_key" style="left:55.6%;top:3.0%;width:3.1%;height:5.0%;" aria-label="Hidden Relic: Brass Key" title="A glint of brass...">
+        <svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.2" fill="#f5d388" stroke="#4f330a" stroke-width="1.4"/><circle cx="8" cy="12" r="1.6" fill="#2c1906"/><path d="M12.2 12 L21 12 M17.5 12 L17.5 15.6 M20 12 L20 14.8" stroke="#f5d388" stroke-width="2.1" stroke-linecap="round"/></svg>
+      </button>
+      <button class="relic-hotspot" type="button" data-relic="green_cube" style="left:2.0%;top:64.0%;width:3.0%;height:4.5%;" aria-label="Hidden Relic: Blocky Green Cube" title="A blocky glint...">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#46c95a" stroke="#123819" stroke-width="1.4"/><rect x="7" y="8" width="3.5" height="3.5" fill="#123819"/><rect x="13.5" y="8" width="3.5" height="3.5" fill="#123819"/><path d="M9.5 14 H14.5 V17.5 H13 V15.5 H11 V17.5 H9.5 Z" fill="#123819"/></svg>
+      </button>
+      <button class="relic-hotspot" type="button" data-relic="taco_snack" style="left:94.8%;top:32.8%;width:3.0%;height:4.8%;" aria-label="Hidden Relic: Taco Snack" title="A tiny treat...">
+        <svg viewBox="0 0 24 24"><path d="M3 16 A9 9 0 0 1 21 16 Z" fill="#f2bd5a" stroke="#52310b" stroke-width="1.3"/><path d="M5 14 Q9 10.5 12 13.5 Q15 10.5 19 14" fill="none" stroke="#46c95a" stroke-width="2" stroke-linecap="round"/><circle cx="9.5" cy="14" r="1.1" fill="#e64d4d"/><circle cx="14.5" cy="14" r="1.1" fill="#e64d4d"/></svg>
+      </button>
+      <button class="relic-hotspot" type="button" data-relic="synth_badge" style="left:94.6%;top:64.5%;width:3.0%;height:4.5%;" aria-label="Hidden Relic: Mini Synth Badge" title="A pulsing badge...">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="#122736" stroke="#48e5f7" stroke-width="1.4"/><rect x="6" y="9" width="2.5" height="6.5" fill="#fff"/><rect x="9.5" y="9" width="2.5" height="6.5" fill="#48e5f7"/><rect x="13" y="9" width="2.5" height="6.5" fill="#fff"/><rect x="16.5" y="9" width="2" height="6.5" fill="#f5d388"/></svg>
+      </button>
       <!-- Top Row Books -->
       <button class="book-hotspot" type="button" data-book-id="b1" data-status="full" style="left:18.55%;top:33.4%;width:14.6%;height:29.2%;" aria-label="Book 1: Neville Longbottom Goes to Walmart" title="Book 1: Goes to Walmart"></button>
       <button class="book-hotspot" type="button" data-book-id="b2" data-status="full" style="left:34.65%;top:33.4%;width:14.6%;height:29.2%;" aria-label="Book 2: Aisle Zero: The Portal Vault" title="Book 2: Aisle Zero"></button>
@@ -1006,6 +1175,8 @@
     <button class="status-pill continue-pill" id="continueBtn" type="button" style="display:none;"></button>
     <span class="status-pill badge-pill" id="progressPill">0 / 8 Finished</span>
     <span class="status-pill badge-pill" id="achPill" style="display:none;"></span>
+    <button class="status-pill relic-strip-pill" id="relicPill" type="button" title="Hidden Aisle Relics">&#128269; Relics <span id="relicCount">0/6</span> <span class="relic-dots" id="relicDots"></span></button>
+    <button class="mission-pill" id="missionBtn" type="button">&#10024; <span id="missionText">Tonight's Mission</span></button>
     <span class="status-pill soon-badge" id="soonBadge">&#129694; Book 2B: Mirror Aisle — Coming Soon</span>
     <button class="trophy-btn" id="trophyBtn" type="button">&#127942; Trophy</button>
     <button class="vault-key-btn" id="vaultKeyBtn" type="button">&#128477; Secret Vault</button>
@@ -1067,6 +1238,7 @@
       <button class="v-tab active" type="button" id="tabLoreBtn" role="tab" aria-selected="true">&#128220; Lore &amp; Villain Files</button>
       <button class="v-tab" type="button" id="tabQuizBtn" role="tab" aria-selected="false">&#127918; Lore Trivia Quiz</button>
       <button class="v-tab" type="button" id="tabTimelineBtn" role="tab" aria-selected="false">&#128506; Story Timeline</button>
+      <button class="v-tab" type="button" id="tabSynthBtn" role="tab" aria-selected="false">&#127929; Mini Synth</button>
     </div>
     <div id="vaultLoreView" class="lore-grid">
       <div class="lore-card">
@@ -1172,6 +1344,38 @@
         <div class="tl-title">The Architect of Every Shelf</div>
         <div class="tl-desc">Full-color meta-archive finale revealing the blueprint behind every aisle, shelf, and universe—ending with the glowing golden key humming toward the next chapter.</div>
       </div>
+    </div>
+    <div class="synth-wrap" id="vaultSynthView">
+      <p class="synth-hint">Tap the keys to play live Web Audio chimes. Rumor says the <strong>Book 3 secret chord</strong> (<code>C4 &rarr; E4 &rarr; G4 &rarr; C5</code>) flips the whole shelf into a mirror dimension&hellip;</p>
+      <div class="synth-seq" id="synthSeq">Play notes to test the shelf...</div>
+      <div class="synth-keys" id="synthKeys">
+        <button class="synth-key target-hint" type="button" data-note="C4" data-freq="261.63">C4</button>
+        <button class="synth-key" type="button" data-note="D4" data-freq="293.66">D4</button>
+        <button class="synth-key target-hint" type="button" data-note="E4" data-freq="329.63">E4</button>
+        <button class="synth-key" type="button" data-note="F4" data-freq="349.23">F4</button>
+        <button class="synth-key target-hint" type="button" data-note="G4" data-freq="392.00">G4</button>
+        <button class="synth-key" type="button" data-note="A4" data-freq="440.00">A4</button>
+        <button class="synth-key" type="button" data-note="B4" data-freq="493.88">B4</button>
+        <button class="synth-key target-hint" type="button" data-note="C5" data-freq="523.25">C5</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Book 2B Mirror Aisle Teaser Modal -->
+<div class="modal-bg" id="mirrorBg" role="dialog" aria-modal="true" aria-labelledby="mirrorTitle">
+  <div class="modal" style="border-color:rgba(72,229,247,0.75);box-shadow:0 0 40px rgba(16,245,198,0.38);">
+    <div class="modal-top">
+      <div>
+        <div class="kicker" style="color:#7ff4ff;">Secret Chord Unlocked &bull; C4 &rarr; E4 &rarr; G4 &rarr; C5</div>
+        <h2 class="modal-title" id="mirrorTitle">Book 2B: Mirror Aisle</h2>
+      </div>
+      <button class="close-btn" id="closeMirror" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p style="font-size:13.5px;line-height:1.55;color:#d6f5fb;margin:6px 0 14px;">You cracked the harmonic lock! Between Books 2 and 3 lies an emerald-and-cyan side volume where receipts print backward, mirror variants guard the registers, and a single upside-down barcode hides the fastest exit back to Aisle Zero.</p>
+    <div class="choice-stack">
+      <button class="choice-btn btn-audio" id="stayMirrorBtn" type="button">&#129694; Keep Exploring in Mirror Mode</button>
+      <button class="choice-btn btn-pdf" id="exitMirrorModalBtn" type="button">&#9728; Return to Normal Shelf</button>
     </div>
   </div>
 </div>
@@ -1338,6 +1542,8 @@
   const vaultQuizView = document.getElementById("vaultQuizView");
   const tabTimelineBtn = document.getElementById("tabTimelineBtn");
   const vaultTimelineView = document.getElementById("vaultTimelineView");
+  const tabSynthBtn = document.getElementById("tabSynthBtn");
+  const vaultSynthView = document.getElementById("vaultSynthView");
 
   // Drifting dust motes
   function spawnMotes() {
@@ -2168,17 +2374,21 @@
     const isLore = which === "lore";
     const isQuiz = which === "quiz";
     const isTime = which === "timeline";
+    const isSynth = which === "synth";
     if (tabLoreBtn) { tabLoreBtn.classList.toggle("active", isLore); tabLoreBtn.setAttribute("aria-selected", String(isLore)); }
     if (tabQuizBtn) { tabQuizBtn.classList.toggle("active", isQuiz); tabQuizBtn.setAttribute("aria-selected", String(isQuiz)); }
     if (tabTimelineBtn) { tabTimelineBtn.classList.toggle("active", isTime); tabTimelineBtn.setAttribute("aria-selected", String(isTime)); }
+    if (tabSynthBtn) { tabSynthBtn.classList.toggle("active", isSynth); tabSynthBtn.setAttribute("aria-selected", String(isSynth)); }
     if (vaultLoreView) vaultLoreView.style.display = isLore ? "grid" : "none";
     if (vaultQuizView) vaultQuizView.style.display = isQuiz ? "block" : "none";
     if (vaultTimelineView) vaultTimelineView.style.display = isTime ? "flex" : "none";
+    if (vaultSynthView) vaultSynthView.style.display = isSynth ? "block" : "none";
     if (isQuiz) { qIdx = 0; qScore = 0; qAnswered = false; renderQuiz(); }
   }
   if (tabLoreBtn) tabLoreBtn.addEventListener("click", () => showVaultTab("lore"));
   if (tabQuizBtn) tabQuizBtn.addEventListener("click", () => showVaultTab("quiz"));
   if (tabTimelineBtn) tabTimelineBtn.addEventListener("click", () => showVaultTab("timeline"));
+  if (tabSynthBtn) tabSynthBtn.addEventListener("click", () => showVaultTab("synth"));
 
   // ---- Feedback / Idea Box (localStorage only) ----
   const fbBtn = document.getElementById("fbBtn");
@@ -2406,6 +2616,195 @@
     .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
     .then(data => syncFromBooks(data))
     .catch(() => syncFromBooks(FALLBACK_BOOKS));
+
+  // ---- Wonder Upgrades: Relics Hunt, Mini Synth + Mirror Mode, Night/Seasonal Lighting, Tonight's Mission ----
+  const RELIC_LIST = [
+    { id: "axolotl", name: "Glowing Axolotl", tip: "Spotted in the shadows near Aisle 1!" },
+    { id: "smoothie", name: "Golden Smoothie", tip: "Fuel for fierce shelf adventures!" },
+    { id: "brass_key", name: "Brass Key", tip: "Hums softly near the Jester's arch!" },
+    { id: "green_cube", name: "Blocky Green Cube", tip: "Tucked above the Bug Knights!" },
+    { id: "taco_snack", name: "Taco's Snack", tip: "Poorva's secret backup treat!" },
+    { id: "synth_badge", name: "Mini Synth Badge", tip: "Hint: Try C4 -> E4 -> G4 -> C5 in the Vault!" }
+  ];
+  const MISSIONS = [
+    "Spot the glowing axolotl hidden on the shelf",
+    "Try Book 4's TV Mode with the lights off",
+    "Crack the Vault's secret 4-note synth chord (C4-E4-G4-C5)",
+    "Find all 6 Aisle Relics before your brother",
+    "Tap Taco's button & listen to all 3 voices",
+    "Unlock the Secret Vault with 3 secret taps"
+  ];
+  const SECRET_CHORD = ["C4", "E4", "G4", "C5"];
+  let synthHistory = [];
+
+  function playSparkleChime(freqs) {
+    try {
+      const ctx = ensureAudio();
+      if (!ctx || !masterGain) return;
+      const list = freqs || [587.33, 880, 1174.66];
+      const base = ctx.currentTime;
+      list.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = idx % 2 === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(f, base + idx * 0.085);
+        env.gain.setValueAtTime(0.0001, base + idx * 0.085);
+        env.gain.linearRampToValueAtTime(0.28, base + idx * 0.085 + 0.02);
+        env.gain.exponentialRampToValueAtTime(0.0001, base + idx * 0.085 + 0.65);
+        osc.connect(env); env.connect(masterGain);
+        osc.start(base + idx * 0.085); osc.stop(base + idx * 0.085 + 0.68);
+      });
+    } catch (e) {}
+  }
+
+  function getWonderProfile() {
+    const p = getProfileData();
+    if (!Array.isArray(p.relics)) p.relics = [];
+    if (typeof p.missionIdx !== "number") p.missionIdx = 0;
+    if (!Array.isArray(p.missionsDone)) p.missionsDone = [];
+    return p;
+  }
+
+  function renderWonderUI() {
+    const wp = getWonderProfile();
+    const relicCount = document.getElementById("relicCount");
+    const relicDots = document.getElementById("relicDots");
+    if (relicCount) relicCount.textContent = wp.relics.length + "/6";
+    if (relicDots) {
+      relicDots.innerHTML = RELIC_LIST.map(r =>
+        `<span class="relic-dot${wp.relics.includes(r.id) ? " on" : ""}" title="${wp.relics.includes(r.id) ? r.name : "Undiscovered"}"></span>`
+      ).join("");
+    }
+    document.querySelectorAll(".relic-hotspot").forEach(btn => {
+      btn.classList.toggle("found", wp.relics.includes(btn.dataset.relic));
+    });
+    const mBtn = document.getElementById("missionBtn");
+    const mText = document.getElementById("missionText");
+    const idx = wp.missionIdx % MISSIONS.length;
+    const isDone = wp.missionsDone.includes(idx);
+    if (mText) mText.textContent = (isDone ? "Done: " : "Mission: ") + MISSIONS[idx];
+    if (mBtn) mBtn.classList.toggle("done", isDone);
+  }
+
+  document.querySelectorAll(".relic-hotspot").forEach(btn => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const id = btn.dataset.relic;
+      const meta = RELIC_LIST.find(r => r.id === id);
+      if (!meta) return;
+      const wp = getWonderProfile();
+      if (!wp.relics.includes(id)) {
+        wp.relics.push(id);
+        saveState();
+        playSparkleChime([523.25, 659.25, 783.99, 1046.5]);
+        if (typeof launchConfetti === "function") launchConfetti();
+        showToast("Relic Found (" + wp.relics.length + "/6): " + meta.name + "!");
+      } else {
+        playSparkleChime([659.25, 987.77]);
+        showToast(meta.name + " — " + meta.tip);
+      }
+      renderWonderUI();
+    });
+  });
+
+  const relicPill = document.getElementById("relicPill");
+  if (relicPill) {
+    relicPill.addEventListener("click", () => {
+      const wp = getWonderProfile();
+      if (wp.relics.length >= 6) {
+        playSparkleChime([523.25, 659.25, 783.99, 1046.5]);
+        showToast("All 6 Aisle Relics found by " + state.profile + "!");
+      } else {
+        showToast("Keep hunting around the cabinet edges! (" + wp.relics.length + "/6 found)");
+      }
+    });
+  }
+
+  const missionBtn = document.getElementById("missionBtn");
+  if (missionBtn) {
+    missionBtn.addEventListener("click", () => {
+      const wp = getWonderProfile();
+      const idx = wp.missionIdx % MISSIONS.length;
+      if (!wp.missionsDone.includes(idx)) {
+        wp.missionsDone.push(idx);
+        playSparkleChime([587.33, 880]);
+        if (typeof launchConfetti === "function") launchConfetti();
+        showToast("Mission complete! Tap again for the next challenge.");
+      } else {
+        wp.missionIdx = (wp.missionIdx + 1) % MISSIONS.length;
+        showToast("New Mission: " + MISSIONS[wp.missionIdx]);
+      }
+      saveState();
+      renderWonderUI();
+    });
+  }
+
+  const _origRenderProfileUI = renderProfileUI;
+  renderProfileUI = function() {
+    _origRenderProfileUI();
+    renderWonderUI();
+  };
+
+  const synthSeqEl = document.getElementById("synthSeq");
+  const mirrorBg = document.getElementById("mirrorBg");
+  function setMirrorMode(on) {
+    document.body.classList.toggle("mirror-mode", !!on);
+    if (!on && mirrorBg) mirrorBg.classList.remove("open");
+  }
+  const mirrorExitBtn = document.getElementById("mirrorExitBtn");
+  const closeMirror = document.getElementById("closeMirror");
+  const stayMirrorBtn = document.getElementById("stayMirrorBtn");
+  const exitMirrorModalBtn = document.getElementById("exitMirrorModalBtn");
+  if (mirrorExitBtn) mirrorExitBtn.addEventListener("click", () => { setMirrorMode(false); showToast("Back on the normal shelf!"); });
+  if (closeMirror) closeMirror.addEventListener("click", () => { if (mirrorBg) mirrorBg.classList.remove("open"); });
+  if (stayMirrorBtn) stayMirrorBtn.addEventListener("click", () => { if (mirrorBg) mirrorBg.classList.remove("open"); showToast("Mirror Mode active!"); });
+  if (exitMirrorModalBtn) exitMirrorModalBtn.addEventListener("click", () => { setMirrorMode(false); showToast("Back on the normal shelf!"); });
+
+  document.querySelectorAll(".synth-key").forEach(kbtn => {
+    kbtn.addEventListener("click", () => {
+      const note = kbtn.dataset.note;
+      const freq = parseFloat(kbtn.dataset.freq || "261.63");
+      kbtn.classList.add("hit");
+      setTimeout(() => kbtn.classList.remove("hit"), 180);
+      playSparkleChime([freq]);
+
+      synthHistory.push(note);
+      if (synthHistory.length > 4) synthHistory.shift();
+      if (synthSeqEl) synthSeqEl.textContent = synthHistory.join(" → ");
+
+      if (synthHistory.length === 4 && synthHistory.every((n, i) => n === SECRET_CHORD[i])) {
+        synthHistory = [];
+        playSparkleChime([261.63, 329.63, 392.00, 523.25, 659.25, 783.99]);
+        if (typeof launchConfetti === "function") launchConfetti();
+        setMirrorMode(true);
+        if (vaultBg) vaultBg.classList.remove("open");
+        if (mirrorBg) mirrorBg.classList.add("open");
+        if (synthSeqEl) synthSeqEl.textContent = "UNLOCKED! Mirror Aisle Active!";
+      }
+    });
+  });
+
+  function applySeasonalLighting() {
+    const now = new Date();
+    const hr = now.getHours();
+    const isNight = (hr >= 20 || hr < 6);
+    document.body.classList.toggle("night-mode", isNight);
+
+    const snowLayer = document.getElementById("snowLayer");
+    if (snowLayer && now.getMonth() === 11 && !prefersReducedMotion && snowLayer.children.length === 0) {
+      for (let i = 0; i < 16; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snow-flake";
+        flake.style.left = (Math.random() * 98).toFixed(1) + "%";
+        flake.style.setProperty("--sdur", (10 + Math.random() * 9).toFixed(1) + "s");
+        flake.style.setProperty("--sdelay", (Math.random() * 9).toFixed(1) + "s");
+        snowLayer.appendChild(flake);
+      }
+    }
+  }
+  applySeasonalLighting();
+  renderWonderUI();
+
 })();
 </script>
 </body>
