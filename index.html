@@ -1433,24 +1433,60 @@
     lightningFlash.classList.add("strike");
   }
 
+  let audioUnlocked = false;
+  const MASTER_LEVEL = 0.62;
+
+  function enablePlaybackSession() {
+    if (typeof navigator !== "undefined" && navigator.audioSession) {
+      try { navigator.audioSession.type = "playback"; } catch (e) {}
+    }
+  }
+
+  function unlockSilentBuffer(ctx) {
+    if (audioUnlocked || !ctx) return;
+    try {
+      const buf = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+      audioUnlocked = true;
+    } catch (e) {}
+  }
+
   function ensureAudio() {
+    enablePlaybackSession();
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       audioCtx = new AC();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = (state.musicMode === "silent") ? 0.0001 : 0.24;
-      masterGain.connect(audioCtx.destination);
+      masterGain.gain.value = (state.musicMode === "silent") ? 0.0001 : MASTER_LEVEL;
+      if (typeof audioCtx.createDynamicsCompressor === "function") {
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -10;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.008;
+        comp.release.value = 0.16;
+        masterGain.connect(comp);
+        comp.connect(audioCtx.destination);
+      } else {
+        masterGain.connect(audioCtx.destination);
+      }
       mysGain = audioCtx.createGain(); mysGain.gain.value = 0.0001; mysGain.connect(masterGain);
       epicGain = audioCtx.createGain(); epicGain.gain.value = 0.0001; epicGain.connect(masterGain);
       xmasGain = audioCtx.createGain(); xmasGain.gain.value = 0.0001; xmasGain.connect(masterGain);
       doogGain = audioCtx.createGain(); doogGain.gain.value = 0.0001; doogGain.connect(masterGain);
-      const len = audioCtx.sampleRate * 0.2;
+      const len = Math.floor(audioCtx.sampleRate * 0.2);
       noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const data = noiseBuf.getChannelData(0);
       for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
     }
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    if (audioCtx.state === "suspended") {
+      try { audioCtx.resume().catch(() => {}); } catch (e) {}
+    }
+    unlockSilentBuffer(audioCtx);
     return audioCtx;
   }
 
@@ -1458,7 +1494,7 @@
     if (mysStarted) return;
     mysStarted = true;
     const lp = audioCtx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 340;
-    const padGain = audioCtx.createGain(); padGain.gain.value = 0.14;
+    const padGain = audioCtx.createGain(); padGain.gain.value = 0.22;
     lp.connect(padGain); padGain.connect(mysGain);
     [73.42, 110.0, 174.61].forEach((freq, idx) => {
       const osc = audioCtx.createOscillator();
@@ -1477,7 +1513,7 @@
       mysStep++;
       const osc = audioCtx.createOscillator(); const env = audioCtx.createGain();
       osc.type = "sine"; osc.frequency.setValueAtTime(freq, t);
-      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(0.11, t + 0.06); env.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(0.24, t + 0.05); env.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
       osc.connect(env); env.connect(mysGain); osc.start(t); osc.stop(t + 2.9);
     };
     playCelesta();
@@ -1487,7 +1523,7 @@
       const t = audioCtx.currentTime;
       const osc = audioCtx.createOscillator(); const env = audioCtx.createGain();
       osc.type = "sine"; osc.frequency.setValueAtTime(1174.66, t);
-      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(0.028, t + 0.08); env.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(0.075, t + 0.06); env.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
       osc.connect(env); env.connect(mysGain); osc.start(t); osc.stop(t + 2.5);
     }, 9200);
   }
@@ -1669,7 +1705,7 @@
     const now = ctx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(0.24, now + 0.4);
+    masterGain.gain.linearRampToValueAtTime(MASTER_LEVEL, now + 0.28);
     [
       [mysGain, mode === "mysterious"],
       [epicGain, mode === "epic"],
@@ -1785,6 +1821,15 @@
     playLightningSnap(kind === "open" ? 0.85 : 0.72);
   }
 
+  function pauseMusicSessionOnly() {
+    stopDogSpeech();
+    if (!audioCtx || !masterGain) return;
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.18);
+  }
+
   function fadeMusicOut(ms) {
     if (!audioCtx || !masterGain) return;
     const now = audioCtx.currentTime;
@@ -1794,11 +1839,18 @@
   }
 
   function armFirstGesture() {
+    enablePlaybackSession();
+    if (audioCtx && audioCtx.state === "suspended") {
+      try { audioCtx.resume().catch(() => {}); } catch (e) {}
+      unlockSilentBuffer(audioCtx);
+    }
     if (!isMuted() && !activeMusicRunning) {
       applyMusicMode(state.musicMode, true);
     }
   }
+  document.addEventListener("touchstart", armFirstGesture, { once: true, passive: true });
   document.addEventListener("pointerdown", armFirstGesture, { once: true, passive: true });
+  document.addEventListener("click", armFirstGesture, { once: true, passive: true });
   document.addEventListener("keydown", armFirstGesture, { once: true, passive: true });
 
   if (musicBar) {
@@ -1806,6 +1858,7 @@
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const mode = btn.dataset.music;
+        enablePlaybackSession();
         applyMusicMode(mode, true);
         const labels = {
           mysterious: "Music: Mysterious Library",
@@ -1823,8 +1876,7 @@
     if (!link) return;
     link.addEventListener("click", (ev) => {
       ev.stopPropagation();
-      stopDogSpeech();
-      applyMusicMode("silent", true);
+      pauseMusicSessionOnly();
     });
   });
 
