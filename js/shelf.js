@@ -428,7 +428,7 @@
   const OFFLINE_STORE_KEY = "nevilleOfflineBooksV1";
   const OFFLINE_MANIFEST = {
     b1: { dir: "book-01", html: "book-01-readalong.html", imgs: 81, auds: 81, mb: "13.5 MB" },
-    b2: { dir: "book-02", html: "book-02-readalong.html", imgs: 54, auds: 54, mb: "8.5 MB" },
+    b2: { dir: "book-02", html: "book-02-readalong.html", imgs: 54, auds: 54, mb: "8.4 MB" },
     b3: { dir: "book-03", html: "book-03-readalong.html", imgs: 58, auds: 58, mb: "6.9 MB" },
     b4: { dir: "book-04", html: "book-04-readalong.html", imgs: 100, auds: 50, mb: "12.2 MB" },
     b5: { dir: "book-05", html: "book-05-readalong.html", imgs: 54, auds: 54, mb: "11.9 MB" },
