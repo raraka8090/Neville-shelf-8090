@@ -427,14 +427,14 @@
   const OFFLINE_CACHE_NAME = "neville-offline-books-v1";
   const OFFLINE_STORE_KEY = "nevilleOfflineBooksV1";
   const OFFLINE_MANIFEST = {
-    b1: { dir: "book-01", html: "book-01-readalong.html", imgs: 81, auds: 81, mb: "13.5 MB" },
-    b2: { dir: "book-02", html: "book-02-readalong.html", imgs: 54, auds: 54, mb: "8.4 MB" },
+    b1: { dir: "book-01", html: "book-01-readalong.html", imgs: 81, auds: 81, mb: "13.4 MB" },
+    b2: { dir: "book-02", html: "book-02-readalong.html", imgs: 54, auds: 54, mb: "8.5 MB" },
     b3: { dir: "book-03", html: "book-03-readalong.html", imgs: 58, auds: 58, mb: "6.9 MB" },
-    b4: { dir: "book-04", html: "book-04-readalong.html", imgs: 100, auds: 50, mb: "12.2 MB" },
-    b5: { dir: "book-05", html: "book-05-readalong.html", imgs: 54, auds: 54, mb: "11.9 MB" },
-    b6: { dir: "book-06", html: "book-06-readalong.html", imgs: 104, auds: 52, mb: "10.7 MB" },
-    b7: { dir: "book-07", html: "book-07-readalong.html", imgs: 56, auds: 56, mb: "10.9 MB" },
-    b8: { dir: "book-08", html: "book-08-readalong.html", imgs: 56, auds: 56, skip: [42], mb: "14.4 MB" }
+    b4: { dir: "book-04", html: "book-04-readalong.html", imgs: 100, auds: 50, mb: "12.0 MB" },
+    b5: { dir: "book-05", html: "book-05-readalong.html", imgs: 54, auds: 54, mb: "11.7 MB" },
+    b6: { dir: "book-06", html: "book-06-readalong.html", imgs: 104, auds: 52, mb: "10.4 MB" },
+    b7: { dir: "book-07", html: "book-07-readalong.html", imgs: 56, auds: 56, mb: "10.8 MB" },
+    b8: { dir: "book-08", html: "book-08-readalong.html", imgs: 56, auds: 56, skip: [42], mb: "13.7 MB" }
   };
   let offlineBusyId = null;
 

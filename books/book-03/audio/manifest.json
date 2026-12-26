@@ -9,8 +9,8 @@
     "bitrate": "24k"
   },
   "clip_count": 58,
-  "total_duration_seconds": 681.63,
-  "total_audio_bytes": 2068842,
+  "total_duration_seconds": 681.95,
+  "total_audio_bytes": 2069778,
   "tracks": [
     {
       "page": 1,
@@ -41,8 +41,8 @@
       "file": "books/book-03/audio/aud-003.mp3",
       "speaker": "NARRATOR",
       "voice": "Narrator (Charon)",
-      "duration_seconds": 15.66,
-      "size_bytes": 47397,
+      "duration_seconds": 15.98,
+      "size_bytes": 48333,
       "caption": "Cast & Specialists Dossier: Finn, Duncan, Poorva, Neville Longbottom, Ken Bramble, Axel-9, Arthur Pendelton, Dr. Pym, Tilly, Chief, Dog Man, Hornet, and the Hollow Knight & Silksong Allies."
     },
     {
