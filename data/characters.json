@@ -1,0 +1,398 @@
+{
+  "trevor": {
+    "id": "trevor",
+    "left": 2.0,
+    "top": 24.5,
+    "width": 3.6,
+    "height": 6.5,
+    "name": "Trevor",
+    "role": "Top-Shelf Toad • Book 1+",
+    "icon": "🐸",
+    "blurb": "Neville's loyal, chronically unimpressed toad keeps lookout beside his wand on the upper shelf. He mostly worries about two things: rogue multiverse portals and his overdue worm budget. (Psst… try tapping the armored chicken next!)",
+    "greeting": {
+      "text": "Trevor here! Mind the toad!",
+      "anim": "char-hop",
+      "lang": "en-GB",
+      "voice": "Leda"
+    },
+    "audio": "audio/characters/trevor.mp3"
+  },
+  "neville": {
+    "id": "neville",
+    "left": 5.6,
+    "top": 9.0,
+    "width": 5.2,
+    "height": 22.0,
+    "name": "Neville Longbottom",
+    "role": "Sole Series Lead • Books 1–8",
+    "icon": "🪄",
+    "blurb": "Former herbologist turned reluctant multiverse librarian. Armed with a steady wand, quiet bravery, and stubborn common sense, Neville is the only one calm enough to close portals that open behind discount supermarket shelves.",
+    "greeting": {
+      "text": "Neville Longbottom here. Still have the key, mostly.",
+      "anim": "char-hero",
+      "lang": "en-GB",
+      "voice": "Puck"
+    },
+    "audio": "audio/characters/neville.mp3"
+  },
+  "poorva": {
+    "id": "poorva",
+    "left": 11.8,
+    "top": 11.5,
+    "width": 5.0,
+    "height": 19.5,
+    "name": "Poorva & Taco",
+    "role": "Home Crew • Fierce & Amazing",
+    "icon": "🐶",
+    "blurb": "Fierce, amazing, and never rattled by glowing aisle portals, Poorva sports her black-ink roti, dog, and rose tattoos while charging straight into the mystery. Taco rides safely tucked inside her ∞ bag, keeping watch over snacks and multiverse security alike.",
+    "greeting": {
+      "text": "Poorva here! Taco's guarding the snacks, let's move!",
+      "anim": "char-hero",
+      "lang": "en-AU",
+      "voice": "Zephyr"
+    },
+    "audio": "audio/characters/poorva.mp3"
+  },
+  "duncan": {
+    "id": "duncan",
+    "left": 16.8,
+    "top": 14.0,
+    "width": 3.6,
+    "height": 17.0,
+    "name": "Duncan",
+    "role": "Field Strategist (11yo)",
+    "icon": "🔦",
+    "blurb": "Eleven-year-old Duncan brings sharp coding instincts, science smarts, and a knack for wand-style magic—cracking tricky anomalies with 3D-wireframe portal hacks, a coiled red-and-blue cable rig, and his trusty UV torch. He even has Kimekai karate up his sleeve when an aisle gets rowdy.",
+    "greeting": {
+      "text": "Duncan online. Portal firewall? Already cracked.",
+      "anim": "char-hero",
+      "lang": "en-GB",
+      "voice": "Orus"
+    },
+    "audio": "audio/characters/duncan.mp3"
+  },
+  "finn": {
+    "id": "finn",
+    "left": 20.4,
+    "top": 13.5,
+    "width": 6.2,
+    "height": 17.5,
+    "name": "Finn & Blocky Creeper",
+    "role": "Frontline Explorer (9yo)",
+    "icon": "🗡️",
+    "blurb": "Nine-year-old sandy-blonde adventurer Finn brings twin daggers, a sci-fi sniper rifle with a glowing reticle scope, and fearless curiosity through every suspicious doorway. His loyal blocky green Creeper bounces happily right beside his boots.",
+    "greeting": {
+      "text": "Finn ready! Keep up, the Creeper's got my six!",
+      "anim": "char-hop",
+      "lang": "en-AU",
+      "voice": "Leda"
+    },
+    "audio": "audio/characters/finn.mp3"
+  },
+  "drone_top": {
+    "id": "drone_top",
+    "left": 22.2,
+    "top": 8.2,
+    "width": 4.4,
+    "height": 5.3,
+    "name": "Recon Patrol Drone",
+    "role": "Aisle Scanner Unit",
+    "icon": "🛸",
+    "blurb": "Humming quietly above Finn's shoulder, this sleek hovering scanner sweeps every shelf for rogue receipt magic and misplaced trolleys. It blinks cyan when the coast is clear—and twice as fast when Evil Chicken launches.",
+    "greeting": {
+      "text": "Recon Drone active. Scanning Aisle Zero.",
+      "anim": "char-clank",
+      "lang": "en-US",
+      "voice": "Aoede"
+    },
+    "audio": "audio/characters/drone_top.mp3"
+  },
+  "mech": {
+    "id": "mech",
+    "left": 26.6,
+    "top": 7.5,
+    "width": 7.4,
+    "height": 23.5,
+    "name": "Cybertron Sentinel",
+    "role": "Heavy Portal Guardian",
+    "icon": "🤖",
+    "blurb": "Towering over the upper shelf in polished chrome armor, this massive mechanical ally links the Cybertron doorway straight to Aisle Zero. Surprisingly gentle around frogs and very serious about keeping giant shadow villains off the roof.",
+    "greeting": {
+      "text": "Sentinel reporting in! Area secured.",
+      "anim": "char-clank",
+      "lang": "en-US",
+      "voice": "Charon"
+    },
+    "audio": "audio/characters/mech.mp3"
+  },
+  "ken_bramble": {
+    "id": "ken_bramble",
+    "left": 34.4,
+    "top": 8.2,
+    "width": 5.4,
+    "height": 22.8,
+    "name": "Ken Bramble",
+    "role": "Neighborhood Gossip",
+    "icon": "🗣️",
+    "blurb": "Never one to miss a whisper over the garden fence, Ken Bramble is the neighborhood gossip of Liberty Downs—smug, nosy, and always first to spill the latest street drama. Most of his energy goes into feuding with his very quiet nemesis, Walter Finch.",
+    "greeting": {
+      "text": "Ken Bramble here! Oh, you wouldn't believe what Walter's up to now.",
+      "anim": "char-villain",
+      "lang": "en-US",
+      "voice": "Charon"
+    },
+    "audio": "audio/characters/ken_bramble.mp3"
+  },
+  "walter_finch": {
+    "id": "walter_finch",
+    "left": 40.0,
+    "top": 10.0,
+    "width": 5.8,
+    "height": 21.0,
+    "name": "Walter Finch",
+    "role": "Quiet Nemesis • Books 3–8",
+    "icon": "🤫",
+    "blurb": "Calm, reserved, and sparing with words, Walter Finch is Ken Bramble's very quiet nemesis. While Ken broadcasts every neighborhood rumor across the street, Walter says almost nothing—preferring a soft sigh, a raised eyebrow, and peaceful quiet.",
+    "greeting": {
+      "text": "Walter Finch. Please, keep it down.",
+      "anim": "char-villain",
+      "lang": "en-GB",
+      "voice": "Fenrir"
+    },
+    "audio": "audio/characters/walter_finch.mp3"
+  },
+  "safari_monkey": {
+    "id": "safari_monkey",
+    "left": 46.0,
+    "top": 11.5,
+    "width": 4.0,
+    "height": 19.5,
+    "name": "Archivist Simian Guide",
+    "role": "Expedition Scout (Cabinet Cameo)",
+    "icon": "🐒",
+    "blurb": "Clad in a pith helmet and olive field jacket, this observant little scout maps the wilder back aisles where potted ferns grow twice as fast as expected. Great at finding lost bookmarks and terrible at returning borrowed snacks.",
+    "greeting": {
+      "text": "Archivist here. Hands off the rare scrolls!",
+      "anim": "char-hop",
+      "lang": "en-GB",
+      "voice": "Puck"
+    },
+    "audio": "audio/characters/safari_monkey.mp3"
+  },
+  "tilly_hound": {
+    "id": "tilly_hound",
+    "left": 50.2,
+    "top": 10.5,
+    "width": 4.2,
+    "height": 20.5,
+    "name": "Tilly",
+    "role": "Safari Scout & Loyal Sidekick",
+    "icon": "🐕",
+    "blurb": "Outfitted in her trusty pith helmet and expedition coat, Tilly follows every mysterious footprint across the multiverse with unwavering enthusiasm. If a portal smells vaguely like peanut butter or adventure, she is already halfway through it.",
+    "greeting": {
+      "text": "Tilly on patrol! Ready to sprint!",
+      "anim": "char-hop",
+      "lang": "en-AU",
+      "voice": "Zephyr"
+    },
+    "audio": "audio/characters/tilly_hound.mp3"
+  },
+  "jester": {
+    "id": "jester",
+    "left": 55.2,
+    "top": 9.5,
+    "width": 6.4,
+    "height": 21.5,
+    "name": "Clockwork Patchwork Jester",
+    "role": "Chaos Trickster • Book 3+",
+    "icon": "🃏",
+    "blurb": "All stitched violet cloth, grinning mischief, and ticking gears, the Jester crashes into Aisle Infinity alongside Seraphine to bend every rule at once. Half riddle, half spring-loaded trap—and 100% unpredictable.",
+    "greeting": {
+      "text": "Tick-tock! Ready for a little mischief?",
+      "anim": "char-clank",
+      "lang": "en-GB",
+      "voice": "Fenrir"
+    },
+    "audio": "audio/characters/jester.mp3"
+  },
+  "shadow_scout": {
+    "id": "shadow_scout",
+    "left": 61.8,
+    "top": 10.5,
+    "width": 5.6,
+    "height": 20.5,
+    "name": "Soren Vale",
+    "role": "Cloaked Wanderer • Books 3–7",
+    "icon": "🗡️",
+    "blurb": "Silent, hooded, and sharp with a blade, Soren tracks hidden anomalies between shelves while keeping a close eye on Zara Vance's multiverse trail. Shows up right when a hallway suddenly turns into a canyon.",
+    "greeting": {
+      "text": "Soren Vale. Watch the shadows.",
+      "anim": "char-villain",
+      "lang": "en-GB",
+      "voice": "Orus"
+    },
+    "audio": "audio/characters/shadow_scout.mp3"
+  },
+  "fish_exec": {
+    "id": "fish_exec",
+    "left": 68.4,
+    "top": 10.0,
+    "width": 5.6,
+    "height": 21.0,
+    "name": "Deputy Director Gill",
+    "role": "Department of Unreturned Trolleys",
+    "icon": "🐟",
+    "blurb": "Sharp navy suit, crisply knotted tie, full fish head—nobody questions his paperwork. He signs off on Tuesday sidewalk citations and fiercely believes every rogue shopping cart deserves a proper laminated form.",
+    "greeting": {
+      "text": "Deputy Director Gill. Your permit is missing.",
+      "anim": "char-villain",
+      "lang": "en-US",
+      "voice": "Charon"
+    },
+    "audio": "audio/characters/fish_exec.mp3"
+  },
+  "boss_1": {
+    "id": "boss_1",
+    "left": 74.6,
+    "top": 10.0,
+    "width": 5.4,
+    "height": 21.0,
+    "name": "Boss 1",
+    "role": "Armored Shadow Warden",
+    "icon": "🛡️",
+    "blurb": "Clad in dark obsidian plate behind a stern iron mask, Boss 1 anchors the heavy menace looming over Liberty Downs. Even Finn's sniper reticle pauses for half a second when this armored bruiser steps out of the storm.",
+    "greeting": {
+      "text": "Boss One. Step out of my lane!",
+      "anim": "char-villain",
+      "lang": "en-US",
+      "voice": "Fenrir"
+    },
+    "audio": "audio/characters/boss_1.mp3"
+  },
+  "dark_sorcerer": {
+    "id": "dark_sorcerer",
+    "left": 80.2,
+    "top": 9.5,
+    "width": 7.4,
+    "height": 21.5,
+    "name": "The Dark Sorcerer",
+    "role": "Shadow Threat • Books 4–7",
+    "icon": "🐍",
+    "blurb": "Pale, robed, and coiled in cold violet mist, this menacing rival sorcerer feeds off unreturned chaos and flickering fluorescent storms. Big speeches, dramatic sleeves—yet somehow always outsmarted by kids, frogs, and crisp math.",
+    "greeting": {
+      "text": "The Dark Sorcerer awaits your final checkout.",
+      "anim": "char-villain",
+      "lang": "en-GB",
+      "voice": "Charon"
+    },
+    "audio": "audio/characters/dark_sorcerer.mp3"
+  },
+  "architect": {
+    "id": "architect",
+    "left": 88.2,
+    "top": 8.5,
+    "width": 8.0,
+    "height": 22.5,
+    "name": "The Architect of Every Shelf",
+    "role": "Keeper of the Golden Key • Book 8",
+    "icon": "🗝️",
+    "blurb": "Hooded in starlit indigo with a single glowing golden key, the Architect guards the hidden blueprint connecting every aisle, volume, and universe. Rumor says the right three taps wake the Secret Vault of Aisle ∞.",
+    "greeting": {
+      "text": "I am the Architect. Every shelf bends.",
+      "anim": "char-villain",
+      "lang": "en-GB",
+      "voice": "Charon"
+    },
+    "audio": "audio/characters/architect.mp3"
+  },
+  "chicken": {
+    "id": "chicken",
+    "left": 1.8,
+    "top": 38.5,
+    "width": 14.5,
+    "height": 25.2,
+    "name": "Evil Chicken & Sunglasses Chicks",
+    "role": "Upper-Left Squadron",
+    "icon": "🐔",
+    "blurb": "Armored, jetpack-equipped, and inexplicably dramatic, Evil Chicken commands a disciplined flock of tiny yellow chicks wearing tiny black sunglasses. Loud entrance, questionable motives, peak comic energy. (Try tapping Book 8 next!)",
+    "greeting": {
+      "text": "The Evil Chicken remembers your unpaid receipt.",
+      "anim": "char-villain",
+      "lang": "en-US",
+      "voice": "Fenrir"
+    },
+    "audio": "audio/characters/chicken.mp3"
+  },
+  "bugs": {
+    "id": "bugs",
+    "left": 1.8,
+    "top": 69.0,
+    "width": 14.5,
+    "height": 26.5,
+    "name": "Subterranean Bug Knights",
+    "role": "Lower-Left Cavern Guard",
+    "icon": "🪲",
+    "blurb": "Cloaked insect warriors and their stout horned beetle knight guard the deep tunnels running beneath the library floor. They polish their shells daily and never, ever let anyone skip past without a valid receipt.",
+    "greeting": {
+      "text": "Bug Knights! Hold the subterranean line!",
+      "anim": "char-clank",
+      "lang": "en-US",
+      "voice": "Kore"
+    },
+    "audio": "audio/characters/bugs.mp3"
+  },
+  "trolleys": {
+    "id": "trolleys",
+    "left": 84.0,
+    "top": 38.5,
+    "width": 14.5,
+    "height": 25.2,
+    "name": "Animated Trolleys & Patrol Bot",
+    "role": "Upper-Right Bureaucracy Crew",
+    "icon": "🛒",
+    "blurb": "Rogue metallic shopping carts orbit a busy little clerk robot and hovering security drone. Their squeaky front wheels can open micro-vortexes if left stranded in the parking lot past closing time.",
+    "greeting": {
+      "text": "Trolleys loose! Try catching us now!",
+      "anim": "char-clank",
+      "lang": "en-AU",
+      "voice": "Aoede"
+    },
+    "audio": "audio/characters/trolleys.mp3"
+  },
+  "vex": {
+    "id": "vex",
+    "left": 83.8,
+    "top": 69.5,
+    "width": 6.2,
+    "height": 25.5,
+    "name": "Vex",
+    "role": "Silent Cameo • Books 3 & 7",
+    "icon": "🪲",
+    "blurb": "A small, silent masked bug draped in a dark cloak, spotted in quiet cameo appearances during Books 3 and 7. Speaking not a single word, Vex slips past the humming brass spiders in the lower-right vault—offering only an eerie, hollow chime before vanishing into the shadows.",
+    "greeting": {
+      "text": "",
+      "anim": "char-hero",
+      "lang": "en-US",
+      "voice": "Synth Bell (Silent)"
+    },
+    "audio": "audio/characters/vex.mp3"
+  },
+  "frogaletto": {
+    "id": "frogaletto",
+    "left": 90.0,
+    "top": 75.5,
+    "width": 8.5,
+    "height": 19.5,
+    "name": "Frogaletto & Clockwork Brass Spiders",
+    "role": "Lower-Right Vault Guard",
+    "icon": "🐸",
+    "blurb": "Giant, calm, and unmistakably in charge, Frogaletto anchors the lower-right cubby while two tiny clockwork brass spiders scurry around his toes. Snacks politely accepted—no sudden flashes.",
+    "greeting": {
+      "text": "Frogaletto, at your service, splendidly!",
+      "anim": "char-hop",
+      "lang": "en-GB",
+      "voice": "Leda"
+    },
+    "audio": "audio/characters/frogaletto.mp3"
+  }
+}

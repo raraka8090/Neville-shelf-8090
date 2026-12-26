@@ -1,0 +1,1458 @@
+[
+  {
+    "name": "Expecto Patronum",
+    "effect": "Conjures a silver Patronus guardian to repel Dementors.",
+    "n": "audio/spells/neville/expecto-patronum.mp3",
+    "v": "audio/spells/voldemort/expecto-patronum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Expelliarmus",
+    "effect": "Disarms your opponent by blasting their wand away.",
+    "n": "audio/spells/neville/expelliarmus.mp3",
+    "v": "audio/spells/voldemort/expelliarmus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Wingardium Leviosa",
+    "effect": "Makes objects levitate and float gracefully through the air.",
+    "n": "audio/spells/neville/wingardium-leviosa.mp3",
+    "v": "audio/spells/voldemort/wingardium-leviosa.mp3",
+    "u": 0
+  },
+  {
+    "name": "Lumos",
+    "effect": "Lights up the tip of your wand like a bright torch.",
+    "n": "audio/spells/neville/lumos.mp3",
+    "v": "audio/spells/voldemort/lumos.mp3",
+    "u": 0
+  },
+  {
+    "name": "Nox",
+    "effect": "Extinguishes the light glowing at your wand tip.",
+    "n": "audio/spells/neville/nox.mp3",
+    "v": "audio/spells/voldemort/nox.mp3",
+    "u": 0
+  },
+  {
+    "name": "Alohomora",
+    "effect": "Unlocks ordinary doors, windows, and padlocks.",
+    "n": "audio/spells/neville/alohomora.mp3",
+    "v": "audio/spells/voldemort/alohomora.mp3",
+    "u": 0
+  },
+  {
+    "name": "Accio",
+    "effect": "Summons an object directly toward you from afar.",
+    "n": "audio/spells/neville/accio.mp3",
+    "v": "audio/spells/voldemort/accio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Protego",
+    "effect": "Raises an invisible shield charm to deflect spells.",
+    "n": "audio/spells/neville/protego.mp3",
+    "v": "audio/spells/voldemort/protego.mp3",
+    "u": 0
+  },
+  {
+    "name": "Stupefy",
+    "effect": "Stuns a target with a jet of bright red light.",
+    "n": "audio/spells/neville/stupefy.mp3",
+    "v": "audio/spells/voldemort/stupefy.mp3",
+    "u": 0
+  },
+  {
+    "name": "Riddikulus",
+    "effect": "Transforms a Boggart into something hilariously silly.",
+    "n": "audio/spells/neville/riddikulus.mp3",
+    "v": "audio/spells/voldemort/riddikulus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Petrificus Totalus",
+    "effect": "Snaps a target's arms and legs stiff like a statue.",
+    "n": "audio/spells/neville/petrificus-totalus.mp3",
+    "v": "audio/spells/voldemort/petrificus-totalus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Reparo",
+    "effect": "Mends broken glass, snapped wands, and shattered objects.",
+    "n": "audio/spells/neville/reparo.mp3",
+    "v": "audio/spells/voldemort/reparo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Aguamenti",
+    "effect": "Conjures a clean jet of sparkling water from your wand.",
+    "n": "audio/spells/neville/aguamenti.mp3",
+    "v": "audio/spells/voldemort/aguamenti.mp3",
+    "u": 0
+  },
+  {
+    "name": "Obliviate",
+    "effect": "Erases specific memories with a quiet flash.",
+    "n": "audio/spells/neville/obliviate.mp3",
+    "v": "audio/spells/voldemort/obliviate.mp3",
+    "u": 0
+  },
+  {
+    "name": "Silencio",
+    "effect": "Silences the target so no sound escapes.",
+    "n": "audio/spells/neville/silencio.mp3",
+    "v": "audio/spells/voldemort/silencio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Confringo",
+    "effect": "Triggers a fiery blasting curse wherever it strikes.",
+    "n": "audio/spells/neville/confringo.mp3",
+    "v": "audio/spells/voldemort/confringo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Bombarda",
+    "effect": "Causes a small explosion to blow open locked walls.",
+    "n": "audio/spells/neville/bombarda.mp3",
+    "v": "audio/spells/voldemort/bombarda.mp3",
+    "u": 0
+  },
+  {
+    "name": "Bombarda Maxima",
+    "effect": "Unleashes a massive, thunderous explosive blast.",
+    "n": "audio/spells/neville/bombarda-maxima.mp3",
+    "v": "audio/spells/voldemort/bombarda-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Reducto",
+    "effect": "Blasts solid objects into tiny harmless dust.",
+    "n": "audio/spells/neville/reducto.mp3",
+    "v": "audio/spells/voldemort/reducto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Impedimenta",
+    "effect": "Slows down or freezes an oncoming attacker.",
+    "n": "audio/spells/neville/impedimenta.mp3",
+    "v": "audio/spells/voldemort/impedimenta.mp3",
+    "u": 0
+  },
+  {
+    "name": "Incarcerous",
+    "effect": "Conjures thick ropes to bind a target fast.",
+    "n": "audio/spells/neville/incarcerous.mp3",
+    "v": "audio/spells/voldemort/incarcerous.mp3",
+    "u": 0
+  },
+  {
+    "name": "Rictusempra",
+    "effect": "A cheeky tickling charm that knocks opponents laughing.",
+    "n": "audio/spells/neville/rictusempra.mp3",
+    "v": "audio/spells/voldemort/rictusempra.mp3",
+    "u": 0
+  },
+  {
+    "name": "Tarantallegra",
+    "effect": "Forces a rival's legs into a frantic uncontrollable dance.",
+    "n": "audio/spells/neville/tarantallegra.mp3",
+    "v": "audio/spells/voldemort/tarantallegra.mp3",
+    "u": 0
+  },
+  {
+    "name": "Expulso",
+    "effect": "Launches a blue-white blast of forceful pressure.",
+    "n": "audio/spells/neville/expulso.mp3",
+    "v": "audio/spells/voldemort/expulso.mp3",
+    "u": 0
+  },
+  {
+    "name": "Diffindo",
+    "effect": "Slices cleanly through cloth, rope, or parchment.",
+    "n": "audio/spells/neville/diffindo.mp3",
+    "v": "audio/spells/voldemort/diffindo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Depulso",
+    "effect": "Shoves objects or foes forcefully away from you.",
+    "n": "audio/spells/neville/depulso.mp3",
+    "v": "audio/spells/voldemort/depulso.mp3",
+    "u": 0
+  },
+  {
+    "name": "Incendio",
+    "effect": "Produces a bright flare of crackling flames.",
+    "n": "audio/spells/neville/incendio.mp3",
+    "v": "audio/spells/voldemort/incendio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Lumos Maxima",
+    "effect": "Projects a blinding burst of white wandlight.",
+    "n": "audio/spells/neville/lumos-maxima.mp3",
+    "v": "audio/spells/voldemort/lumos-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Lumos Solem",
+    "effect": "Shoots a warm beam of pure sunlight from your wand.",
+    "n": "audio/spells/neville/lumos-solem.mp3",
+    "v": "audio/spells/voldemort/lumos-solem.mp3",
+    "u": 0
+  },
+  {
+    "name": "Colloportus",
+    "effect": "Seals a door tightly shut with a squelching lock.",
+    "n": "audio/spells/neville/colloportus.mp3",
+    "v": "audio/spells/voldemort/colloportus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Aparecium",
+    "effect": "Reveals secret messages written in invisible ink.",
+    "n": "audio/spells/neville/aparecium.mp3",
+    "v": "audio/spells/voldemort/aparecium.mp3",
+    "u": 0
+  },
+  {
+    "name": "Prior Incantato",
+    "effect": "Echoes the last spell cast by a wand.",
+    "n": "audio/spells/neville/prior-incantato.mp3",
+    "v": "audio/spells/voldemort/prior-incantato.mp3",
+    "u": 0
+  },
+  {
+    "name": "Finite Incantatem",
+    "effect": "Cancels active hexes and enchantments instantly.",
+    "n": "audio/spells/neville/finite-incantatem.mp3",
+    "v": "audio/spells/voldemort/finite-incantatem.mp3",
+    "u": 0
+  },
+  {
+    "name": "Finite",
+    "effect": "Ends a single spell effect with a sharp flick.",
+    "n": "audio/spells/neville/finite.mp3",
+    "v": "audio/spells/voldemort/finite.mp3",
+    "u": 0
+  },
+  {
+    "name": "Arresto Momentum",
+    "effect": "Slows the speed of a falling object or person.",
+    "n": "audio/spells/neville/arresto-momentum.mp3",
+    "v": "audio/spells/voldemort/arresto-momentum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Ascendio",
+    "effect": "Launches the caster swiftly upward into the air.",
+    "n": "audio/spells/neville/ascendio.mp3",
+    "v": "audio/spells/voldemort/ascendio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Descendo",
+    "effect": "Causes targeted objects to sink or crash downward.",
+    "n": "audio/spells/neville/descendo.mp3",
+    "v": "audio/spells/voldemort/descendo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Wingardium",
+    "effect": "A quick-flick levitation call for light objects.",
+    "n": "audio/spells/neville/wingardium.mp3",
+    "v": "audio/spells/voldemort/wingardium.mp3",
+    "u": 0
+  },
+  {
+    "name": "Winged Repello",
+    "effect": "A shielding sweep to nudge flying pests away.",
+    "n": "audio/spells/neville/winged-repello.mp3",
+    "v": "audio/spells/voldemort/winged-repello.mp3",
+    "u": 0
+  },
+  {
+    "name": "Scourgify",
+    "effect": "Scrubs away dirt, grime, and messy spills.",
+    "n": "audio/spells/neville/scourgify.mp3",
+    "v": "audio/spells/voldemort/scourgify.mp3",
+    "u": 0
+  },
+  {
+    "name": "Tergeo",
+    "effect": "Siphons dust, mud, and liquid straight off surfaces.",
+    "n": "audio/spells/neville/tergeo.mp3",
+    "v": "audio/spells/voldemort/tergeo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Evanesco",
+    "effect": "Vanishes potions, clutter, or unwanted objects cleanly.",
+    "n": "audio/spells/neville/evanesco.mp3",
+    "v": "audio/spells/voldemort/evanesco.mp3",
+    "u": 0
+  },
+  {
+    "name": "Engorgio",
+    "effect": "Swells an object to a dramatically larger size.",
+    "n": "audio/spells/neville/engorgio.mp3",
+    "v": "audio/spells/voldemort/engorgio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Reducio",
+    "effect": "Shrinks an enlarged object back down to tiny size.",
+    "n": "audio/spells/neville/reducio.mp3",
+    "v": "audio/spells/voldemort/reducio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Gemino",
+    "effect": "Creates an identical magical copy of an object.",
+    "n": "audio/spells/neville/gemino.mp3",
+    "v": "audio/spells/voldemort/gemino.mp3",
+    "u": 0
+  },
+  {
+    "name": "Flagrate",
+    "effect": "Marks glowing fiery letters or symbols in midair.",
+    "n": "audio/spells/neville/flagrate.mp3",
+    "v": "audio/spells/voldemort/flagrate.mp3",
+    "u": 0
+  },
+  {
+    "name": "Avis",
+    "effect": "Conjures a fluttering flock of tiny chirping birds.",
+    "n": "audio/spells/neville/avis.mp3",
+    "v": "audio/spells/voldemort/avis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Orchideous",
+    "effect": "Blooms a fresh bouquet of flowers from your wand.",
+    "n": "audio/spells/neville/orchideous.mp3",
+    "v": "audio/spells/voldemort/orchideous.mp3",
+    "u": 0
+  },
+  {
+    "name": "Serpensortia",
+    "effect": "Conjures a slithering snake straight from the wand tip.",
+    "n": "audio/spells/neville/serpensortia.mp3",
+    "v": "audio/spells/voldemort/serpensortia.mp3",
+    "u": 0
+  },
+  {
+    "name": "Ferula",
+    "effect": "Conjures tidy bandages and a splint for injuries.",
+    "n": "audio/spells/neville/ferula.mp3",
+    "v": "audio/spells/voldemort/ferula.mp3",
+    "u": 0
+  },
+  {
+    "name": "Episkey",
+    "effect": "Mends minor bumps, bruises, and broken noses.",
+    "n": "audio/spells/neville/episkey.mp3",
+    "v": "audio/spells/voldemort/episkey.mp3",
+    "u": 0
+  },
+  {
+    "name": "Anapneo",
+    "effect": "Clears a blocked airway so someone can breathe easily.",
+    "n": "audio/spells/neville/anapneo.mp3",
+    "v": "audio/spells/voldemort/anapneo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Portus",
+    "effect": "Turns an ordinary object into a glowing Portkey.",
+    "n": "audio/spells/neville/portus.mp3",
+    "v": "audio/spells/voldemort/portus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Locomotor",
+    "effect": "Lifts and glides a heavy trunk right beside you.",
+    "n": "audio/spells/neville/locomotor.mp3",
+    "v": "audio/spells/voldemort/locomotor.mp3",
+    "u": 0
+  },
+  {
+    "name": "Mobilicorpus",
+    "effect": "Floats an unconscious person gently through the air.",
+    "n": "audio/spells/neville/mobilicorpus.mp3",
+    "v": "audio/spells/voldemort/mobilicorpus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Mobiliarbus",
+    "effect": "Moves trees and heavy wooden furniture smoothly.",
+    "n": "audio/spells/neville/mobiliarbus.mp3",
+    "v": "audio/spells/voldemort/mobiliarbus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Wingardium Glide",
+    "effect": "Steers a floating charm smoothly around corners.",
+    "n": "audio/spells/neville/wingardium-glide.mp3",
+    "v": "audio/spells/voldemort/wingardium-glide.mp3",
+    "u": 0
+  },
+  {
+    "name": "Sonorus",
+    "effect": "Amplifies your voice so an entire stadium hears.",
+    "n": "audio/spells/neville/sonorus.mp3",
+    "v": "audio/spells/voldemort/sonorus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Quietus",
+    "effect": "Returns an amplified voice back to normal volume.",
+    "n": "audio/spells/neville/quietus.mp3",
+    "v": "audio/spells/voldemort/quietus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Muffliato",
+    "effect": "Fills nearby ears with buzzing to keep secrets quiet.",
+    "n": "audio/spells/neville/muffliato.mp3",
+    "v": "audio/spells/voldemort/muffliato.mp3",
+    "u": 0
+  },
+  {
+    "name": "Langlock",
+    "effect": "Glues a chatterbox's tongue lightly to the roof of their mouth.",
+    "n": "audio/spells/neville/langlock.mp3",
+    "v": "audio/spells/voldemort/langlock.mp3",
+    "u": 0
+  },
+  {
+    "name": "Pack",
+    "effect": "Neatly folds and flies your belongings into a suitcase.",
+    "n": "audio/spells/neville/pack.mp3",
+    "v": "audio/spells/voldemort/pack.mp3",
+    "u": 0
+  },
+  {
+    "name": "Specialis Revelio",
+    "effect": "Reveals hidden enchantments or dark jinxes on objects.",
+    "n": "audio/spells/neville/specialis-revelio.mp3",
+    "v": "audio/spells/voldemort/specialis-revelio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Homenum Revelio",
+    "effect": "Detects whether any other person is hiding nearby.",
+    "n": "audio/spells/neville/homenum-revelio.mp3",
+    "v": "audio/spells/voldemort/homenum-revelio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Point Me",
+    "effect": "Turns your wand into a compass pointing true north.",
+    "n": "audio/spells/neville/point-me.mp3",
+    "v": "audio/spells/voldemort/point-me.mp3",
+    "u": 0
+  },
+  {
+    "name": "Waddiwasi",
+    "effect": "Launches small wads of debris like a slingshot.",
+    "n": "audio/spells/neville/waddiwasi.mp3",
+    "v": "audio/spells/voldemort/waddiwasi.mp3",
+    "u": 0
+  },
+  {
+    "name": "Renervate",
+    "effect": "Wakes up a stunned or unconscious ally immediately.",
+    "n": "audio/spells/neville/renervate.mp3",
+    "v": "audio/spells/voldemort/renervate.mp3",
+    "u": 0
+  },
+  {
+    "name": "Brackium Emendo",
+    "effect": "Attempts to mend broken bones with dramatic flair.",
+    "n": "audio/spells/neville/brackium-emendo.mp3",
+    "v": "audio/spells/voldemort/brackium-emendo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Oculus Reparo",
+    "effect": "Fixes cracked spectacles in a blink.",
+    "n": "audio/spells/neville/oculus-reparo.mp3",
+    "v": "audio/spells/voldemort/oculus-reparo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Repello Muggletum",
+    "effect": "Makes passing Muggles suddenly remember urgent errands.",
+    "n": "audio/spells/neville/repello-muggletum.mp3",
+    "v": "audio/spells/voldemort/repello-muggletum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Salvios Hexia",
+    "effect": "Cast as part of protective enchantments around camp.",
+    "n": "audio/spells/neville/salvios-hexia.mp3",
+    "v": "audio/spells/voldemort/salvios-hexia.mp3",
+    "u": 0
+  },
+  {
+    "name": "Protego Totalum",
+    "effect": "Wards a whole area behind a shimmering protective dome.",
+    "n": "audio/spells/neville/protego-totalum.mp3",
+    "v": "audio/spells/voldemort/protego-totalum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Protego Horribilis",
+    "effect": "Defends a fortress against dark curses overhead.",
+    "n": "audio/spells/neville/protego-horribilis.mp3",
+    "v": "audio/spells/voldemort/protego-horribilis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Protego Maxima",
+    "effect": "Forms an immense shimmering barrier over Hogwarts.",
+    "n": "audio/spells/neville/protego-maxima.mp3",
+    "v": "audio/spells/voldemort/protego-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Fianto Duri",
+    "effect": "Reinforces protective shields so they hold rock solid.",
+    "n": "audio/spells/neville/fianto-duri.mp3",
+    "v": "audio/spells/voldemort/fianto-duri.mp3",
+    "u": 0
+  },
+  {
+    "name": "Repello Inimicum",
+    "effect": "Repels approaching enemies from crossing a boundary.",
+    "n": "audio/spells/neville/repello-inimicum.mp3",
+    "v": "audio/spells/voldemort/repello-inimicum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Cave Inimicum",
+    "effect": "Helps conceal a campsite from prying eyes.",
+    "n": "audio/spells/neville/cave-inimicum.mp3",
+    "v": "audio/spells/voldemort/cave-inimicum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Disillusionment",
+    "effect": "Blends the target invisibly into the surrounding background.",
+    "n": "audio/spells/neville/disillusionment.mp3",
+    "v": "audio/spells/voldemort/disillusionment.mp3",
+    "u": 0
+  },
+  {
+    "name": "Vera Verto",
+    "effect": "Transforms a small animal into a gleaming water goblet.",
+    "n": "audio/spells/neville/vera-verto.mp3",
+    "v": "audio/spells/voldemort/vera-verto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Fera Verto",
+    "effect": "Turns a pet cleanly into a silver drinking chalice.",
+    "n": "audio/spells/neville/fera-verto.mp3",
+    "v": "audio/spells/voldemort/fera-verto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Duro",
+    "effect": "Turns soft cloth or curtains hard as solid stone.",
+    "n": "audio/spells/neville/duro.mp3",
+    "v": "audio/spells/voldemort/duro.mp3",
+    "u": 0
+  },
+  {
+    "name": "Glisseo",
+    "effect": "Flattens steep stone stairs into a smooth rapid slide.",
+    "n": "audio/spells/neville/glisseo.mp3",
+    "v": "audio/spells/voldemort/glisseo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Deprimo",
+    "effect": "Blasts a wide hole straight through a wooden floor.",
+    "n": "audio/spells/neville/deprimo.mp3",
+    "v": "audio/spells/voldemort/deprimo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Defodio",
+    "effect": "Gouges and carves deep tunnels through rock and earth.",
+    "n": "audio/spells/neville/defodio.mp3",
+    "v": "audio/spells/voldemort/defodio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Erecto",
+    "effect": "Pops up a sturdy tent or structure in seconds.",
+    "n": "audio/spells/neville/erecto.mp3",
+    "v": "audio/spells/voldemort/erecto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Herbivicus",
+    "effect": "Makes plants sprout and bloom with explosive speed.",
+    "n": "audio/spells/neville/herbivicus.mp3",
+    "v": "audio/spells/voldemort/herbivicus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Herbifors",
+    "effect": "Springs tiny bright flowers over a target's head.",
+    "n": "audio/spells/neville/herbifors.mp3",
+    "v": "audio/spells/voldemort/herbifors.mp3",
+    "u": 0
+  },
+  {
+    "name": "Geminio",
+    "effect": "Multiplies an item whenever touched by an intruder.",
+    "n": "audio/spells/neville/geminio.mp3",
+    "v": "audio/spells/voldemort/geminio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Colloshoo",
+    "effect": "Sticks someone's shoes firmly to the floor.",
+    "n": "audio/spells/neville/colloshoo.mp3",
+    "v": "audio/spells/voldemort/colloshoo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Cantis",
+    "effect": "Causes a target to burst unexpectedly into song.",
+    "n": "audio/spells/neville/cantis.mp3",
+    "v": "audio/spells/voldemort/cantis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Densaugeo",
+    "effect": "Makes front teeth grow comically oversized.",
+    "n": "audio/spells/neville/densaugeo.mp3",
+    "v": "audio/spells/voldemort/densaugeo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Calvorio",
+    "effect": "Temporarily makes a target's hair disappear.",
+    "n": "audio/spells/neville/calvorio.mp3",
+    "v": "audio/spells/voldemort/calvorio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Capacious Extremis",
+    "effect": "Expands the inside of a bag far beyond its size.",
+    "n": "audio/spells/neville/capacious-extremis.mp3",
+    "v": "audio/spells/voldemort/capacious-extremis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Carpe Retractum",
+    "effect": "Shoots a magical rope to pull distant objects close.",
+    "n": "audio/spells/neville/carpe-retractum.mp3",
+    "v": "audio/spells/voldemort/carpe-retractum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Cistem Aperio",
+    "effect": "Blows open the lid of a heavy locked chest.",
+    "n": "audio/spells/neville/cistem-aperio.mp3",
+    "v": "audio/spells/voldemort/cistem-aperio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Confundo",
+    "effect": "Leaves a guard bewildered and easily convinced.",
+    "n": "audio/spells/neville/confundo.mp3",
+    "v": "audio/spells/voldemort/confundo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Conjunctivitis",
+    "effect": "Temporarily blinds a charging dragon's eyes.",
+    "n": "audio/spells/neville/conjunctivitis.mp3",
+    "v": "audio/spells/voldemort/conjunctivitis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Crinus Muto",
+    "effect": "Changes the color and style of your hair.",
+    "n": "audio/spells/neville/crinus-muto.mp3",
+    "v": "audio/spells/voldemort/crinus-muto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Deletrius",
+    "effect": "Erases the ghostly echo left by Prior Incantato.",
+    "n": "audio/spells/neville/deletrius.mp3",
+    "v": "audio/spells/voldemort/deletrius.mp3",
+    "u": 0
+  },
+  {
+    "name": "Dimminuendo",
+    "effect": "Rapidly shrinks a rampaging creature down to size.",
+    "n": "audio/spells/neville/dimminuendo.mp3",
+    "v": "audio/spells/voldemort/dimminuendo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Dissendium",
+    "effect": "Reveals the secret passage behind the one-eyed witch.",
+    "n": "audio/spells/neville/dissendium.mp3",
+    "v": "audio/spells/voldemort/dissendium.mp3",
+    "u": 0
+  },
+  {
+    "name": "Draconifors",
+    "effect": "Transforms a tiny statue into a lively pocket dragon.",
+    "n": "audio/spells/neville/draconifors.mp3",
+    "v": "audio/spells/voldemort/draconifors.mp3",
+    "u": 0
+  },
+  {
+    "name": "Ebublio",
+    "effect": "Traps a target inside a giant drifting bubble.",
+    "n": "audio/spells/neville/ebublio.mp3",
+    "v": "audio/spells/voldemort/ebublio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Flipendo",
+    "effect": "Knocks back enemies and flips stubborn switches.",
+    "n": "audio/spells/neville/flipendo.mp3",
+    "v": "audio/spells/voldemort/flipendo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Furnunculus",
+    "effect": "Sprouts ridiculous boils across a rival's nose.",
+    "n": "audio/spells/neville/furnunculus.mp3",
+    "v": "audio/spells/voldemort/furnunculus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Glacius",
+    "effect": "Freezes water or targets in a crisp sheet of ice.",
+    "n": "audio/spells/neville/glacius.mp3",
+    "v": "audio/spells/voldemort/glacius.mp3",
+    "u": 0
+  },
+  {
+    "name": "Harmonia Nectere Passus",
+    "effect": "Links two Vanishing Cabinets into one secret door.",
+    "n": "audio/spells/neville/harmonia-nectere-passus.mp3",
+    "v": "audio/spells/voldemort/harmonia-nectere-passus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Illegibilus",
+    "effect": "Scrambles printed words into unreadable squiggles.",
+    "n": "audio/spells/neville/illegibilus.mp3",
+    "v": "audio/spells/voldemort/illegibilus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Immobulus",
+    "effect": "Halts fast-moving targets—great for cheeky pixies!",
+    "n": "audio/spells/neville/immobulus.mp3",
+    "v": "audio/spells/voldemort/immobulus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Impervius",
+    "effect": "Makes glasses, cloaks, and broomsticks repel rain.",
+    "n": "audio/spells/neville/impervius.mp3",
+    "v": "audio/spells/voldemort/impervius.mp3",
+    "u": 0
+  },
+  {
+    "name": "Inanimatus Conjurus",
+    "effect": "A classic advanced transfiguration conjuration.",
+    "n": "audio/spells/neville/inanimatus-conjurus.mp3",
+    "v": "audio/spells/voldemort/inanimatus-conjurus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Informous",
+    "effect": "Scans a magical creature to reveal its secrets.",
+    "n": "audio/spells/neville/informous.mp3",
+    "v": "audio/spells/voldemort/informous.mp3",
+    "u": 0
+  },
+  {
+    "name": "Lacarnum Inflamarae",
+    "effect": "Sends a tiny blue-hot fireball darting toward targets.",
+    "n": "audio/spells/neville/lacarnum-inflamarae.mp3",
+    "v": "audio/spells/voldemort/lacarnum-inflamarae.mp3",
+    "u": 0
+  },
+  {
+    "name": "Lapifors",
+    "effect": "Transforms a small statue into a hopping bunny.",
+    "n": "audio/spells/neville/lapifors.mp3",
+    "v": "audio/spells/voldemort/lapifors.mp3",
+    "u": 0
+  },
+  {
+    "name": "Levicorpus",
+    "effect": "Hoists an unsuspecting target up by one ankle.",
+    "n": "audio/spells/neville/levicorpus.mp3",
+    "v": "audio/spells/voldemort/levicorpus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Liberacorpus",
+    "effect": "Releases someone floating upside-down from Levicorpus.",
+    "n": "audio/spells/neville/liberacorpus.mp3",
+    "v": "audio/spells/voldemort/liberacorpus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Locomotor Mortis",
+    "effect": "Sticks a rival's legs together like a tight hop.",
+    "n": "audio/spells/neville/locomotor-mortis.mp3",
+    "v": "audio/spells/voldemort/locomotor-mortis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Locomotor Wibbly",
+    "effect": "Turns an opponent's legs soft as wobbly jelly.",
+    "n": "audio/spells/neville/locomotor-wibbly.mp3",
+    "v": "audio/spells/voldemort/locomotor-wibbly.mp3",
+    "u": 0
+  },
+  {
+    "name": "Lumos Duo",
+    "effect": "Shines a focused twin beam of sparkling light.",
+    "n": "audio/spells/neville/lumos-duo.mp3",
+    "v": "audio/spells/voldemort/lumos-duo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Melofors",
+    "effect": "Encases a target's head inside a giant pumpkin.",
+    "n": "audio/spells/neville/melofors.mp3",
+    "v": "audio/spells/voldemort/melofors.mp3",
+    "u": 0
+  },
+  {
+    "name": "Meteolojinx Recanto",
+    "effect": "Clears away rogue enchanted indoor rainclouds.",
+    "n": "audio/spells/neville/meteolojinx-recanto.mp3",
+    "v": "audio/spells/voldemort/meteolojinx-recanto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Mimblewimble",
+    "effect": "Ties a rival's tongue in a hilarious knot.",
+    "n": "audio/spells/neville/mimblewimble.mp3",
+    "v": "audio/spells/voldemort/mimblewimble.mp3",
+    "u": 0
+  },
+  {
+    "name": "Molliare",
+    "effect": "Cushions a broomstick seat for a smooth flight.",
+    "n": "audio/spells/neville/molliare.mp3",
+    "v": "audio/spells/voldemort/molliare.mp3",
+    "u": 0
+  },
+  {
+    "name": "Nox Maxima",
+    "effect": "Plunges a bright corridor into deep sudden darkness.",
+    "n": "audio/spells/neville/nox-maxima.mp3",
+    "v": "audio/spells/voldemort/nox-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Obscuro",
+    "effect": "Conjures a snug blindfold across a target's eyes.",
+    "n": "audio/spells/neville/obscuro.mp3",
+    "v": "audio/spells/voldemort/obscuro.mp3",
+    "u": 0
+  },
+  {
+    "name": "Oppugno",
+    "effect": "Sends conjured birds darting straight at a rival.",
+    "n": "audio/spells/neville/oppugno.mp3",
+    "v": "audio/spells/voldemort/oppugno.mp3",
+    "u": 0
+  },
+  {
+    "name": "Orbis",
+    "effect": "Sucks a grounded target neatly into the turf.",
+    "n": "audio/spells/neville/orbis.mp3",
+    "v": "audio/spells/voldemort/orbis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Papyrus Reparo",
+    "effect": "Smoothly restores torn maps and ancient scrolls.",
+    "n": "audio/spells/neville/papyrus-reparo.mp3",
+    "v": "audio/spells/voldemort/papyrus-reparo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Partis Temporus",
+    "effect": "Parts a roaring wall of magical fire briefly.",
+    "n": "audio/spells/neville/partis-temporus.mp3",
+    "v": "audio/spells/voldemort/partis-temporus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Periculum",
+    "effect": "Fires a bright flare of crimson rescue sparks.",
+    "n": "audio/spells/neville/periculum.mp3",
+    "v": "audio/spells/voldemort/periculum.mp3",
+    "u": 0
+  },
+  {
+    "name": "Peskipiksi Pesternomi",
+    "effect": "Lockhart's famously chaotic anti-pixie attempt.",
+    "n": "audio/spells/neville/peskipiksi-pesternomi.mp3",
+    "v": "audio/spells/voldemort/peskipiksi-pesternomi.mp3",
+    "u": 0
+  },
+  {
+    "name": "Piertotum Locomotor",
+    "effect": "Awakens stone suits of armor to defend Hogwarts.",
+    "n": "audio/spells/neville/piertotum-locomotor.mp3",
+    "v": "audio/spells/voldemort/piertotum-locomotor.mp3",
+    "u": 0
+  },
+  {
+    "name": "Pullus",
+    "effect": "Turns an annoyed target briefly into a chicken.",
+    "n": "audio/spells/neville/pullus.mp3",
+    "v": "audio/spells/voldemort/pullus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Relashio",
+    "effect": "Forces a grip to snap open with fiery sparks.",
+    "n": "audio/spells/neville/relashio.mp3",
+    "v": "audio/spells/voldemort/relashio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Reparifarge",
+    "effect": "Undoes a half-finished transfiguration mishap.",
+    "n": "audio/spells/neville/reparifarge.mp3",
+    "v": "audio/spells/voldemort/reparifarge.mp3",
+    "u": 0
+  },
+  {
+    "name": "Revertis",
+    "effect": "Reverts a transformed item back to normal.",
+    "n": "audio/spells/neville/revertis.mp3",
+    "v": "audio/spells/voldemort/revertis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Scourge",
+    "effect": "Sweeps away heavy enchanted cobwebs in a flash.",
+    "n": "audio/spells/neville/scourge.mp3",
+    "v": "audio/spells/voldemort/scourge.mp3",
+    "u": 0
+  },
+  {
+    "name": "Skurge",
+    "effect": "Cleans away ghostly green ectoplasm on contact.",
+    "n": "audio/spells/neville/skurge.mp3",
+    "v": "audio/spells/voldemort/skurge.mp3",
+    "u": 0
+  },
+  {
+    "name": "Slugulus Eructo",
+    "effect": "A nasty backfiring jinx that makes slugs appear.",
+    "n": "audio/spells/neville/slugulus-eructo.mp3",
+    "v": "audio/spells/voldemort/slugulus-eructo.mp3",
+    "u": 0
+  },
+  {
+    "name": "Spongify",
+    "effect": "Turns a floor tile super bouncy like a trampoline.",
+    "n": "audio/spells/neville/spongify.mp3",
+    "v": "audio/spells/voldemort/spongify.mp3",
+    "u": 0
+  },
+  {
+    "name": "Stupefy Maxima",
+    "effect": "Delivers a supercharged dazzling red stunning jet.",
+    "n": "audio/spells/neville/stupefy-maxima.mp3",
+    "v": "audio/spells/voldemort/stupefy-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Surge",
+    "effect": "Causes a sharp forward burst of golden sparks.",
+    "n": "audio/spells/neville/surge.mp3",
+    "v": "audio/spells/voldemort/surge.mp3",
+    "u": 0
+  },
+  {
+    "name": "Surgito",
+    "effect": "Breaks the hold of a confusing love enchantment.",
+    "n": "audio/spells/neville/surgito.mp3",
+    "v": "audio/spells/voldemort/surgito.mp3",
+    "u": 0
+  },
+  {
+    "name": "Tantalus",
+    "effect": "Keeps a greedy reach just barely out of grasp.",
+    "n": "audio/spells/neville/tantalus.mp3",
+    "v": "audio/spells/voldemort/tantalus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Titillando",
+    "effect": "Tickles and weakens an opponent mid-duel.",
+    "n": "audio/spells/neville/titillando.mp3",
+    "v": "audio/spells/voldemort/titillando.mp3",
+    "u": 0
+  },
+  {
+    "name": "Vermiculus",
+    "effect": "Transforms a target briefly into a wriggling worm.",
+    "n": "audio/spells/neville/vermiculus.mp3",
+    "v": "audio/spells/voldemort/vermiculus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Vermillious",
+    "effect": "Launches bright red sparks as a warning signal.",
+    "n": "audio/spells/neville/vermillious.mp3",
+    "v": "audio/spells/voldemort/vermillious.mp3",
+    "u": 0
+  },
+  {
+    "name": "Verdimillious",
+    "effect": "Shoots bright emerald sparks that illuminate secrets.",
+    "n": "audio/spells/neville/verdimillious.mp3",
+    "v": "audio/spells/voldemort/verdimillious.mp3",
+    "u": 0
+  },
+  {
+    "name": "Vipera Evanesca",
+    "effect": "Vanishes a conjured snake in a puff of smoke.",
+    "n": "audio/spells/neville/vipera-evanesca.mp3",
+    "v": "audio/spells/voldemort/vipera-evanesca.mp3",
+    "u": 0
+  },
+  {
+    "name": "Vulnera Sanentur",
+    "effect": "A gentle healing chant that closes deep wounds.",
+    "n": "audio/spells/neville/vulnera-sanentur.mp3",
+    "v": "audio/spells/voldemort/vulnera-sanentur.mp3",
+    "u": 0
+  },
+  {
+    "name": "Waddiwasi Maxima",
+    "effect": "Flings stubborn debris with hilarious extra zip.",
+    "n": "audio/spells/neville/waddiwasi-maxima.mp3",
+    "v": "audio/spells/voldemort/waddiwasi-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Wingardium Leviosa Maxima",
+    "effect": "Lifts massive boulders high above the ground.",
+    "n": "audio/spells/neville/wingardium-leviosa-maxima.mp3",
+    "v": "audio/spells/voldemort/wingardium-leviosa-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Sectumsempra",
+    "effect": "A sharp, fierce slashing curse from the Half-Blood Prince.",
+    "n": "audio/spells/neville/sectumsempra.mp3",
+    "v": "audio/spells/voldemort/sectumsempra.mp3",
+    "u": 0
+  },
+  {
+    "name": "Fiendfyre",
+    "effect": "A roaring, perilous wall of cursed magical fire.",
+    "n": "audio/spells/neville/fiendfyre.mp3",
+    "v": "audio/spells/voldemort/fiendfyre.mp3",
+    "u": 0
+  },
+  {
+    "name": "Homorphus",
+    "effect": "A legendary charm said to restore shape-shifters.",
+    "n": "audio/spells/neville/homorphus.mp3",
+    "v": "audio/spells/voldemort/homorphus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Patronus Maxima",
+    "effect": "Channels a blazing full-force silver guardian charm.",
+    "n": "audio/spells/neville/patronus-maxima.mp3",
+    "v": "audio/spells/voldemort/patronus-maxima.mp3",
+    "u": 0
+  },
+  {
+    "name": "Avada Kedavra",
+    "effect": "The infamous Killing Curse, marked by a flash of blinding green light.",
+    "n": null,
+    "v": "audio/spells/voldemort/avada-kedavra.mp3",
+    "u": 1
+  },
+  {
+    "name": "Crucio",
+    "effect": "One of the three Unforgivable Curses, strictly forbidden by the Ministry.",
+    "n": null,
+    "v": "audio/spells/voldemort/crucio.mp3",
+    "u": 1
+  },
+  {
+    "name": "Imperio",
+    "effect": "Places a target completely under the caster's command.",
+    "n": null,
+    "v": "audio/spells/voldemort/imperio.mp3",
+    "u": 1
+  },
+  {
+    "name": "Morsmordre",
+    "effect": "Conjures the glowing green Dark Mark high into the night sky.",
+    "n": "audio/spells/neville/morsmordre.mp3",
+    "v": "audio/spells/voldemort/morsmordre.mp3",
+    "u": 0
+  },
+  {
+    "name": "Legilimens",
+    "effect": "Lets a skilled wizard peer gently or sharply into another's memories.",
+    "n": "audio/spells/neville/legilimens.mp3",
+    "v": "audio/spells/voldemort/legilimens.mp3",
+    "u": 0
+  },
+  {
+    "name": "Aberto",
+    "effect": "Opens locked doors smoothly with a flick (from Fantastic Beasts).",
+    "n": "audio/spells/neville/aberto.mp3",
+    "v": "audio/spells/voldemort/aberto.mp3",
+    "u": 0
+  },
+  {
+    "name": "Alarte Ascendare",
+    "effect": "Launches the targeted creature or object soaring high into the air.",
+    "n": "audio/spells/neville/alarte-ascendare.mp3",
+    "v": "audio/spells/voldemort/alarte-ascendare.mp3",
+    "u": 0
+  },
+  {
+    "name": "Arania Exumai",
+    "effect": "Blasts giant spiders and Acromantulas safely backward.",
+    "n": "audio/spells/neville/arania-exumai.mp3",
+    "v": "audio/spells/voldemort/arania-exumai.mp3",
+    "u": 0
+  },
+  {
+    "name": "Avenseguim",
+    "effect": "Turns a clue like a feather into a glowing tracking guide.",
+    "n": "audio/spells/neville/avenseguim.mp3",
+    "v": "audio/spells/voldemort/avenseguim.mp3",
+    "u": 0
+  },
+  {
+    "name": "Avifors",
+    "effect": "Transforms small objects or statues into fluttering birds.",
+    "n": "audio/spells/neville/avifors.mp3",
+    "v": "audio/spells/voldemort/avifors.mp3",
+    "u": 0
+  },
+  {
+    "name": "Finestra",
+    "effect": "Shatters a glass window pane cleanly into tiny harmless shards.",
+    "n": "audio/spells/neville/finestra.mp3",
+    "v": "audio/spells/voldemort/finestra.mp3",
+    "u": 0
+  },
+  {
+    "name": "Fumos",
+    "effect": "Pours a thick screen of defensive smoke from the wand tip.",
+    "n": "audio/spells/neville/fumos.mp3",
+    "v": "audio/spells/voldemort/fumos.mp3",
+    "u": 0
+  },
+  {
+    "name": "Revelio",
+    "effect": "Reveals hidden objects, secret passages, and concealed disguises.",
+    "n": "audio/spells/neville/revelio.mp3",
+    "v": "audio/spells/voldemort/revelio.mp3",
+    "u": 0
+  },
+  {
+    "name": "Levioso",
+    "effect": "Suspends an enemy or object neatly midair for a quick spell.",
+    "n": "audio/spells/neville/levioso.mp3",
+    "v": "audio/spells/voldemort/levioso.mp3",
+    "u": 0
+  },
+  {
+    "name": "Salvio Hexia",
+    "effect": "Protects a campsite or area against incoming hexes.",
+    "n": "audio/spells/neville/salvio-hexia.mp3",
+    "v": "audio/spells/voldemort/salvio-hexia.mp3",
+    "u": 0
+  },
+  {
+    "name": "Protego Diabolica",
+    "effect": "Summons a roaring ring of protective blue-black fiendfyre.",
+    "n": "audio/spells/neville/protego-diabolica.mp3",
+    "v": "audio/spells/voldemort/protego-diabolica.mp3",
+    "u": 0
+  },
+  {
+    "name": "Ventus",
+    "effect": "Blasts a spiraling gust of wind straight out of the wand.",
+    "n": "audio/spells/neville/ventus.mp3",
+    "v": "audio/spells/voldemort/ventus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Volate Ascendare",
+    "effect": "Hurls a target rapidly upward into the sky.",
+    "n": "audio/spells/neville/volate-ascendare.mp3",
+    "v": "audio/spells/voldemort/volate-ascendare.mp3",
+    "u": 0
+  },
+  {
+    "name": "Anteoculatia",
+    "effect": "Sprouts a surprise pair of branching antlers on someone's hair.",
+    "n": "audio/spells/neville/anteoculatia.mp3",
+    "v": "audio/spells/voldemort/anteoculatia.mp3",
+    "u": 0
+  },
+  {
+    "name": "Entomorphis",
+    "effect": "Temporarily turns an annoyed rival into an insect.",
+    "n": "audio/spells/neville/entomorphis.mp3",
+    "v": "audio/spells/voldemort/entomorphis.mp3",
+    "u": 0
+  },
+  {
+    "name": "Magicus Extremos",
+    "effect": "Supercharges the power of your next spell burst.",
+    "n": "audio/spells/neville/magicus-extremos.mp3",
+    "v": "audio/spells/voldemort/magicus-extremos.mp3",
+    "u": 0
+  },
+  {
+    "name": "Amato Animo Animato Animagus",
+    "effect": "The classic incantation spoken during the Animagus ritual.",
+    "n": "audio/spells/neville/amato-animo-animato-animagus.mp3",
+    "v": "audio/spells/voldemort/amato-animo-animato-animagus.mp3",
+    "u": 0
+  },
+  {
+    "name": "Up",
+    "effect": "Calls a stubborn broomstick leaping right into your hand.",
+    "n": "audio/spells/neville/up.mp3",
+    "v": "audio/spells/voldemort/up.mp3",
+    "u": 0
+  },
+  {
+    "name": "Eat Slugs",
+    "effect": "Ron's famously backfiring slug-vomiting charm call.",
+    "n": "audio/spells/neville/eat-slugs.mp3",
+    "v": "audio/spells/voldemort/eat-slugs.mp3",
+    "u": 0
+  },
+  {
+    "name": "Metelojinx",
+    "effect": "Conjures roaring rainclouds and stormy weather indoors.",
+    "n": "audio/spells/neville/metelojinx.mp3",
+    "v": "audio/spells/voldemort/metelojinx.mp3",
+    "u": 0
+  },
+  {
+    "name": "Obliteration Charm",
+    "effect": "Wipes away footprints and tracks left behind in snow or mud.",
+    "n": "audio/spells/neville/obliteration-charm.mp3",
+    "v": "audio/spells/voldemort/obliteration-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Bat-Bogey Hex",
+    "effect": "Ginny's signature hex that sends mischievous flying bogies darting out.",
+    "n": "audio/spells/neville/bat-bogey-hex.mp3",
+    "v": "audio/spells/voldemort/bat-bogey-hex.mp3",
+    "u": 0
+  },
+  {
+    "name": "Babbling Curse",
+    "effect": "Makes the target spout hilarious nonsense words non-stop.",
+    "n": "audio/spells/neville/babbling-curse.mp3",
+    "v": "audio/spells/voldemort/babbling-curse.mp3",
+    "u": 0
+  },
+  {
+    "name": "Bedazzling Hex",
+    "effect": "Conceals an object or cloak so light slips right past it.",
+    "n": "audio/spells/neville/bedazzling-hex.mp3",
+    "v": "audio/spells/voldemort/bedazzling-hex.mp3",
+    "u": 0
+  },
+  {
+    "name": "Bluebell Flames",
+    "effect": "Conjures bright waterproof blue flames that safely fit in a jar.",
+    "n": "audio/spells/neville/bluebell-flames.mp3",
+    "v": "audio/spells/voldemort/bluebell-flames.mp3",
+    "u": 0
+  },
+  {
+    "name": "Bubble-Head Charm",
+    "effect": "Wraps a breathing bubble around your head for underwater diving.",
+    "n": "audio/spells/neville/bubble-head-charm.mp3",
+    "v": "audio/spells/voldemort/bubble-head-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Caterwauling Charm",
+    "effect": "Sets off a loud wailing alarm whenever an intruder crosses.",
+    "n": "audio/spells/neville/caterwauling-charm.mp3",
+    "v": "audio/spells/voldemort/caterwauling-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Cheering Charm",
+    "effect": "Lifts someone's spirits instantly into joyful laughter.",
+    "n": "audio/spells/neville/cheering-charm.mp3",
+    "v": "audio/spells/voldemort/cheering-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Cushioning Charm",
+    "effect": "Adds a soft invisible pillow so landings stay bouncy and safe.",
+    "n": "audio/spells/neville/cushioning-charm.mp3",
+    "v": "audio/spells/voldemort/cushioning-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Drought Charm",
+    "effect": "Rapidly dries up puddles, pools, and flooded dungeons.",
+    "n": "audio/spells/neville/drought-charm.mp3",
+    "v": "audio/spells/voldemort/drought-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Flame-Freezing Charm",
+    "effect": "Turns crackling fire cool and ticklish instead of hot.",
+    "n": "audio/spells/neville/flame-freezing-charm.mp3",
+    "v": "audio/spells/voldemort/flame-freezing-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Fidelius Charm",
+    "effect": "Tucks a secret safely inside a single Secret-Keeper's heart.",
+    "n": "audio/spells/neville/fidelius-charm.mp3",
+    "v": "audio/spells/voldemort/fidelius-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Gubraithian Fire",
+    "effect": "Conjures an eternal flame that burns forever without fuel.",
+    "n": "audio/spells/neville/gubraithian-fire.mp3",
+    "v": "audio/spells/voldemort/gubraithian-fire.mp3",
+    "u": 0
+  },
+  {
+    "name": "Hurling Hex",
+    "effect": "Makes an enchanted broomstick buck wildly mid-flight.",
+    "n": "audio/spells/neville/hurling-hex.mp3",
+    "v": "audio/spells/voldemort/hurling-hex.mp3",
+    "u": 0
+  },
+  {
+    "name": "Imperturbable Charm",
+    "effect": "Seals a door against eavesdroppers and flying Extendable Ears.",
+    "n": "audio/spells/neville/imperturbable-charm.mp3",
+    "v": "audio/spells/voldemort/imperturbable-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Jelly-Brain Jinx",
+    "effect": "Muddles a rival's focus so tricky puzzles seem impossible.",
+    "n": "audio/spells/neville/jelly-brain-jinx.mp3",
+    "v": "audio/spells/voldemort/jelly-brain-jinx.mp3",
+    "u": 0
+  },
+  {
+    "name": "Jelly-Fingers Curse",
+    "effect": "Turns fingers wobbly like rubber so wands slip away.",
+    "n": "audio/spells/neville/jelly-fingers-curse.mp3",
+    "v": "audio/spells/voldemort/jelly-fingers-curse.mp3",
+    "u": 0
+  },
+  {
+    "name": "Jelly-Legs Jinx",
+    "effect": "Makes someone's knees wobble and buckle like jelly.",
+    "n": "audio/spells/neville/jelly-legs-jinx.mp3",
+    "v": "audio/spells/voldemort/jelly-legs-jinx.mp3",
+    "u": 0
+  },
+  {
+    "name": "Notice-Me-Not Charm",
+    "effect": "Makes Muggles glide right past without spotting magic.",
+    "n": "audio/spells/neville/notice-me-not-charm.mp3",
+    "v": "audio/spells/voldemort/notice-me-not-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Stinging Jinx",
+    "effect": "Leaves a puffy swollen sting to disguise a wizard's face.",
+    "n": "audio/spells/neville/stinging-jinx.mp3",
+    "v": "audio/spells/voldemort/stinging-jinx.mp3",
+    "u": 0
+  },
+  {
+    "name": "Switching Spell",
+    "effect": "Swaps two objects or features cleanly between places.",
+    "n": "audio/spells/neville/switching-spell.mp3",
+    "v": "audio/spells/voldemort/switching-spell.mp3",
+    "u": 0
+  },
+  {
+    "name": "Trip Jinx",
+    "effect": "Sends a fleeing foe tumbling flat over their own feet.",
+    "n": "audio/spells/neville/trip-jinx.mp3",
+    "v": "audio/spells/voldemort/trip-jinx.mp3",
+    "u": 0
+  },
+  {
+    "name": "Unbreakable Vow",
+    "effect": "Seals a solemn magical promise with glowing ribbons of fire.",
+    "n": "audio/spells/neville/unbreakable-vow.mp3",
+    "v": "audio/spells/voldemort/unbreakable-vow.mp3",
+    "u": 0
+  },
+  {
+    "name": "Homorphus Charm",
+    "effect": "A famed charm rumored to restore werewolves back to human form.",
+    "n": "audio/spells/neville/homorphus-charm.mp3",
+    "v": "audio/spells/voldemort/homorphus-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Disarming Charm",
+    "effect": "Sends a rival's wand spinning cleanly out of their hand.",
+    "n": "audio/spells/neville/disarming-charm.mp3",
+    "v": "audio/spells/voldemort/disarming-charm.mp3",
+    "u": 0
+  },
+  {
+    "name": "Stealth Sensoring Spell",
+    "effect": "Alerts the caster whenever someone sneaks across a doorway.",
+    "n": "audio/spells/neville/stealth-sensoring-spell.mp3",
+    "v": "audio/spells/voldemort/stealth-sensoring-spell.mp3",
+    "u": 0
+  },
+  {
+    "name": "Apparition",
+    "effect": "Vanishes in a sharp crack and reappears miles away in a blink.",
+    "n": "audio/spells/neville/apparition.mp3",
+    "v": "audio/spells/voldemort/apparition.mp3",
+    "u": 0
+  }
+]
