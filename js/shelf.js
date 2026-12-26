@@ -94,6 +94,7 @@
   const mVol = document.getElementById("mVol");
   const mTitle = document.getElementById("mTitle");
   const mBadges = document.getElementById("mBadges");
+  const mBlurb = document.getElementById("mBlurb");
   const mAudioLink = document.getElementById("mAudioLink");
   const mPdfLink = document.getElementById("mPdfLink");
   const mFinishBtn = document.getElementById("mFinishBtn");
@@ -374,6 +375,7 @@
     if (isDone) badgesHtml += `<span class="m-badge mb-done">&#10003; Finished</span>`;
     if (isSavedOffline) badgesHtml += `<span class="m-badge mb-offline">&#9992; Offline Ready</span>`;
     mBadges.innerHTML = badgesHtml;
+    if (mBlurb) mBlurb.textContent = b.notes || "";
 
     const bm = p.bookmarks && p.bookmarks[bookId];
     const audioHref = b.audioFile ? (bm && bm.page > 1 ? b.audioFile + "#page=" + bm.page : b.audioFile) : "#";
@@ -391,7 +393,7 @@
     }
 
     mFinishBtn.classList.toggle("is-done", isDone);
-    mFinishBtn.innerHTML = isDone ? "&#10003; Finished (" + state.profile + ")" : "&#9734; Mark Finished (" + state.profile + ")";
+    mFinishBtn.innerHTML = isDone ? "&#10003; Finished" : "&#9734; Mark Finished";
     renderOfflineBtn(bookId);
     mVaultBtn.style.display = (bookId === "b8" && state.vaultUnlocked) ? "flex" : "none";
     if (mTrophyBtn) mTrophyBtn.style.display = (bookId === "b8" && p.finished.length >= 8) ? "flex" : "none";
@@ -480,8 +482,9 @@
     mOfflineBtn.classList.toggle("is-saved", saved && !busy);
     if (!busy) {
       mOfflineBtn.innerHTML = saved
-        ? `&#9992; Offline Ready (${info.mb}) &bull; Tap to Remove`
-        : `&#9992; Save for Offline (${info.mb})`;
+        ? `&#9992; Offline Ready`
+        : `&#9992; Save (${info.mb})`;
+      mOfflineBtn.title = saved ? `Saved offline (${info.mb}) — tap to remove` : `Download ${info.mb} for Airplane Mode`;
       if (mOfflineProg) mOfflineProg.style.display = "none";
     }
   }
@@ -754,6 +757,7 @@
   const closeFb = document.getElementById("closeFb");
   const fbTitle = document.getElementById("fbTitle");
   const fbWho = document.getElementById("fbWho");
+  const fbTarget = document.getElementById("fbTarget");
   const fbCats = document.getElementById("fbCats");
   const fbText = document.getElementById("fbText");
   const fbSaveBtn = document.getElementById("fbSaveBtn");
@@ -762,6 +766,10 @@
   const fbList = document.getElementById("fbList");
   const fbClearDoneBtn = document.getElementById("fbClearDoneBtn");
   let activeFbCat = "Story Idea";
+
+  function getSelectedFbTarget() {
+    return (fbTarget && fbTarget.value) ? fbTarget.value : "General / Bookshelf";
+  }
 
   function updateFbBadge() {
     if (!fbCount) return;
@@ -772,23 +780,31 @@
 
   function formatIdeaText(single) {
     if (single) {
-      return `Neville Shelf Idea (${single.profile} • ${single.category}): ${single.text}`;
+      const tgt = single.target ? ` • ${single.target}` : "";
+      return `The Longbottom Chronicles Feedback (${single.profile}${tgt} • ${single.category}): ${single.text}`;
     }
     const open = (state.ideas || []).filter(i => !i.done);
-    if (!open.length) return `Neville Shelf Idea (${state.profile} • ${activeFbCat}): ${(fbText.value || "").trim()}`;
-    return "Neville Shelf Ideas:\n" + open.map(i => `- [${i.profile} • ${i.category}] ${i.text}`).join("\n");
+    if (!open.length) {
+      const draft = (fbText.value || "").trim();
+      if (!draft) return "";
+      return `The Longbottom Chronicles Feedback (${state.profile} • ${getSelectedFbTarget()} • ${activeFbCat}): ${draft}`;
+    }
+    return "The Longbottom Chronicles — Reader Notes:\n" + open.map(i => {
+      const tgt = i.target ? ` • ${i.target}` : "";
+      return `- [${i.profile}${tgt} • ${i.category}] ${i.text}`;
+    }).join("\n");
   }
 
   function copyFallback(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("Copied for Dad!")).catch(() => legacyCopy(text));
+      navigator.clipboard.writeText(text).then(() => showToast("Copied! Paste into a message to share.")).catch(() => legacyCopy(text));
     } else legacyCopy(text);
   }
   function legacyCopy(text) {
     const ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.focus(); ta.select();
-    try { document.execCommand("copy"); showToast("Copied for Dad!"); } catch (e) { showToast("Copy manually"); }
+    try { document.execCommand("copy"); showToast("Copied! Paste into a message to share."); } catch (e) { showToast("Copy manually"); }
     document.body.removeChild(ta);
   }
 
@@ -797,7 +813,7 @@
     updateFbBadge();
     const list = state.ideas || [];
     if (!list.length) {
-      fbList.innerHTML = '<div class="fb-empty">No ideas saved yet — add the first one above!</div>';
+      fbList.innerHTML = '<div class="fb-empty">No notes saved yet — pick a topic and add the first one above!</div>';
       return;
     }
     fbList.innerHTML = "";
@@ -808,7 +824,8 @@
       info.style.minWidth = "0";
       const meta = document.createElement("div");
       meta.className = "fb-item-meta";
-      meta.textContent = `${item.profile} • ${item.category}${item.when ? " • " + item.when : ""}`;
+      const tgtPart = item.target ? ` • ${item.target}` : "";
+      meta.textContent = `${item.profile}${tgtPart} • ${item.category}${item.when ? " • " + item.when : ""}`;
       const txt = document.createElement("div");
       txt.className = "fb-item-text";
       txt.textContent = item.text;
@@ -834,6 +851,7 @@
     const isStory = mode === "story";
     if (isStory) {
       activeFbCat = "Story Idea";
+      if (fbTarget) fbTarget.value = "New Story Idea";
       if (fbCats) {
         fbCats.querySelectorAll(".fb-cat").forEach(b => b.classList.toggle("active", b.dataset.cat === "Story Idea"));
       }
@@ -841,9 +859,10 @@
       if (fbWho) fbWho.textContent = "Story Request • Pitching as " + state.profile;
       if (fbText) fbText.placeholder = "What adventure should Neville & the crew go on next? (characters, portals, villains, twists...)";
     } else {
-      if (fbTitle) fbTitle.textContent = "Suggest an Update";
-      if (fbWho) fbWho.textContent = "Idea Box • Posting as " + state.profile;
-      if (fbText) fbText.placeholder = "What should we add or fix next?";
+      if (fbTarget && fbTarget.value === "New Story Idea") fbTarget.value = "General / Bookshelf";
+      if (fbTitle) fbTitle.textContent = "Send Feedback";
+      if (fbWho) fbWho.textContent = "Reader Notes • Posting as " + state.profile;
+      if (fbText) fbText.placeholder = "Spotted a glitch, audio hiccup, or cool idea? Write it here...";
     }
     renderFbList();
     fbBg.classList.add("open");
@@ -867,10 +886,11 @@
   if (fbSaveBtn) {
     fbSaveBtn.addEventListener("click", () => {
       const val = (fbText.value || "").trim();
-      if (!val) { showToast("Write an idea first!"); return; }
+      if (!val) { showToast("Write a note first!"); return; }
       const entry = {
         id: Date.now(),
         profile: state.profile,
+        target: getSelectedFbTarget(),
         category: activeFbCat,
         text: val,
         when: new Date().toLocaleDateString(),
@@ -882,22 +902,22 @@
       fbText.value = "";
       renderFbList();
       ShelfAudio.playSfx("open");
-      showToast("Idea saved on this device!");
+      showToast("Note saved on this device!");
     });
   }
   if (fbCopyBtn) {
     fbCopyBtn.addEventListener("click", () => {
       const msg = formatIdeaText();
-      if (!msg.trim() || msg.endsWith(": ")) { showToast("Add or save an idea first!"); return; }
+      if (!msg.trim()) { showToast("Write or save a note first!"); return; }
       copyFallback(msg);
     });
   }
   if (fbShareBtn) {
     fbShareBtn.addEventListener("click", () => {
       const msg = formatIdeaText();
-      if (!msg.trim() || msg.endsWith(": ")) { showToast("Add or save an idea first!"); return; }
+      if (!msg.trim()) { showToast("Write or save a note first!"); return; }
       if (navigator.share) {
-        navigator.share({ title: "Neville Shelf Idea", text: msg }).catch(() => {});
+        navigator.share({ title: "The Longbottom Chronicles — Reader Note", text: msg }).catch(() => {});
       } else {
         copyFallback(msg);
       }
@@ -908,7 +928,7 @@
       state.ideas = (state.ideas || []).filter(i => !i.done);
       saveState();
       renderFbList();
-      showToast("Cleared completed ideas");
+      showToast("Cleared completed notes");
     });
   }
 
@@ -921,20 +941,22 @@
   function mergeImportedIdeas(incoming) {
     if (!Array.isArray(incoming) || !incoming.length) return 0;
     if (!Array.isArray(state.ideas)) state.ideas = [];
-    const seen = new Set(state.ideas.map(i => `${i.profile}|${i.category}|${i.text}`.toLowerCase()));
+    const seen = new Set(state.ideas.map(i => `${i.profile}|${i.target || ""}|${i.category}|${i.text}`.toLowerCase()));
     let added = 0;
     incoming.forEach((raw) => {
       if (!raw || typeof raw !== "object") return;
       const text = String(raw.text || raw.t || "").trim().slice(0, 600);
       if (!text) return;
       const profile = PROFILES.includes(raw.profile || raw.p) ? (raw.profile || raw.p) : "Family";
+      const target = String(raw.target || raw.g || "").trim().slice(0, 60);
       const category = String(raw.category || raw.c || "Story Idea").trim().slice(0, 40);
-      const key = `${profile}|${category}|${text}`.toLowerCase();
+      const key = `${profile}|${target}|${category}|${text}`.toLowerCase();
       if (seen.has(key)) return;
       seen.add(key);
       state.ideas.push({
         id: Date.now() + added,
         profile,
+        target,
         category,
         text,
         when: String(raw.when || raw.w || new Date().toLocaleDateString()).slice(0, 30),
@@ -950,7 +972,7 @@
   }
 
   function encodeIdeasB64Url(items) {
-    const compact = items.map(i => ({ p: i.profile, c: i.category, t: i.text, w: i.when || "" }));
+    const compact = items.map(i => ({ p: i.profile, g: i.target || "", c: i.category, t: i.text, w: i.when || "" }));
     const bytes = new TextEncoder().encode(JSON.stringify(compact));
     let bin = "";
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -969,7 +991,7 @@
     fbLinkBtn.addEventListener("click", () => {
       const open = (state.ideas || []).filter(i => !i.done);
       const draft = (fbText && fbText.value || "").trim();
-      const payload = open.length ? open.slice(-12) : (draft ? [{ profile: state.profile, category: activeFbCat, text: draft, when: new Date().toLocaleDateString() }] : []);
+      const payload = open.length ? open.slice(-12) : (draft ? [{ profile: state.profile, target: getSelectedFbTarget(), category: activeFbCat, text: draft, when: new Date().toLocaleDateString() }] : []);
       if (!payload.length) { showToast("Write or save a Story Request first!"); return; }
       try {
         const token = encodeIdeasB64Url(payload);

@@ -211,29 +211,30 @@
 
 <!-- Book Format Choice Modal -->
 <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="modal">
-    <div class="modal-top">
-      <div>
-        <div class="kicker" id="mVol">Book</div>
-        <h2 class="modal-title" id="mTitle">Title</h2>
-      </div>
-      <button class="close-btn" id="closeModal" type="button" aria-label="Close">&times;</button>
-    </div>
-    <div class="hero-book-layout">
+  <div class="modal book-modal">
+    <button class="close-btn book-modal-close" id="closeModal" type="button" aria-label="Close">&times;</button>
+    <div class="hero-book-header">
       <div class="hero-cover-stage">
         <div class="hero-cover-card" id="mHeroCover" aria-hidden="true"></div>
       </div>
-      <div class="hero-book-controls">
+      <div class="hero-book-meta">
+        <div class="kicker" id="mVol">Book</div>
+        <h2 class="modal-title" id="mTitle">Title</h2>
         <div class="badge-row" id="mBadges"></div>
-        <div class="choice-stack">
-          <a class="choice-btn btn-audio" id="mAudioLink" href="#">&#127911; Audiobook (Read-Along)</a>
-          <a class="choice-btn btn-pdf" id="mPdfLink" href="#" target="_blank" rel="noopener noreferrer">&#128214; PDF (Read Book Only)</a>
+        <p class="hero-book-blurb" id="mBlurb"></p>
+      </div>
+    </div>
+    <div class="hero-book-controls">
+      <div class="choice-stack">
+        <a class="choice-btn btn-audio" id="mAudioLink" href="#">&#127911; Audiobook (Read-Along)</a>
+        <a class="choice-btn btn-pdf" id="mPdfLink" href="#" target="_blank" rel="noopener noreferrer">&#128214; PDF (Read Book Only)</a>
+        <div class="choice-util-grid">
           <button class="choice-btn btn-finish" id="mFinishBtn" type="button">&#9734; Mark Finished</button>
-          <button class="choice-btn btn-offline" id="mOfflineBtn" type="button">&#9992; Save for Offline (Flight Mode)</button>
-          <div class="offline-prog" id="mOfflineProg" style="display:none;" aria-hidden="true"><div class="offline-prog-fill" id="mOfflineFill"></div></div>
-          <button class="choice-btn btn-vault-open" id="mVaultBtn" type="button" style="display:none;">&#128477; Open Vault of Aisle &infin;</button>
-          <button class="choice-btn btn-vault-open" id="mTrophyBtn" type="button" style="display:none;">&#127942; Series Complete Trophy Card</button>
+          <button class="choice-btn btn-offline" id="mOfflineBtn" type="button">&#9992; Save Offline</button>
         </div>
+        <div class="offline-prog" id="mOfflineProg" style="display:none;" aria-hidden="true"><div class="offline-prog-fill" id="mOfflineFill"></div></div>
+        <button class="choice-btn btn-vault-open" id="mVaultBtn" type="button" style="display:none;">&#128477; Open Vault of Aisle &infin;</button>
+        <button class="choice-btn btn-vault-open" id="mTrophyBtn" type="button" style="display:none;">&#127942; Series Complete Trophy Card</button>
       </div>
     </div>
   </div>
@@ -442,7 +443,29 @@
       </div>
       <button class="close-btn" id="closeFb" type="button" aria-label="Close">&times;</button>
     </div>
-    <p class="fb-note">Saved privately on this device &mdash; tap <strong>Copy for Dad</strong> or <strong>Share</strong> whenever you're ready to send ideas! Nothing is sent to an external server automatically.</p>
+    <p class="fb-note">Saved on this device &mdash; pick what it's about, then tap <strong>Copy Note</strong> or <strong>Send / Share</strong> to pass it to the author! Nothing is uploaded automatically.</p>
+    <div class="fb-target-row">
+      <label class="fb-target-lbl" for="fbTarget">About</label>
+      <select class="fb-target-select" id="fbTarget">
+        <option value="General / Bookshelf">✨ General / Main Bookshelf</option>
+        <option value="New Story Idea">🚀 New Story / Next Book</option>
+        <optgroup label="Specific Book">
+          <option value="Book 1: Goes to Walmart">🌀 Book 1: Goes to Walmart</option>
+          <option value="Book 2: Aisle Zero">🔒 Book 2: Aisle Zero</option>
+          <option value="Book 3: The Bramble Heist">∞ Book 3: The Bramble Heist</option>
+          <option value="Book 4: Liberty Downs Reckoning">✂ Book 4: Liberty Downs Reckoning</option>
+          <option value="Book 5: Unreturned Trolleys">🛒 Book 5: Unreturned Trolleys</option>
+          <option value="Book 6: The Awning of Liberty Downs">☁ Book 6: The Awning of Liberty Downs</option>
+          <option value="Book 7: The Last Receipt">🧾 Book 7: The Last Receipt</option>
+          <option value="Book 8: Architect of Every Shelf">📚 Book 8: Architect of Every Shelf</option>
+        </optgroup>
+        <optgroup label="Features &amp; Games">
+          <option value="Spells & Wand Duel">⚡ Spells / Grimoire / Wand Duel</option>
+          <option value="Collaboration Portal">🌀 Collaboration Portal</option>
+          <option value="Music & Character Clips">🎵 Music &amp; Character Clips</option>
+        </optgroup>
+      </select>
+    </div>
     <div class="fb-cats" id="fbCats">
       <button class="fb-cat active" type="button" data-cat="Story Idea">Story Idea</button>
       <button class="fb-cat" type="button" data-cat="Character / Art">Character / Art</button>
@@ -451,9 +474,9 @@
     </div>
     <textarea class="fb-text" id="fbText" placeholder="What should we add or fix next?"></textarea>
     <div class="fb-actions">
-      <button class="choice-btn btn-audio" id="fbSaveBtn" type="button">&#128190; Save Idea</button>
-      <button class="choice-btn btn-pdf" id="fbCopyBtn" type="button">&#128203; Copy for Dad</button>
-      <button class="choice-btn btn-finish" id="fbShareBtn" type="button">&#128228; Share</button>
+      <button class="choice-btn btn-audio" id="fbSaveBtn" type="button">&#128190; Save Note</button>
+      <button class="choice-btn btn-pdf" id="fbCopyBtn" type="button">&#128203; Copy Note</button>
+      <button class="choice-btn btn-finish" id="fbShareBtn" type="button">&#128228; Send / Share</button>
     </div>
     <div class="fb-sync-row">
       <span class="fb-sync-lbl">Family Device Sync</span>
