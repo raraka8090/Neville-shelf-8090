@@ -1,6 +1,6 @@
 {
   "book": 3,
-  "title": "Aisle ∞: The Bramble Heist",
+  "title": "The Great Bramble Heist",
   "edition": "58-clip per-page read-along",
   "format": {
     "codec": "mp3",
@@ -444,7 +444,7 @@
     {
       "page": 40,
       "id": "p40",
-      "chapter": "Ch 10: Director Vane & Infinite Receipt",
+      "chapter": "Ch 10: The Infinite Receipt",
       "file": "books/book-03/audio/aud-040.mp3",
       "speaker": "DIRECTOR VANE • DUNCAN",
       "voice": "Director Vane (Fenrir) & Duncan (Orus)",
@@ -455,7 +455,7 @@
     {
       "page": 41,
       "id": "p41",
-      "chapter": "Ch 10: Director Vane & Infinite Receipt",
+      "chapter": "Ch 10: The Infinite Receipt",
       "file": "books/book-03/audio/aud-041.mp3",
       "speaker": "FINN • DUNCAN",
       "voice": "Finn (Leda) & Duncan (Orus)",
@@ -466,7 +466,7 @@
     {
       "page": 42,
       "id": "p42",
-      "chapter": "Ch 10: The Wildcard Jester & Seraphine",
+      "chapter": "Ch 10: The Infinite Receipt",
       "file": "books/book-03/audio/aud-042.mp3",
       "speaker": "DIRECTOR VANE • FINN",
       "voice": "Director Vane (Fenrir) & Finn (Leda)",
@@ -477,7 +477,7 @@
     {
       "page": 43,
       "id": "p43",
-      "chapter": "Ch 10: Harry Potter Cameo & K.B. Beacon",
+      "chapter": "Ch 10: The Infinite Receipt",
       "file": "books/book-03/audio/aud-043.mp3",
       "speaker": "HARRY • NEVILLE",
       "voice": "Harry (Charon) & Neville (Puck)",

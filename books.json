@@ -19,7 +19,7 @@
   {
     "id": "b2",
     "num": "Book 2",
-    "title": "Aisle Zero: The Portal Vault",
+    "title": "Aisle Zero: Do Not Scan the Frog",
     "subtitle": "Deeper Into the Vault",
     "pages": 54,
     "status": "full",
@@ -53,7 +53,7 @@
   {
     "id": "b3",
     "num": "Book 3",
-    "title": "Aisle Infinity: The Bramble Heist",
+    "title": "The Great Bramble Heist",
     "subtitle": "The Mastermind Reveal",
     "pages": 58,
     "status": "full",
@@ -70,7 +70,7 @@
   {
     "id": "b4",
     "num": "Book 4",
-    "title": "The Liberty Downs Reckoning",
+    "title": "The Great Hedge War of Liberty Downs",
     "subtitle": "Ken Bramble vs. Walter Finch",
     "pages": 50,
     "status": "full",
@@ -105,7 +105,7 @@
   {
     "id": "b6",
     "num": "Book 6",
-    "title": "The Awning of Liberty Downs",
+    "title": "Trouble Under the Awning",
     "subtitle": "The Hedge-Measuring Truce",
     "pages": 52,
     "status": "full",
@@ -122,7 +122,7 @@
   {
     "id": "b7",
     "num": "Book 7",
-    "title": "The Last Receipt of Liberty Downs",
+    "title": "No Refunds at Liberty Downs",
     "subtitle": "The Grand Finale",
     "pages": 56,
     "status": "full",
