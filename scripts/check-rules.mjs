@@ -80,13 +80,13 @@ const indexHtml = read("index.html");
 const booksJson = read("books.json");
 if (
   /sole.*lead/i.test(chars.neville?.role || "") &&
-  /neighborhood gossip/i.test(chars.ken_bramble?.role || "") &&
-  /quiet nemesis/i.test(chars.walter_finch?.role || "") &&
+  /trolley-heist mastermind/i.test(chars.ken_bramble?.role || "") &&
+  /hedge-measuring rival/i.test(chars.walter_finch?.role || "") &&
   /silent/i.test(chars.vex?.role || "") &&
   /strictly separate from Poorva/i.test(indexHtml) &&
   !/deadpan cosmic|icy Walter/i.test(booksJson)
 ) {
-  pass("Canon locks verified (Neville sole lead, Ken gossip, Walter quiet nemesis, Vex silent & separate from Poorva)");
+  pass("Canon locks verified (Neville sole lead, Ken trolley-heist mastermind, Walter hedge-measuring rival, Vex silent & separate from Poorva)");
 } else {
   fail("One or more canon lock descriptions missing or altered");
 }

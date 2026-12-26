@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = "nevilleShelfStateV3";
   const PREFS_KEY = "nevilleReadalongPrefsV1";
-  const BOOK_TOTALS = { 1: 81, 2: 54, 3: 58, 4: 50, 5: 54, 6: 52, 7: 56, 8: 56 };
+  const BOOK_TOTALS = { 1: 81, 2: 54, 3: 58, 4: 50, 5: 54, 6: 52, 7: 56, 8: 55 };
   const SPEEDS = [0.85, 1, 1.15, 1.3];
   const SLEEP_MODES = [0, 5, 10, 15];
 
@@ -536,7 +536,8 @@
     const total = getTotalPages();
     const nextIdx = curPage + 1;
     if (nextIdx > total || preloaded.has(nextIdx)) return;
-    const pad = String(nextIdx).padStart(3, "0");
+    const fileIdx = (bookNum === 8 && nextIdx >= 42) ? nextIdx + 1 : nextIdx;
+    const pad = String(fileIdx).padStart(3, "0");
     const url = `books/book-${String(bookNum).padStart(2, "0")}/pages/img-${pad}.jpg`;
     preloaded.add(nextIdx);
     const im = new Image();

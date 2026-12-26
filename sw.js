@@ -1,5 +1,5 @@
 /* Lightweight offline PWA Service Worker for The Longbottom Chronicles */
-const CACHE_NAME = "neville-shelf-v10";
+const CACHE_NAME = "neville-shelf-v11";
 const OFFLINE_BOOK_CACHE = "neville-offline-books-v1";
 const CORE_SHELL = [
   "./",

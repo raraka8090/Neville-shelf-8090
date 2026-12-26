@@ -60,7 +60,7 @@
     "width": 3.6,
     "height": 17.0,
     "name": "Duncan",
-    "role": "Field Strategist (11yo)",
+    "role": "UV-Torch & Cable-Rig Kid (11)",
     "icon": "🔦",
     "blurb": "Eleven-year-old Duncan brings sharp coding instincts, science smarts, and a knack for wand-style magic—cracking tricky anomalies with 3D-wireframe portal hacks, a coiled red-and-blue cable rig, and his trusty UV torch. He even has Kimekai karate up his sleeve when an aisle gets rowdy.",
     "greeting": {
@@ -132,9 +132,9 @@
     "width": 5.4,
     "height": 22.8,
     "name": "Ken Bramble",
-    "role": "Neighborhood Gossip",
+    "role": "Trolley-Heist Mastermind",
     "icon": "🗣️",
-    "blurb": "Never one to miss a whisper over the garden fence, Ken Bramble is the neighborhood gossip of Liberty Downs—smug, nosy, and always first to spill the latest street drama. Most of his energy goes into feuding with his very quiet nemesis, Walter Finch.",
+    "blurb": "Never one to miss a whisper over the garden fence, Ken Bramble rolls through Liberty Downs smug, nosy, and always first to spill the latest street drama. Most of his energy goes into his petty hedge-measuring feud with Walter Finch.",
     "greeting": {
       "text": "Ken Bramble here! Oh, you wouldn't believe what Walter's up to now.",
       "anim": "char-villain",
@@ -150,9 +150,9 @@
     "width": 5.8,
     "height": 21.0,
     "name": "Walter Finch",
-    "role": "Quiet Nemesis • Books 3–8",
+    "role": "Hedge-Measuring Rival • Books 3–8",
     "icon": "🤫",
-    "blurb": "Calm, reserved, and sparing with words, Walter Finch is Ken Bramble's very quiet nemesis. While Ken broadcasts every neighborhood rumor across the street, Walter says almost nothing—preferring a soft sigh, a raised eyebrow, and peaceful quiet.",
+    "blurb": "Calm, reserved, and sparing with words, Walter Finch is Ken Bramble's hedge-measuring rival. While Ken broadcasts every rumor across the street, Walter says almost nothing—preferring a tape measure, a raised eyebrow, and peaceful quiet.",
     "greeting": {
       "text": "Walter Finch. Please, keep it down.",
       "anim": "char-villain",
