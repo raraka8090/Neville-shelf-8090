@@ -1,5 +1,5 @@
 /* Lightweight offline PWA Service Worker for The Longbottom Chronicles */
-const CACHE_NAME = "neville-shelf-v15";
+const CACHE_NAME = "neville-shelf-v16";
 const OFFLINE_BOOK_CACHE = "neville-offline-books-v1";
 const CORE_SHELL = [
   "./",
@@ -28,7 +28,9 @@ const CORE_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_SHELL).catch(() => {}))
+      .then((cache) => Promise.all(
+        CORE_SHELL.map((u) => cache.add(new Request(u, { cache: "reload" })).catch(() => {}))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -105,7 +107,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const isDocOrData = req.mode === "navigate" || /\.(?:html|json|webmanifest)$/i.test(url.pathname);
+  const isDocOrData = req.mode === "navigate" || /\.(?:html|json|webmanifest|js|css)$/i.test(url.pathname);
 
   if (isDocOrData) {
     // Network-first so GitHub Pages updates appear immediately, falling back to cache offline

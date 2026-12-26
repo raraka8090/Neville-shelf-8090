@@ -704,6 +704,9 @@
   const obs = new MutationObserver(() => syncPage());
   obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["src"] });
   window.addEventListener("load", () => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
+    }
     // Sync native Auto button with saved preference after book scripts initialize
     setTimeout(() => {
       setAutoTurn(prefs.autoTurn, true);
