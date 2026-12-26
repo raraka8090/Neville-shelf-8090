@@ -9,8 +9,8 @@
     "bitrate": "24k"
   },
   "clip_count": 58,
-  "total_duration_seconds": 682.25,
-  "total_audio_bytes": 2070642,
+  "total_duration_seconds": 681.63,
+  "total_audio_bytes": 2068842,
   "tracks": [
     {
       "page": 1,
@@ -19,9 +19,9 @@
       "file": "books/book-03/audio/aud-001.mp3",
       "speaker": "NARRATOR",
       "voice": "Narrator (Charon)",
-      "duration_seconds": 9.31,
-      "size_bytes": 28317,
-      "caption": "Book Three — Aisle Infinity: The Bramble Heist. Full-color read-along edition (58 pages). Tap Play to begin!"
+      "duration_seconds": 8.69,
+      "size_bytes": 26517,
+      "caption": "Book Three — The Great Bramble Heist. Full-color read-along edition (58 pages). Tap Play to begin!"
     },
     {
       "page": 2,
