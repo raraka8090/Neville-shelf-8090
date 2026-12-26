@@ -2202,6 +2202,21 @@
     color: #f0dfff !important;
     font-size: 10.8px !important;
     box-shadow: 0 0 12px rgba(168, 85, 247, 0.22);
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .nap-upnext-row .story-req-btn:active {
+    transform: scale(0.97);
+    border-color: rgba(216, 180, 254, 0.88) !important;
+  }
+  @media (hover: hover) {
+    .nap-upnext-row .story-req-btn:hover {
+      border-color: rgba(216, 180, 254, 0.90) !important;
+      box-shadow: 0 0 16px rgba(192, 132, 252, 0.42);
+      transform: translateY(-1px);
+    }
   }
   .nap-upnext-row .fb-btn {
     flex: 0 0 auto;
