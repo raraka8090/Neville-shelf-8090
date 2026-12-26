@@ -192,7 +192,8 @@
   }
 
   function getTotalPages() {
-    const counter = document.getElementById("pagePill")
+    const counter = document.getElementById("pgBadge")
+      || document.getElementById("pagePill")
       || document.getElementById("pageCounter")
       || document.getElementById("page-indicator")
       || document.getElementById("pageMeta")
@@ -206,7 +207,8 @@
 
   function detectCurrentPage() {
     const img = document.getElementById("pageImg") || document.querySelector(".page-img, .comic-img, main img, #stage img");
-    const counter = document.getElementById("pagePill")
+    const counter = document.getElementById("pgBadge")
+      || document.getElementById("pagePill")
       || document.getElementById("pageCounter")
       || document.getElementById("page-indicator")
       || document.getElementById("pageMeta")
@@ -342,6 +344,16 @@
   speedBtn.title = "Narration Speed (0.85x / 1x / 1.15x / 1.3x)";
   bar.appendChild(speedBtn);
 
+  let syncingSpeed = false;
+  function getNativeSpeedSelect() {
+    return document.getElementById("speedSel") || document.querySelector("select[id*='spd' i], select[id*='speed' i]");
+  }
+  function getNativeSpeedButtons() {
+    return Array.from(document.querySelectorAll(".speed-btn, .speed-group button")).filter(b =>
+      b.dataset && (b.dataset.rate !== undefined || b.dataset.speed !== undefined)
+    );
+  }
+
   function applySpeed(rate, quiet) {
     prefs.speed = SPEEDS.includes(rate) ? rate : 1;
     savePrefs(prefs);
@@ -349,15 +361,72 @@
     if (aud) {
       try { aud.playbackRate = prefs.speed; } catch (e) {}
     }
-    // Sync native speed select dropdown if one exists
-    const nativeSel = document.getElementById("speedSel") || document.querySelector("select[id*='spd' i], select[id*='speed' i]");
-    if (nativeSel) {
-      const match = Array.from(nativeSel.options).find(o => Math.abs(parseFloat(o.value) - prefs.speed) < 0.02);
-      if (match) nativeSel.value = match.value;
+    if (!syncingSpeed) {
+      syncingSpeed = true;
+      try {
+        // 1. Sync native speed <select> dropdown (Books 2 & 3)
+        const nativeSel = getNativeSpeedSelect();
+        if (nativeSel) {
+          const match = Array.from(nativeSel.options).find(o => Math.abs(parseFloat(o.value) - prefs.speed) < 0.02);
+          if (match && nativeSel.value !== match.value) {
+            nativeSel.value = match.value;
+            nativeSel.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+        // 2. Sync native speed buttons (Books 1, 4, 5, 6, 7)
+        const nativeBtns = getNativeSpeedButtons();
+        if (nativeBtns.length) {
+          const targetBtn = nativeBtns.find(b => {
+            const v = parseFloat(b.dataset.rate !== undefined ? b.dataset.rate : b.dataset.speed);
+            return Math.abs(v - prefs.speed) < 0.02;
+          });
+          if (targetBtn && !targetBtn.classList.contains("active")) {
+            targetBtn.click();
+          }
+        }
+        // 3. Sync Book 8's cycle button (#btnSpeed)
+        const cycleBtn = document.getElementById("btnSpeed");
+        if (cycleBtn) {
+          for (let tries = 0; tries < SPEEDS.length; tries++) {
+            const curVal = parseFloat((cycleBtn.textContent || "").replace(/[^\d.]/g, ""));
+            if (!isNaN(curVal) && Math.abs(curVal - prefs.speed) < 0.02) break;
+            cycleBtn.click();
+          }
+        }
+      } finally {
+        syncingSpeed = false;
+      }
     }
     speedBtn.textContent = (prefs.speed === 1 ? "1×" : prefs.speed + "×");
     speedBtn.classList.toggle("speed-mod", prefs.speed !== 1);
     if (!quiet) showToast("Narration Speed: " + speedBtn.textContent);
+  }
+
+  // Listen to user changes on native speed controls so the floating pill stays synced
+  const nativeSpeedSel = getNativeSpeedSelect();
+  if (nativeSpeedSel) {
+    nativeSpeedSel.addEventListener("change", () => {
+      if (syncingSpeed) return;
+      const v = parseFloat(nativeSpeedSel.value);
+      if (SPEEDS.includes(v)) applySpeed(v, true);
+    });
+  }
+  getNativeSpeedButtons().forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (syncingSpeed) return;
+      const v = parseFloat(btn.dataset.rate !== undefined ? btn.dataset.rate : btn.dataset.speed);
+      if (SPEEDS.includes(v)) applySpeed(v, true);
+    });
+  });
+  const nativeCycleBtn = document.getElementById("btnSpeed");
+  if (nativeCycleBtn) {
+    nativeCycleBtn.addEventListener("click", () => {
+      if (syncingSpeed) return;
+      setTimeout(() => {
+        const v = parseFloat((nativeCycleBtn.textContent || "").replace(/[^\d.]/g, ""));
+        if (SPEEDS.includes(v)) applySpeed(v, true);
+      }, 0);
+    });
   }
 
   speedBtn.addEventListener("click", () => {
@@ -536,7 +605,11 @@
     const total = getTotalPages();
     const nextIdx = curPage + 1;
     if (nextIdx > total || preloaded.has(nextIdx)) return;
-    const fileIdx = (bookNum === 8 && nextIdx >= 42) ? nextIdx + 1 : nextIdx;
+    const fileIdx = (bookNum === 4 || bookNum === 6)
+      ? (nextIdx * 2 - 1)
+      : (bookNum === 8 && nextIdx >= 42)
+        ? (nextIdx + 1)
+        : nextIdx;
     const pad = String(fileIdx).padStart(3, "0");
     const url = `books/book-${String(bookNum).padStart(2, "0")}/pages/img-${pad}.jpg`;
     preloaded.add(nextIdx);

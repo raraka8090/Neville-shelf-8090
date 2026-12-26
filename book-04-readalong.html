@@ -310,6 +310,7 @@
           <button class="speed-btn" data-speed="0.85">0.85&times;</button>
           <button class="speed-btn active" data-speed="1">1&times;</button>
           <button class="speed-btn" data-speed="1.15">1.15&times;</button>
+          <button class="speed-btn" data-speed="1.3">1.3&times;</button>
         </div>
         <button class="icon-btn active" id="autoBtn">Auto: ON</button>
         <button class="icon-btn gold-active" id="motionBtn">Motion: ON</button>
@@ -390,7 +391,7 @@
     if (typeof s.autoAdvance === "boolean") state.autoAdvance = s.autoAdvance;
     if (typeof s.motion === "boolean") state.motion = s.motion;
     if (typeof s.captions === "boolean") state.captions = s.captions;
-    if ([0.85, 1, 1.15].includes(s.speed)) state.speed = s.speed;
+    if ([0.85, 1, 1.15, 1.3].includes(s.speed)) state.speed = s.speed;
   } catch (e) {}
   function savePrefs() {
     try { localStorage.setItem("b4_full_prefs", JSON.stringify({ autoAdvance: state.autoAdvance, motion: state.motion, captions: state.captions, speed: state.speed })); } catch (e) {}
