@@ -11,7 +11,7 @@
     .then(data => { CHAR_DATA = data || {}; return CHAR_DATA; })
     .catch(() => CHAR_DATA);
 
-  const FALLBACK_BOOKS = [{"id": "b1", "num": "Book 1", "title": "Neville Longbottom Goes to Walmart", "subtitle": "The Multiverse Portal Hub", "pages": 81, "status": "full", "voicing": "81 / 81 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#1b3b5c", "accent": "#38dcf0", "emblem": "🌀", "audioFile": "book-01-readalong.html", "pdfFile": "https://drive.google.com/file/d/1KvUa15nl6CeY7DpInrvpnZZaX-SMuRre/view?usp=drivesdk", "notes": "Neville Longbottom sole lead. Fluorescent Walmart aisles open into a Multiverse Portal Hub linking Hogwarts, Lockwood Glen, Cybertron, Chicken Palace, and Frogonia."}, {"id": "b2", "num": "Book 2", "title": "Aisle Zero: The Portal Vault", "subtitle": "Deeper Into the Vault", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#232e4a", "accent": "#f0c36d", "emblem": "🔒", "audioFile": "book-02-readalong.html", "pdfFile": "https://drive.google.com/file/d/1zj6JZ7oV-SemG-iCVp11uKZsz_YHth15/view?usp=drivesdk", "notes": "Fully voiced LargeText edition deeper inside Aisle Zero with upgraded portal vaults and silent Lockwood Glen clues."}, {"id": "b2b", "num": "Book 2B", "title": "Mirror Aisle", "subtitle": "The Inverted Checkout", "pages": 52, "status": "queued", "voicing": "Coming Soon / Queued", "shelf": 1, "cast": "Mirror Variants, Neville Longbottom, Trevor, Duncan, Finn", "themeColor": "#351b2a", "accent": "#e05b72", "emblem": "🪞", "audioFile": "", "pdfFile": "", "notes": "Inverted emerald-and-crimson side volume queued for illustration and Read-Along voicing."}, {"id": "b3", "num": "Book 3", "title": "Aisle Infinity: The Bramble Heist", "subtitle": "The Mastermind Reveal", "pages": 58, "status": "full", "voicing": "58 / 58 voiced", "shelf": 1, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Finn, Duncan, Insect Allies", "themeColor": "#1e3a32", "accent": "#5eead4", "emblem": "∞", "audioFile": "book-03-readalong.html", "pdfFile": "https://drive.google.com/file/d/1OJHMi8HEb5UQadxRipt_d7JSYu64nTs1/view?usp=drivesdk", "notes": "Fully voiced 58-page edition with all 5 art swaps complete and 5 unique bonus appendix tracks. Clockwork Patchwork Jester & Seraphine crash Aisle Infinity as neighborhood gossip Ken Bramble and his quiet nemesis Walter Finch step into the light."}, {"id": "b4", "num": "Book 4", "title": "The Liberty Downs Reckoning", "subtitle": "Ken Bramble vs. Walter Finch", "pages": 50, "status": "full", "voicing": "50 / 50 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicken", "themeColor": "#142642", "accent": "#f0c36d", "coverImg": "", "emblem": "✂", "audioFile": "book-04-readalong.html", "pdfFile": "https://drive.google.com/file/d/1yw5l3M1j3G_QzzGZZNZVZVYKYXAsAKFv/view?usp=drivesdk", "notes": "50 unobstructed full-color comic pages fully voiced (50 / 50), featuring neighborhood gossip Ken Bramble, his quiet nemesis Walter Finch, the evil Dark Sorcerer, Duncan, and Finn."}, {"id": "b5", "num": "Book 5", "title": "The Department of Unreturned Trolleys", "subtitle": "Bureaucracy Unleashed", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicks", "themeColor": "#3b1c20", "accent": "#f59e0b", "emblem": "🛒", "audioFile": "book-05-readalong.html", "pdfFile": "https://drive.google.com/file/d/1K413s2aG0cdh0VE4NU9sWGT0wroderoy/view?usp=drivesdk", "notes": "Fully voiced! A scorched crimson summons forces Ken Bramble and Walter Finch onto the same Tuesday committee desk."}, {"id": "b6", "num": "Book 6", "title": "The Awning of Liberty Downs", "subtitle": "Unified Multiverse Front", "pages": 52, "status": "full", "voicing": "52 / 52 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn, Poorva", "themeColor": "#1f2b4d", "accent": "#a78bfa", "emblem": "☁", "audioFile": "book-06-readalong.html", "pdfFile": "https://drive.google.com/file/d/1q9t8Anr_mRbx6oMEXQ40GsSa9yqfKsI9/view?usp=drivesdk", "notes": "Fully voiced! The unified cast from Books 1, 4, and 5 converges beneath the legendary awning."}, {"id": "b7", "num": "Book 7", "title": "The Last Receipt of Liberty Downs", "subtitle": "The Grand Finale", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Full Unified Ensemble (Books 1, 4, 5 & 6)", "themeColor": "#2c2214", "accent": "#fbbf24", "emblem": "🧾", "audioFile": "book-07-readalong.html", "pdfFile": "https://drive.google.com/file/d/1_4iJ6K8JfmoISCG4AD1JmoaicroF4iwy/view?usp=drivesdk", "notes": "Fully voiced grand finale! Every punch card, sidewalk citation, and portal key converges across the Multiverse Portal Hub."}, {"id": "b8", "num": "Book 8", "title": "The Architect of Every Shelf", "subtitle": "Bonus Epilogue Volume", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn", "themeColor": "#152936", "accent": "#38dcf0", "emblem": "📚", "audioFile": "book-08-readalong.html", "pdfFile": "https://drive.google.com/file/d/1dL7m4oVxFyeblo4psn_W7RyoiMiuk92l/view?usp=drivesdk", "notes": "Fully voiced meta-archive coda exploring the hidden blueprint behind every shelf, aisle, and universe — full-color edition."}];
+  const FALLBACK_BOOKS = [{"id": "b1", "num": "Book 1", "title": "Neville Longbottom Goes to Walmart", "subtitle": "The Multiverse Portal Hub", "pages": 81, "status": "full", "voicing": "81 / 81 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#1b3b5c", "accent": "#38dcf0", "emblem": "🌀", "audioFile": "book-01-readalong.html", "pdfFile": "https://drive.google.com/file/d/1KvUa15nl6CeY7DpInrvpnZZaX-SMuRre/view?usp=drivesdk", "notes": "Neville Longbottom sole lead. Fluorescent Walmart aisles open into a Multiverse Portal Hub linking Hogwarts, Lockwood Glen, Cybertron, Chicken Palace, and Frogonia."}, {"id": "b2", "num": "Book 2", "title": "Aisle Zero: The Portal Vault", "subtitle": "Deeper Into the Vault", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 1, "cast": "Neville Longbottom, Poorva, Taco, Duncan, Finn, Trevor, Evil Chicken", "themeColor": "#232e4a", "accent": "#f0c36d", "emblem": "🔒", "audioFile": "book-02-readalong.html", "pdfFile": "https://drive.google.com/file/d/1zj6JZ7oV-SemG-iCVp11uKZsz_YHth15/view?usp=drivesdk", "notes": "Fully voiced LargeText edition deeper inside Aisle Zero with upgraded portal vaults and silent Lockwood Glen clues."}, {"id": "b2b", "num": "Book 2B", "title": "Mirror Aisle", "subtitle": "The Inverted Checkout", "pages": 52, "status": "queued", "voicing": "Coming Soon / Queued", "shelf": 1, "cast": "Mirror Variants, Neville Longbottom, Trevor, Duncan, Finn", "themeColor": "#351b2a", "accent": "#e05b72", "emblem": "🪞", "audioFile": "", "pdfFile": "", "notes": "Inverted emerald-and-crimson side volume queued for illustration and Read-Along voicing."}, {"id": "b3", "num": "Book 3", "title": "Aisle Infinity: The Bramble Heist", "subtitle": "The Mastermind Reveal", "pages": 58, "status": "full", "voicing": "58 / 58 voiced", "shelf": 1, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Finn, Duncan, Insect Allies", "themeColor": "#1e3a32", "accent": "#5eead4", "emblem": "∞", "audioFile": "book-03-readalong.html", "pdfFile": "https://drive.google.com/file/d/1OJHMi8HEb5UQadxRipt_d7JSYu64nTs1/view?usp=drivesdk", "notes": "Fully voiced 58-page edition with 58 unique per-page audio clips, all 5 art swaps complete, and 6 bonus appendix pages. Clockwork Patchwork Jester & Seraphine crash Aisle Infinity as neighborhood gossip Ken Bramble and his quiet nemesis Walter Finch step into the light."}, {"id": "b4", "num": "Book 4", "title": "The Liberty Downs Reckoning", "subtitle": "Ken Bramble vs. Walter Finch", "pages": 50, "status": "full", "voicing": "50 / 50 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicken", "themeColor": "#142642", "accent": "#f0c36d", "coverImg": "", "emblem": "✂", "audioFile": "book-04-readalong.html", "pdfFile": "https://drive.google.com/file/d/1yw5l3M1j3G_QzzGZZNZVZVYKYXAsAKFv/view?usp=drivesdk", "notes": "50 unobstructed full-color comic pages fully voiced (50 / 50), featuring neighborhood gossip Ken Bramble, his quiet nemesis Walter Finch, the evil Dark Sorcerer, Duncan, and Finn."}, {"id": "b5", "num": "Book 5", "title": "The Department of Unreturned Trolleys", "subtitle": "Bureaucracy Unleashed", "pages": 54, "status": "full", "voicing": "54 / 54 voiced", "shelf": 2, "cast": "Ken Bramble, Walter Finch, Dark Sorcerer, Duncan, Finn, Evil Chicks", "themeColor": "#3b1c20", "accent": "#f59e0b", "emblem": "🛒", "audioFile": "book-05-readalong.html", "pdfFile": "https://drive.google.com/file/d/1K413s2aG0cdh0VE4NU9sWGT0wroderoy/view?usp=drivesdk", "notes": "Fully voiced! A scorched crimson summons forces Ken Bramble and Walter Finch onto the same Tuesday committee desk."}, {"id": "b6", "num": "Book 6", "title": "The Awning of Liberty Downs", "subtitle": "Unified Multiverse Front", "pages": 52, "status": "full", "voicing": "52 / 52 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn, Poorva", "themeColor": "#1f2b4d", "accent": "#a78bfa", "emblem": "☁", "audioFile": "book-06-readalong.html", "pdfFile": "https://drive.google.com/file/d/1q9t8Anr_mRbx6oMEXQ40GsSa9yqfKsI9/view?usp=drivesdk", "notes": "Fully voiced! The unified cast from Books 1, 4, and 5 converges beneath the legendary awning."}, {"id": "b7", "num": "Book 7", "title": "The Last Receipt of Liberty Downs", "subtitle": "The Grand Finale", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Full Unified Ensemble (Books 1, 4, 5 & 6)", "themeColor": "#2c2214", "accent": "#fbbf24", "emblem": "🧾", "audioFile": "book-07-readalong.html", "pdfFile": "https://drive.google.com/file/d/1_4iJ6K8JfmoISCG4AD1JmoaicroF4iwy/view?usp=drivesdk", "notes": "Fully voiced grand finale! Every punch card, sidewalk citation, and portal key converges across the Multiverse Portal Hub."}, {"id": "b8", "num": "Book 8", "title": "The Architect of Every Shelf", "subtitle": "Bonus Epilogue Volume", "pages": 56, "status": "full", "voicing": "56 / 56 voiced", "shelf": 2, "cast": "Neville Longbottom, Ken Bramble, Walter Finch, Duncan, Finn", "themeColor": "#152936", "accent": "#38dcf0", "emblem": "📚", "audioFile": "book-08-readalong.html", "pdfFile": "https://drive.google.com/file/d/1dL7m4oVxFyeblo4psn_W7RyoiMiuk92l/view?usp=drivesdk", "notes": "Fully voiced meta-archive coda exploring the hidden blueprint behind every shelf, aisle, and universe — full-color edition."}];
   const STORAGE_KEY = "nevilleShelfStateV3";
   const PROFILES = ["Finn", "Duncan", "Poorva", "Matt"];
   const BOOK_ORDER = ["b1","b2","b3","b4","b5","b6","b7","b8"];
@@ -97,6 +97,9 @@
   const mAudioLink = document.getElementById("mAudioLink");
   const mPdfLink = document.getElementById("mPdfLink");
   const mFinishBtn = document.getElementById("mFinishBtn");
+  const mOfflineBtn = document.getElementById("mOfflineBtn");
+  const mOfflineProg = document.getElementById("mOfflineProg");
+  const mOfflineFill = document.getElementById("mOfflineFill");
   const mVaultBtn = document.getElementById("mVaultBtn");
   const closeModal = document.getElementById("closeModal");
 
@@ -365,9 +368,11 @@
     mVol.textContent = b.num + (b.subtitle ? " • " + b.subtitle : "");
     mTitle.textContent = b.title;
     const statusCls = b.status === "full" ? "mb-full" : "mb-partial";
+    const isSavedOffline = isBookSavedOffline(bookId);
     let badgesHtml = `<span class="m-badge ${statusCls}">${b.voicing}</span><span class="m-badge mb-pages">${b.pages} pp.</span>`;
     if (isLast) badgesHtml += `<span class="m-badge mb-last">Last Opened</span>`;
     if (isDone) badgesHtml += `<span class="m-badge mb-done">&#10003; Finished</span>`;
+    if (isSavedOffline) badgesHtml += `<span class="m-badge mb-offline">&#9992; Offline Ready</span>`;
     mBadges.innerHTML = badgesHtml;
 
     const bm = p.bookmarks && p.bookmarks[bookId];
@@ -387,6 +392,7 @@
 
     mFinishBtn.classList.toggle("is-done", isDone);
     mFinishBtn.innerHTML = isDone ? "&#10003; Finished (" + state.profile + ")" : "&#9734; Mark Finished (" + state.profile + ")";
+    renderOfflineBtn(bookId);
     mVaultBtn.style.display = (bookId === "b8" && state.vaultUnlocked) ? "flex" : "none";
     if (mTrophyBtn) mTrophyBtn.style.display = (bookId === "b8" && p.finished.length >= 8) ? "flex" : "none";
 
@@ -413,6 +419,134 @@
       el.blur();
     });
     currentBookId = null;
+  }
+
+  // ---- Offline Book Saver (pre-cache pages + MP3s for flights & road trips) ----
+  const OFFLINE_CACHE_NAME = "neville-offline-books-v1";
+  const OFFLINE_STORE_KEY = "nevilleOfflineBooksV1";
+  const OFFLINE_MANIFEST = {
+    b1: { dir: "book-01", html: "book-01-readalong.html", imgs: 81, auds: 81, mb: "13.5 MB" },
+    b2: { dir: "book-02", html: "book-02-readalong.html", imgs: 54, auds: 54, mb: "8.5 MB" },
+    b3: { dir: "book-03", html: "book-03-readalong.html", imgs: 58, auds: 58, mb: "6.9 MB" },
+    b4: { dir: "book-04", html: "book-04-readalong.html", imgs: 100, auds: 50, mb: "12.2 MB" },
+    b5: { dir: "book-05", html: "book-05-readalong.html", imgs: 54, auds: 54, mb: "11.9 MB" },
+    b6: { dir: "book-06", html: "book-06-readalong.html", imgs: 104, auds: 52, mb: "10.7 MB" },
+    b7: { dir: "book-07", html: "book-07-readalong.html", imgs: 56, auds: 56, mb: "10.9 MB" },
+    b8: { dir: "book-08", html: "book-08-readalong.html", imgs: 56, auds: 56, mb: "14.8 MB" }
+  };
+  let offlineBusyId = null;
+
+  function loadOfflineSaved() {
+    try {
+      const raw = localStorage.getItem(OFFLINE_STORE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch (e) { return new Set(); }
+  }
+  function saveOfflineSet(set) {
+    try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+  const offlineSaved = loadOfflineSaved();
+
+  function isBookSavedOffline(bookId) {
+    return offlineSaved.has(bookId);
+  }
+
+  function buildBookAssetUrls(bookId) {
+    const info = OFFLINE_MANIFEST[bookId];
+    if (!info) return [];
+    const urls = ["./" + info.html, "./js/readalong-enhance.js"];
+    for (let i = 1; i <= info.imgs; i++) {
+      urls.push(`./books/${info.dir}/pages/img-${String(i).padStart(3, "0")}.jpg`);
+    }
+    for (let i = 1; i <= info.auds; i++) {
+      urls.push(`./books/${info.dir}/audio/aud-${String(i).padStart(3, "0")}.mp3`);
+    }
+    return urls;
+  }
+
+  function renderOfflineBtn(bookId) {
+    if (!mOfflineBtn) return;
+    const info = OFFLINE_MANIFEST[bookId];
+    if (!info) {
+      mOfflineBtn.style.display = "none";
+      if (mOfflineProg) mOfflineProg.style.display = "none";
+      return;
+    }
+    mOfflineBtn.style.display = "flex";
+    const busy = offlineBusyId === bookId;
+    mOfflineBtn.disabled = Boolean(offlineBusyId);
+    const saved = isBookSavedOffline(bookId);
+    mOfflineBtn.classList.toggle("is-saved", saved && !busy);
+    if (!busy) {
+      mOfflineBtn.innerHTML = saved
+        ? `&#9992; Offline Ready (${info.mb}) &bull; Tap to Remove`
+        : `&#9992; Save for Offline (${info.mb})`;
+      if (mOfflineProg) mOfflineProg.style.display = "none";
+    }
+  }
+
+  async function toggleOfflineBook(bookId) {
+    const info = OFFLINE_MANIFEST[bookId];
+    if (!info || offlineBusyId) return;
+    if (!("caches" in window)) {
+      showToast("Offline saving requires HTTPS or Home Screen app");
+      return;
+    }
+    const urls = buildBookAssetUrls(bookId);
+    offlineBusyId = bookId;
+    renderOfflineBtn(bookId);
+
+    try {
+      const cache = await caches.open(OFFLINE_CACHE_NAME);
+      if (isBookSavedOffline(bookId)) {
+        await Promise.all(urls.map(u => cache.delete(u, { ignoreSearch: true }).catch(() => {})));
+        offlineSaved.delete(bookId);
+        saveOfflineSet(offlineSaved);
+        showToast("Removed offline copy of " + (booksById[bookId]?.num || bookId));
+      } else {
+        if (mOfflineProg) mOfflineProg.style.display = "block";
+        if (mOfflineFill) mOfflineFill.style.width = "0%";
+        let done = 0;
+        let failed = 0;
+        const BATCH = 6;
+        for (let i = 0; i < urls.length; i += BATCH) {
+          const slice = urls.slice(i, i + BATCH);
+          await Promise.all(slice.map(async (u) => {
+            try {
+              const res = await fetch(u, { cache: "reload" });
+              if (res && res.ok) await cache.put(u, res.clone());
+              else failed++;
+            } catch (e) { failed++; }
+            done++;
+          }));
+          const pct = Math.round((done / urls.length) * 100);
+          if (currentBookId === bookId) {
+            if (mOfflineFill) mOfflineFill.style.width = pct + "%";
+            if (mOfflineBtn) mOfflineBtn.innerHTML = `&#9992; Saving for Offline... ${pct}%`;
+          }
+        }
+        if (failed === 0) {
+          offlineSaved.add(bookId);
+          saveOfflineSet(offlineSaved);
+          ShelfAudio.playSfx("open", 659.25);
+          showToast((booksById[bookId]?.num || bookId) + " saved for Airplane Mode!", 3200);
+        } else {
+          showToast(`Saved with ${failed} skipped file(s) — check connection and retry`, 3400);
+        }
+      }
+    } catch (e) {
+      showToast("Could not update offline storage on this device");
+    } finally {
+      offlineBusyId = null;
+      if (currentBookId === bookId) openChoiceModal(bookId);
+    }
+  }
+
+  if (mOfflineBtn) {
+    mOfflineBtn.addEventListener("click", () => {
+      if (currentBookId) toggleOfflineBook(currentBookId);
+    });
   }
 
   mAudioLink.addEventListener("click", (ev) => {
@@ -777,6 +911,134 @@
       showToast("Cleared completed ideas");
     });
   }
+
+  // ---- Family Device Sync for Story Requests & Ideas (Share Link + .json, zero backend/PII) ----
+  const fbLinkBtn = document.getElementById("fbLinkBtn");
+  const fbExportBtn = document.getElementById("fbExportBtn");
+  const fbImportBtn = document.getElementById("fbImportBtn");
+  const fbImportFile = document.getElementById("fbImportFile");
+
+  function mergeImportedIdeas(incoming) {
+    if (!Array.isArray(incoming) || !incoming.length) return 0;
+    if (!Array.isArray(state.ideas)) state.ideas = [];
+    const seen = new Set(state.ideas.map(i => `${i.profile}|${i.category}|${i.text}`.toLowerCase()));
+    let added = 0;
+    incoming.forEach((raw) => {
+      if (!raw || typeof raw !== "object") return;
+      const text = String(raw.text || raw.t || "").trim().slice(0, 600);
+      if (!text) return;
+      const profile = PROFILES.includes(raw.profile || raw.p) ? (raw.profile || raw.p) : "Family";
+      const category = String(raw.category || raw.c || "Story Idea").trim().slice(0, 40);
+      const key = `${profile}|${category}|${text}`.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      state.ideas.push({
+        id: Date.now() + added,
+        profile,
+        category,
+        text,
+        when: String(raw.when || raw.w || new Date().toLocaleDateString()).slice(0, 30),
+        done: Boolean(raw.done)
+      });
+      added++;
+    });
+    if (added > 0) {
+      saveState();
+      renderFbList();
+    }
+    return added;
+  }
+
+  function encodeIdeasB64Url(items) {
+    const compact = items.map(i => ({ p: i.profile, c: i.category, t: i.text, w: i.when || "" }));
+    const bytes = new TextEncoder().encode(JSON.stringify(compact));
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeIdeasB64Url(token) {
+    const pad = token.length % 4 === 0 ? "" : "=".repeat(4 - (token.length % 4));
+    const bin = atob(token.replace(/-/g, "+").replace(/_/g, "/") + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  if (fbLinkBtn) {
+    fbLinkBtn.addEventListener("click", () => {
+      const open = (state.ideas || []).filter(i => !i.done);
+      const draft = (fbText && fbText.value || "").trim();
+      const payload = open.length ? open.slice(-12) : (draft ? [{ profile: state.profile, category: activeFbCat, text: draft, when: new Date().toLocaleDateString() }] : []);
+      if (!payload.length) { showToast("Write or save a Story Request first!"); return; }
+      try {
+        const token = encodeIdeasB64Url(payload);
+        const base = location.href.split("#")[0];
+        const shareUrl = `${base}#ideas=${token}`;
+        if (navigator.share) {
+          navigator.share({ title: "Neville Shelf Story Request", text: "Tap to import family Story Requests into the shelf:", url: shareUrl }).catch(() => copyFallback(shareUrl));
+        } else {
+          copyFallback(shareUrl);
+        }
+      } catch (e) {
+        showToast("Could not build share link — try Export .json");
+      }
+    });
+  }
+
+  if (fbExportBtn) {
+    fbExportBtn.addEventListener("click", () => {
+      const list = state.ideas || [];
+      if (!list.length) { showToast("No saved ideas to export yet!"); return; }
+      const blob = new Blob([JSON.stringify({ app: "LongbottomChronicles", exportedAt: new Date().toISOString(), ideas: list }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "neville-story-requests.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Exported neville-story-requests.json!");
+    });
+  }
+
+  if (fbImportBtn && fbImportFile) {
+    fbImportBtn.addEventListener("click", () => { fbImportFile.value = ""; fbImportFile.click(); });
+    fbImportFile.addEventListener("change", () => {
+      const file = fbImportFile.files && fbImportFile.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.ideas) ? parsed.ideas : []);
+          const added = mergeImportedIdeas(arr);
+          showToast(added ? `Imported ${added} family pitch(es)!` : "All pitches in that file were already saved.");
+        } catch (e) {
+          showToast("That file didn't look like a Story Request .json");
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  // Auto-import incoming family #ideas=<b64url> pitch links on load
+  try {
+    const hashMatch = location.hash.match(/^#ideas=([A-Za-z0-9_-]{8,8000})$/);
+    if (hashMatch) {
+      const imported = decodeIdeasB64Url(hashMatch[1]);
+      const added = mergeImportedIdeas(imported);
+      if (history && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      setTimeout(() => {
+        openFbModal("story");
+        showToast(added ? `Imported ${added} family story pitch(es)!` : "Those family pitches are already in your Idea Box!", 3400);
+      }, 320);
+    }
+  } catch (e) {}
+
   updateFbBadge();
 
   // ---- Keyboard Navigation ----

@@ -486,6 +486,7 @@
   .mb-pages { background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
   .mb-last { background: rgba(14, 48, 68, 0.9); color: #9ff3ff; border: 1px solid rgba(72, 229, 247, 0.55); }
   .mb-done { background: rgba(68, 48, 12, 0.92); color: #ffe7a3; border: 1px solid rgba(245, 211, 136, 0.72); }
+  .mb-offline { background: rgba(14, 54, 62, 0.92); color: #7ff4ff; border: 1px solid rgba(72, 229, 247, 0.72); }
 
   .choice-stack { display: flex; flex-direction: column; gap: 10px; }
   .choice-btn {
@@ -530,6 +531,34 @@
     background: rgba(20, 83, 45, 0.72);
     border-color: #4ade80;
     color: #bbf7d0;
+  }
+  .btn-offline {
+    background: rgba(12, 34, 52, 0.78);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    min-height: 38px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-offline.is-saved {
+    background: rgba(13, 62, 74, 0.84);
+    border-color: rgba(72, 229, 247, 0.85);
+    color: #a5f3fc;
+  }
+  .btn-offline:disabled { opacity: 0.72; cursor: wait; }
+  .offline-prog {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    margin-top: -4px;
+  }
+  .offline-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #48e5f7, #4ade80);
+    transition: width 0.16s ease;
   }
   .btn-vault-open {
     background: linear-gradient(135deg, #4d2c68, #1d3557);
@@ -762,8 +791,28 @@
     outline: none;
   }
   .fb-text:focus { border-color: var(--brass-bright); }
-  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .fb-actions .choice-btn { flex: 1; min-width: 110px; min-height: 40px; font-size: 12.5px; padding: 8px 12px; }
+  .fb-sync-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 10px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    border: 1px dashed rgba(72, 229, 247, 0.34);
+    background: rgba(10, 22, 38, 0.65);
+  }
+  .fb-sync-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #8fdfff;
+  }
+  .fb-sync-btns { display: flex; flex-wrap: wrap; gap: 5px; }
   .fb-list-head {
     display: flex; align-items: center; justify-content: space-between;
     font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;

@@ -229,6 +229,8 @@
           <a class="choice-btn btn-audio" id="mAudioLink" href="#">&#127911; Audiobook (Read-Along)</a>
           <a class="choice-btn btn-pdf" id="mPdfLink" href="#" target="_blank" rel="noopener noreferrer">&#128214; PDF (Read Book Only)</a>
           <button class="choice-btn btn-finish" id="mFinishBtn" type="button">&#9734; Mark Finished</button>
+          <button class="choice-btn btn-offline" id="mOfflineBtn" type="button">&#9992; Save for Offline (Flight Mode)</button>
+          <div class="offline-prog" id="mOfflineProg" style="display:none;" aria-hidden="true"><div class="offline-prog-fill" id="mOfflineFill"></div></div>
           <button class="choice-btn btn-vault-open" id="mVaultBtn" type="button" style="display:none;">&#128477; Open Vault of Aisle &infin;</button>
           <button class="choice-btn btn-vault-open" id="mTrophyBtn" type="button" style="display:none;">&#127942; Series Complete Trophy Card</button>
         </div>
@@ -452,6 +454,15 @@
       <button class="choice-btn btn-audio" id="fbSaveBtn" type="button">&#128190; Save Idea</button>
       <button class="choice-btn btn-pdf" id="fbCopyBtn" type="button">&#128203; Copy for Dad</button>
       <button class="choice-btn btn-finish" id="fbShareBtn" type="button">&#128228; Share</button>
+    </div>
+    <div class="fb-sync-row">
+      <span class="fb-sync-lbl">Family Device Sync</span>
+      <div class="fb-sync-btns">
+        <button class="fb-mini" id="fbLinkBtn" type="button" title="Copy a magic link that imports open pitches onto another family device">&#128279; Share Link</button>
+        <button class="fb-mini" id="fbExportBtn" type="button">&#128228; Export .json</button>
+        <button class="fb-mini" id="fbImportBtn" type="button">&#128229; Import .json</button>
+        <input id="fbImportFile" type="file" accept=".json,application/json" style="display:none;" />
+      </div>
     </div>
     <div class="fb-list-head">
       <span>Saved Ideas on This Device</span>
