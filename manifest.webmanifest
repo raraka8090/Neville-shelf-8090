@@ -1,0 +1,18 @@
+{
+  "name": "The Longbottom Chronicles",
+  "short_name": "Neville Shelf",
+  "description": "Interactive bookshelf, voiced Read-Along library, and Spell Remixer for The Longbottom Chronicles.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0704",
+  "theme_color": "#0b0704",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

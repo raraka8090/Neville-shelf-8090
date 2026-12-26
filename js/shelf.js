@@ -49,7 +49,13 @@
         out.profiles[p] = {
           lastOpened: typeof src.lastOpened === "string" ? src.lastOpened : "",
           finished: Array.isArray(src.finished) ? src.finished.filter(x => BOOK_ORDER.includes(x)) : [],
-          quizBest: typeof src.quizBest === "number" ? src.quizBest : 0
+          quizBest: typeof src.quizBest === "number" ? src.quizBest : 0,
+          relics: Array.isArray(src.relics) ? src.relics : [],
+          missionIdx: typeof src.missionIdx === "number" ? src.missionIdx : 0,
+          missionsDone: Array.isArray(src.missionsDone) ? src.missionsDone : [],
+          metChars: Array.isArray(src.metChars) ? src.metChars : [],
+          duelBest: typeof src.duelBest === "number" ? src.duelBest : 0,
+          bookmarks: (src.bookmarks && typeof src.bookmarks === "object") ? src.bookmarks : {}
         };
       });
       return out;
@@ -302,7 +308,9 @@
     else achPill.style.display = "none";
 
     if (p.lastOpened && booksById[p.lastOpened]) {
-      continueBtn.textContent = "Continue: " + booksById[p.lastOpened].num;
+      const bm = p.bookmarks && p.bookmarks[p.lastOpened];
+      const pgLabel = bm && bm.page > 1 ? " · p." + bm.page : "";
+      continueBtn.textContent = "Continue: " + booksById[p.lastOpened].num + pgLabel;
       continueBtn.style.display = "inline-flex";
     } else continueBtn.style.display = "none";
 
@@ -362,7 +370,12 @@
     if (isDone) badgesHtml += `<span class="m-badge mb-done">&#10003; Finished</span>`;
     mBadges.innerHTML = badgesHtml;
 
-    mAudioLink.setAttribute("href", b.audioFile || "#");
+    const bm = p.bookmarks && p.bookmarks[bookId];
+    const audioHref = b.audioFile ? (bm && bm.page > 1 ? b.audioFile + "#page=" + bm.page : b.audioFile) : "#";
+    mAudioLink.setAttribute("href", audioHref);
+    mAudioLink.innerHTML = bm && bm.page > 1
+      ? "&#127911; Resume Read-Along (Page " + bm.page + ")"
+      : "&#127911; Audiobook (Read-Along)";
     mPdfLink.setAttribute("href", b.pdfFile || "#");
     if (/^https?:\/\//.test(b.pdfFile || "")) {
       mPdfLink.setAttribute("target", "_blank");
@@ -498,6 +511,9 @@
         vaultStep = 0;
       }
 
+      if (window.ShelfApp && typeof window.ShelfApp.onCharacterMet === "function") {
+        window.ShelfApp.onCharacterMet(id);
+      }
       openCharModal(id);
     });
   });
@@ -814,7 +830,15 @@
     fireConfetti,
     renderProfileUI,
     onRenderProfile(fn) { if (typeof fn === "function") profileRenderHooks.push(fn); },
+    getCharsData: () => CHAR_DATA,
+    charsReady,
     prefersReducedMotion,
     vaultBg,
   };
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();

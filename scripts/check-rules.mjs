@@ -42,8 +42,12 @@ const scanFiles = [
   "js/audio.js",
   "js/shelf.js",
   "js/quests.js",
+  "js/passport.js",
   "js/collab.js",
   "js/spells.js",
+  "js/duel.js",
+  "js/readalong-enhance.js",
+  "sw.js",
 ];
 
 const emailRe = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
@@ -73,12 +77,14 @@ else fail(`Forbidden wording found: ${forbiddenHits.join("; ")}`);
 // 3. Canon locks check
 const chars = JSON.parse(read("data/characters.json"));
 const indexHtml = read("index.html");
+const booksJson = read("books.json");
 if (
   /sole.*lead/i.test(chars.neville?.role || "") &&
   /neighborhood gossip/i.test(chars.ken_bramble?.role || "") &&
   /quiet nemesis/i.test(chars.walter_finch?.role || "") &&
   /silent/i.test(chars.vex?.role || "") &&
-  /strictly separate from Poorva/i.test(indexHtml)
+  /strictly separate from Poorva/i.test(indexHtml) &&
+  !/deadpan cosmic|icy Walter/i.test(booksJson)
 ) {
   pass("Canon locks verified (Neville sole lead, Ken gossip, Walter quiet nemesis, Vex silent & separate from Poorva)");
 } else {
@@ -98,15 +104,18 @@ if (bookHotspots === 8 && eggHotspots === 22 && relicHotspots === 6 && totalHots
 }
 
 const css = read("css/main.css");
-if (css.includes("@media (hover: hover)") && css.includes("@media (hover: none)") && css.includes('../assets/shelf-bg.jpg')) {
+if (css.includes("@media (hover: hover)") && css.includes("@media (hover: none)") && css.includes("../assets/shelf-bg.jpg")) {
   pass("Touch-safe hover guards and relative shelf artwork path verified in css/main.css");
 } else {
   fail("Missing touch-safe hover guards or shelf-bg.jpg path in css/main.css");
 }
 
-// 5. Artwork + Audio inventory (1 shelf JPEG + 22 character MP3s + 205 Neville + 208 Voldemort = 435 MP3s)
-if (exists("assets/shelf-bg.jpg")) pass("assets/shelf-bg.jpg exists and is non-empty");
-else fail("assets/shelf-bg.jpg missing");
+// 5. Artwork + Audio inventory (1 shelf JPEG + 22 character MP3s + 172 Neville + 175 Voldemort spoken incantations)
+if (exists("assets/shelf-bg.jpg") && exists("manifest.webmanifest") && exists("sw.js")) {
+  pass("assets/shelf-bg.jpg, manifest.webmanifest, and sw.js exist and are non-empty");
+} else {
+  fail("Missing shelf-bg.jpg, manifest.webmanifest, or sw.js");
+}
 
 const charIds = Object.keys(chars);
 const missingCharAudio = charIds.filter(id => !exists(chars[id].audio));
@@ -128,14 +137,14 @@ for (const s of spells) {
 }
 
 if (
-  spells.length === 208 &&
-  nevilleSpells.length === 205 &&
-  voldemortSpells.length === 208 &&
+  spells.length === 175 &&
+  nevilleSpells.length === 172 &&
+  voldemortSpells.length === 175 &&
   unforgivables.length === 3 &&
   unforgivableWithNeville.length === 0 &&
   missingSpellAudio.length === 0
 ) {
-  pass("All 205 Neville + 208 Voldemort spell MP3s verified on disk (3 Unforgivables strictly Voldemort-only)");
+  pass("All 172 Neville + 175 Voldemort spoken incantation MP3s verified on disk (3 Unforgivables strictly Voldemort-only)");
 } else {
   fail(
     `Spell audio issue: total=${spells.length}, neville=${nevilleSpells.length}, voldemort=${voldemortSpells.length}, ` +
@@ -154,12 +163,17 @@ if (hasDoogFiles && hasWhispers && !hasBase64InCollab) {
   fail("Poorva's featured items check failed in js/collab.js");
 }
 
-// 7. No leftover huge base64 blobs in index.html
+// 7. No leftover huge base64 blobs in index.html or book-01..08-readalong.html
 const leftoverB64 = (indexHtml.match(/data:(?:audio|image\/jpeg);base64,/gi) || []).length;
-if (leftoverB64 === 0) {
-  pass(`index.html slimmed cleanly (${fs.statSync(path.join(ROOT, "index.html")).size.toLocaleString()} bytes, 0 embedded MP3/JPEG base64 blobs)`);
+const bloatedBooks = [];
+for (let n = 1; n <= 8; n++) {
+  const rel = `book-0${n}-readalong.html`;
+  if (!exists(rel) || fs.statSync(path.join(ROOT, rel)).size > 250_000) bloatedBooks.push(rel);
+}
+if (leftoverB64 === 0 && bloatedBooks.length === 0) {
+  pass(`index.html (${fs.statSync(path.join(ROOT, "index.html")).size.toLocaleString()} bytes) and all 8 read-along HTML files cleanly modularized`);
 } else {
-  fail(`index.html still contains ${leftoverB64} embedded MP3/JPEG base64 blobs`);
+  fail(`Leftover base64 blobs: index=${leftoverB64}, bloatedBooks=${bloatedBooks.join(", ")}`);
 }
 
 for (const c of checks) console.log(c);

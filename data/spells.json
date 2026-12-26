@@ -427,13 +427,6 @@
     "u": 0
   },
   {
-    "name": "Pack",
-    "effect": "Neatly folds and flies your belongings into a suitcase.",
-    "n": "audio/spells/neville/pack.mp3",
-    "v": "audio/spells/voldemort/pack.mp3",
-    "u": 0
-  },
-  {
     "name": "Specialis Revelio",
     "effect": "Reveals hidden enchantments or dark jinxes on objects.",
     "n": "audio/spells/neville/specialis-revelio.mp3",
@@ -445,13 +438,6 @@
     "effect": "Detects whether any other person is hiding nearby.",
     "n": "audio/spells/neville/homenum-revelio.mp3",
     "v": "audio/spells/voldemort/homenum-revelio.mp3",
-    "u": 0
-  },
-  {
-    "name": "Point Me",
-    "effect": "Turns your wand into a compass pointing true north.",
-    "n": "audio/spells/neville/point-me.mp3",
-    "v": "audio/spells/voldemort/point-me.mp3",
     "u": 0
   },
   {
@@ -536,13 +522,6 @@
     "effect": "Helps conceal a campsite from prying eyes.",
     "n": "audio/spells/neville/cave-inimicum.mp3",
     "v": "audio/spells/voldemort/cave-inimicum.mp3",
-    "u": 0
-  },
-  {
-    "name": "Disillusionment",
-    "effect": "Blends the target invisibly into the surrounding background.",
-    "n": "audio/spells/neville/disillusionment.mp3",
-    "v": "audio/spells/voldemort/disillusionment.mp3",
     "u": 0
   },
   {
@@ -1071,13 +1050,6 @@
     "u": 0
   },
   {
-    "name": "Fiendfyre",
-    "effect": "A roaring, perilous wall of cursed magical fire.",
-    "n": "audio/spells/neville/fiendfyre.mp3",
-    "v": "audio/spells/voldemort/fiendfyre.mp3",
-    "u": 0
-  },
-  {
     "name": "Homorphus",
     "effect": "A legendary charm said to restore shape-shifters.",
     "n": "audio/spells/neville/homorphus.mp3",
@@ -1246,213 +1218,10 @@
     "u": 0
   },
   {
-    "name": "Up",
-    "effect": "Calls a stubborn broomstick leaping right into your hand.",
-    "n": "audio/spells/neville/up.mp3",
-    "v": "audio/spells/voldemort/up.mp3",
-    "u": 0
-  },
-  {
-    "name": "Eat Slugs",
-    "effect": "Ron's famously backfiring slug-vomiting charm call.",
-    "n": "audio/spells/neville/eat-slugs.mp3",
-    "v": "audio/spells/voldemort/eat-slugs.mp3",
-    "u": 0
-  },
-  {
     "name": "Metelojinx",
     "effect": "Conjures roaring rainclouds and stormy weather indoors.",
     "n": "audio/spells/neville/metelojinx.mp3",
     "v": "audio/spells/voldemort/metelojinx.mp3",
-    "u": 0
-  },
-  {
-    "name": "Obliteration Charm",
-    "effect": "Wipes away footprints and tracks left behind in snow or mud.",
-    "n": "audio/spells/neville/obliteration-charm.mp3",
-    "v": "audio/spells/voldemort/obliteration-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Bat-Bogey Hex",
-    "effect": "Ginny's signature hex that sends mischievous flying bogies darting out.",
-    "n": "audio/spells/neville/bat-bogey-hex.mp3",
-    "v": "audio/spells/voldemort/bat-bogey-hex.mp3",
-    "u": 0
-  },
-  {
-    "name": "Babbling Curse",
-    "effect": "Makes the target spout hilarious nonsense words non-stop.",
-    "n": "audio/spells/neville/babbling-curse.mp3",
-    "v": "audio/spells/voldemort/babbling-curse.mp3",
-    "u": 0
-  },
-  {
-    "name": "Bedazzling Hex",
-    "effect": "Conceals an object or cloak so light slips right past it.",
-    "n": "audio/spells/neville/bedazzling-hex.mp3",
-    "v": "audio/spells/voldemort/bedazzling-hex.mp3",
-    "u": 0
-  },
-  {
-    "name": "Bluebell Flames",
-    "effect": "Conjures bright waterproof blue flames that safely fit in a jar.",
-    "n": "audio/spells/neville/bluebell-flames.mp3",
-    "v": "audio/spells/voldemort/bluebell-flames.mp3",
-    "u": 0
-  },
-  {
-    "name": "Bubble-Head Charm",
-    "effect": "Wraps a breathing bubble around your head for underwater diving.",
-    "n": "audio/spells/neville/bubble-head-charm.mp3",
-    "v": "audio/spells/voldemort/bubble-head-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Caterwauling Charm",
-    "effect": "Sets off a loud wailing alarm whenever an intruder crosses.",
-    "n": "audio/spells/neville/caterwauling-charm.mp3",
-    "v": "audio/spells/voldemort/caterwauling-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Cheering Charm",
-    "effect": "Lifts someone's spirits instantly into joyful laughter.",
-    "n": "audio/spells/neville/cheering-charm.mp3",
-    "v": "audio/spells/voldemort/cheering-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Cushioning Charm",
-    "effect": "Adds a soft invisible pillow so landings stay bouncy and safe.",
-    "n": "audio/spells/neville/cushioning-charm.mp3",
-    "v": "audio/spells/voldemort/cushioning-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Drought Charm",
-    "effect": "Rapidly dries up puddles, pools, and flooded dungeons.",
-    "n": "audio/spells/neville/drought-charm.mp3",
-    "v": "audio/spells/voldemort/drought-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Flame-Freezing Charm",
-    "effect": "Turns crackling fire cool and ticklish instead of hot.",
-    "n": "audio/spells/neville/flame-freezing-charm.mp3",
-    "v": "audio/spells/voldemort/flame-freezing-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Fidelius Charm",
-    "effect": "Tucks a secret safely inside a single Secret-Keeper's heart.",
-    "n": "audio/spells/neville/fidelius-charm.mp3",
-    "v": "audio/spells/voldemort/fidelius-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Gubraithian Fire",
-    "effect": "Conjures an eternal flame that burns forever without fuel.",
-    "n": "audio/spells/neville/gubraithian-fire.mp3",
-    "v": "audio/spells/voldemort/gubraithian-fire.mp3",
-    "u": 0
-  },
-  {
-    "name": "Hurling Hex",
-    "effect": "Makes an enchanted broomstick buck wildly mid-flight.",
-    "n": "audio/spells/neville/hurling-hex.mp3",
-    "v": "audio/spells/voldemort/hurling-hex.mp3",
-    "u": 0
-  },
-  {
-    "name": "Imperturbable Charm",
-    "effect": "Seals a door against eavesdroppers and flying Extendable Ears.",
-    "n": "audio/spells/neville/imperturbable-charm.mp3",
-    "v": "audio/spells/voldemort/imperturbable-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Jelly-Brain Jinx",
-    "effect": "Muddles a rival's focus so tricky puzzles seem impossible.",
-    "n": "audio/spells/neville/jelly-brain-jinx.mp3",
-    "v": "audio/spells/voldemort/jelly-brain-jinx.mp3",
-    "u": 0
-  },
-  {
-    "name": "Jelly-Fingers Curse",
-    "effect": "Turns fingers wobbly like rubber so wands slip away.",
-    "n": "audio/spells/neville/jelly-fingers-curse.mp3",
-    "v": "audio/spells/voldemort/jelly-fingers-curse.mp3",
-    "u": 0
-  },
-  {
-    "name": "Jelly-Legs Jinx",
-    "effect": "Makes someone's knees wobble and buckle like jelly.",
-    "n": "audio/spells/neville/jelly-legs-jinx.mp3",
-    "v": "audio/spells/voldemort/jelly-legs-jinx.mp3",
-    "u": 0
-  },
-  {
-    "name": "Notice-Me-Not Charm",
-    "effect": "Makes Muggles glide right past without spotting magic.",
-    "n": "audio/spells/neville/notice-me-not-charm.mp3",
-    "v": "audio/spells/voldemort/notice-me-not-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Stinging Jinx",
-    "effect": "Leaves a puffy swollen sting to disguise a wizard's face.",
-    "n": "audio/spells/neville/stinging-jinx.mp3",
-    "v": "audio/spells/voldemort/stinging-jinx.mp3",
-    "u": 0
-  },
-  {
-    "name": "Switching Spell",
-    "effect": "Swaps two objects or features cleanly between places.",
-    "n": "audio/spells/neville/switching-spell.mp3",
-    "v": "audio/spells/voldemort/switching-spell.mp3",
-    "u": 0
-  },
-  {
-    "name": "Trip Jinx",
-    "effect": "Sends a fleeing foe tumbling flat over their own feet.",
-    "n": "audio/spells/neville/trip-jinx.mp3",
-    "v": "audio/spells/voldemort/trip-jinx.mp3",
-    "u": 0
-  },
-  {
-    "name": "Unbreakable Vow",
-    "effect": "Seals a solemn magical promise with glowing ribbons of fire.",
-    "n": "audio/spells/neville/unbreakable-vow.mp3",
-    "v": "audio/spells/voldemort/unbreakable-vow.mp3",
-    "u": 0
-  },
-  {
-    "name": "Homorphus Charm",
-    "effect": "A famed charm rumored to restore werewolves back to human form.",
-    "n": "audio/spells/neville/homorphus-charm.mp3",
-    "v": "audio/spells/voldemort/homorphus-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Disarming Charm",
-    "effect": "Sends a rival's wand spinning cleanly out of their hand.",
-    "n": "audio/spells/neville/disarming-charm.mp3",
-    "v": "audio/spells/voldemort/disarming-charm.mp3",
-    "u": 0
-  },
-  {
-    "name": "Stealth Sensoring Spell",
-    "effect": "Alerts the caster whenever someone sneaks across a doorway.",
-    "n": "audio/spells/neville/stealth-sensoring-spell.mp3",
-    "v": "audio/spells/voldemort/stealth-sensoring-spell.mp3",
-    "u": 0
-  },
-  {
-    "name": "Apparition",
-    "effect": "Vanishes in a sharp crack and reappears miles away in a blink.",
-    "n": "audio/spells/neville/apparition.mp3",
-    "v": "audio/spells/voldemort/apparition.mp3",
     "u": 0
   }
 ]

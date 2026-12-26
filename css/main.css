@@ -2664,3 +2664,428 @@
       background: transparent;
     }
   }
+
+  /* ============================================================================
+     Hero Typography, Arcane Atmosphere & iPhone / iPad Layout Polish
+     ============================================================================ */
+  h1 {
+    font-family: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif !important;
+    letter-spacing: 0.4px !important;
+  }
+
+  .cabinet-stage {
+    box-shadow:
+      0 18px 46px rgba(0, 0, 0, 0.72),
+      0 0 36px rgba(72, 229, 247, 0.14),
+      0 0 58px rgba(168, 85, 247, 0.10) !important;
+  }
+
+  /* Balanced full-width Soundtrack & Clips rows across Desktop, iPad, and iPhone */
+  .nap-pills-row--ambient {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .nap-pills-row--ambient .m-seg {
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .nap-pills-row--clips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .nap-pills-row--clips .dog-btn {
+    flex: 0 0 auto;
+  }
+  .nap-pills-row--clips .m-seg.m-link {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* iPad Portrait & Landscape (700px - 1180px): balanced audio rows & readable spell effect */
+  @media (min-width: 700px) and (max-width: 1180px) {
+    .nap-subrow { gap: 10px; }
+    .nap-sublabel { min-width: 114px; }
+    .nap-pills-row--ambient,
+    .nap-pills-row--clips { gap: 8px; }
+    .nap-card--spells .spell-effect {
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+  }
+
+  /* iPhone (<= 560px): stack subrow labels above full-width single-row pill strips (zero orphan wraps, zero dead voids) */
+  @media (max-width: 560px) {
+    .nap-card--audio { padding: 13px 8px 8px !important; }
+    .music-group.nap-music-stack { gap: 7px !important; }
+    .nap-subrow {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+    .nap-sublabel {
+      min-width: 0 !important;
+      width: 100%;
+      font-size: 9px !important;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #8fa6d4;
+    }
+    .nap-pills-row--ambient {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .nap-pills-row--ambient .m-seg {
+      font-size: 9.6px !important;
+      padding: 4px 3px !important;
+      min-height: 31px !important;
+      gap: 2.5px;
+    }
+    .nap-pills-row--clips {
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .nap-pills-row--clips .dog-btn {
+      min-width: 36px !important;
+      padding: 4px 6px !important;
+      min-height: 31px !important;
+    }
+    .nap-pills-row--clips .m-seg.m-link {
+      flex: 1 1 auto;
+      font-size: 9.6px !important;
+      padding: 4px 6px !important;
+      min-height: 31px !important;
+    }
+    .nap-pills-row--clips #freeCakeLink { flex: 0.65 1 auto; }
+    .nap-pills-row--clips #customerLink { flex: 1.35 1 auto; }
+    .spell-head-row {
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .spell-voice-toggle {
+      padding: 2px;
+      gap: 1px;
+    }
+    .spell-voice-toggle .sv-btn {
+      font-size: 9.2px;
+      padding: 3px 6.5px;
+      min-height: 26px;
+      gap: 3px;
+    }
+    .spell-head-tools {
+      margin-left: auto;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .spell-tool-btn {
+      font-size: 9.2px;
+      padding: 3px 6.5px;
+      min-height: 26px;
+      gap: 3px;
+    }
+    .spell-voice-note {
+      width: 100%;
+      font-size: 9.5px;
+      white-space: normal;
+    }
+  }
+
+  /* ---- Spell-Cast Full-Stage Particle Canvas ---- */
+  .spell-fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 95;
+  }
+
+  /* ---- Spell Remixer Tool Pills (Grimoire & Wand Duel) ---- */
+  .spell-head-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .spell-tool-btn {
+    appearance: none;
+    cursor: pointer;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(168, 85, 247, 0.52);
+    background: linear-gradient(135deg, rgba(44, 22, 82, 0.85), rgba(14, 34, 62, 0.90));
+    color: #e9d5ff;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, border-color 0.15s ease, filter 0.15s ease;
+  }
+  .spell-tool-btn--duel {
+    border-color: rgba(255, 209, 102, 0.58);
+    background: linear-gradient(135deg, rgba(120, 62, 14, 0.72), rgba(58, 24, 92, 0.86));
+    color: #fff3c4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spell-tool-btn:hover { filter: brightness(1.16); transform: translateY(-1px); }
+  }
+  .spell-tool-btn:active { transform: scale(0.95); }
+
+  /* ---- Explorer Passport Pill inside Quests ---- */
+  .passport-pill {
+    appearance: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 6px 10px;
+    border: 1px solid rgba(72, 229, 247, 0.44);
+    background: linear-gradient(135deg, rgba(16, 40, 68, 0.84), rgba(26, 20, 56, 0.88));
+    color: #d8f8ff;
+    font-size: 10.8px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .passport-pill.complete {
+    border-color: #ffd166;
+    color: #fff6d6;
+    box-shadow: 0 0 14px rgba(255, 209, 102, 0.35);
+  }
+  .passport-pill:active { transform: scale(0.96); }
+
+  /* ---- Collectible Spellbook Grimoire Modal ---- */
+  .grimoire-modal { width: min(760px, 100%); max-height: 86dvh; display: flex; flex-direction: column; }
+  .grim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0 12px;
+  }
+  .grim-search {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(72, 229, 247, 0.38);
+    background: rgba(8, 12, 28, 0.86);
+    color: #f6efe4;
+    font-size: 13px;
+  }
+  .grim-filters { display: flex; gap: 5px; flex-wrap: wrap; }
+  .grim-fbtn {
+    appearance: none;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 210, 0.35);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5f5;
+    font-size: 11px;
+    font-weight: 700;
+    touch-action: manipulation;
+  }
+  .grim-fbtn.active {
+    border-color: #48e5f7;
+    background: rgba(72, 229, 247, 0.22);
+    color: #ffffff;
+  }
+  .grim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 4px;
+    max-height: 56dvh;
+  }
+  .grim-card {
+    padding: 10px 11px;
+    border-radius: 11px;
+    border: 1px solid rgba(72, 229, 247, 0.28);
+    background: rgba(10, 15, 36, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .grim-card.is-locked { opacity: 0.56; border-style: dashed; border-color: rgba(148, 163, 210, 0.28); }
+  .grim-card.is-unf { border-color: rgba(52, 211, 153, 0.55); background: rgba(6, 46, 36, 0.45); }
+  .grim-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .grim-name { font-size: 13px; font-weight: 800; color: #ffe49e; }
+  .grim-card.is-locked .grim-name { color: #8c9bbd; }
+  .grim-effect { font-size: 11.2px; line-height: 1.38; color: #c7d5f2; flex: 1 1 auto; }
+  .grim-cast-btn {
+    align-self: flex-start;
+    margin-top: 2px;
+    appearance: none;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(72, 229, 247, 0.50);
+    background: rgba(14, 38, 66, 0.88);
+    color: #ccf8ff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .grim-empty { grid-column: 1 / -1; text-align: center; padding: 24px 12px; color: #9db0d8; font-size: 13px; }
+
+  /* ---- Wand Duel Arcade Mini-Game Modal ---- */
+  .duel-modal { width: min(620px, 100%); }
+  .duel-hud {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 8px;
+  }
+  .duel-stat {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(8, 14, 32, 0.86);
+    border: 1px solid rgba(72, 229, 247, 0.28);
+    text-align: center;
+  }
+  .duel-stat-lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.8px; color: #93a6ce; font-weight: 800; }
+  .duel-stat-val { font-size: 18px; font-weight: 900; color: #ffe49e; margin-top: 2px; }
+  .duel-timer-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .duel-timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #48e5f7, #a855f7, #ffd166);
+    transition: width 0.12s linear;
+  }
+  .modal-bg.is-voldemort .duel-timer-fill {
+    background: linear-gradient(90deg, #059669, #34d399, #a7f3d0);
+  }
+  .duel-prompt { font-size: 14px; font-weight: 800; color: #f6efe4; margin-bottom: 10px; text-align: center; }
+  .duel-ctrl-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .duel-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 560px) { .duel-choices { grid-template-columns: 1fr; } }
+  .duel-choice {
+    appearance: none;
+    cursor: pointer;
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 210, 0.34);
+    background: rgba(14, 22, 48, 0.88);
+    color: #e2ebff;
+    font-size: 12.5px;
+    line-height: 1.38;
+    font-weight: 600;
+    touch-action: manipulation;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .duel-choice:not(:disabled):active { transform: scale(0.98); }
+  .duel-choice.correct { border-color: #34d399; background: rgba(16, 185, 129, 0.25); color: #ecfdf5; }
+  .duel-choice.wrong { border-color: #f87171; background: rgba(239, 68, 68, 0.22); color: #fee2e2; }
+  .duel-feedback { min-height: 22px; margin-top: 10px; text-align: center; font-size: 13px; font-weight: 800; color: #b7c4e4; }
+  .duel-feedback.is-good { color: #6ee7b7; }
+  .duel-feedback.is-miss { color: #fca5a5; }
+  .duel-lb {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 210, 0.22);
+  }
+  .duel-lb-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.9px; color: #9beeff; font-weight: 800; margin-bottom: 6px; }
+  .duel-lb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .duel-lb-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 10px; border-radius: 8px;
+    background: rgba(8, 12, 28, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px; color: #d6e1ff;
+  }
+  .duel-lb-row.is-me { border-color: rgba(255, 209, 102, 0.55); color: #fff6dc; }
+  .duel-lb-rank { font-weight: 900; color: #ffd166; }
+  .duel-lb-score { font-weight: 800; color: #7ff4ff; }
+
+  /* ---- Collectible Explorer Passport Modal ---- */
+  .passport-modal { width: min(760px, 100%); max-height: 86dvh; display: flex; flex-direction: column; }
+  .passport-id-card {
+    margin: 10px 0 12px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1.5px solid rgba(255, 209, 102, 0.55);
+    background: linear-gradient(135deg, rgba(22, 32, 66, 0.92), rgba(38, 22, 68, 0.88));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .passport-id-name { font-size: 18px; font-weight: 900; color: #ffe49e; }
+  .passport-id-sub { font-size: 11px; color: #9beeff; font-weight: 700; letter-spacing: 0.4px; }
+  .passport-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pass-stat {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(8, 12, 28, 0.78);
+    border: 1px solid rgba(72, 229, 247, 0.34);
+    font-size: 11px;
+    color: #dbe7ff;
+  }
+  .pass-stat strong { color: #ffd166; }
+  .passport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 4px;
+    max-height: 52dvh;
+  }
+  .pass-sticker {
+    padding: 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(72, 229, 247, 0.35);
+    background: rgba(12, 18, 42, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+  .pass-sticker.locked {
+    opacity: 0.58;
+    border-style: dashed;
+    border-color: rgba(148, 163, 210, 0.28);
+    background: rgba(8, 10, 24, 0.75);
+  }
+  .pass-icon { font-size: 24px; line-height: 1.1; }
+  .pass-name { font-size: 12px; font-weight: 800; color: #ffe49e; }
+  .pass-sticker.locked .pass-name { color: #8c9bbd; }
+  .pass-role { font-size: 10px; line-height: 1.3; color: #b7c4e4; flex: 1 1 auto; }
+  .pass-hi-btn {
+    margin-top: 3px;
+    appearance: none;
+    cursor: pointer;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    background: rgba(58, 24, 92, 0.75);
+    color: #f3e8ff;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
