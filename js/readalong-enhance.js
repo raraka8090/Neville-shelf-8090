@@ -4,7 +4,7 @@
   const STORAGE_KEY = "nevilleShelfStateV3";
   const PREFS_KEY = "nevilleReadalongPrefsV1";
   const BOOK_TOTALS = { 1: 81, 2: 54, 3: 58, 4: 50, 5: 54, 6: 52, 7: 56, 8: 56 };
-  const SPEEDS = [0.85, 1, 1.15];
+  const SPEEDS = [0.85, 1, 1.15, 1.3];
   const SLEEP_MODES = [0, 5, 10, 15];
 
   const mBook = location.pathname.match(/book-0?(\d+)-readalong\.html/i);
@@ -335,11 +335,11 @@
     if (ev.key === "Escape" && scrubPop.classList.contains("open")) scrubPop.classList.remove("open");
   });
 
-  // 2. Narration Playback Speed Pill (0.85x / 1x / 1.15x, persisted across Books 1-8)
+  // 2. Narration Playback Speed Pill (0.85x / 1x / 1.15x / 1.3x, persisted across Books 1-8)
   const speedBtn = document.createElement("button");
   speedBtn.type = "button";
   speedBtn.className = "ra-fab-pill";
-  speedBtn.title = "Narration Speed (0.85x / 1x / 1.15x)";
+  speedBtn.title = "Narration Speed (0.85x / 1x / 1.15x / 1.3x)";
   bar.appendChild(speedBtn);
 
   function applySpeed(rate, quiet) {
