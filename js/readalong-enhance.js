@@ -33,18 +33,34 @@
   // Inject compact floating toolbar + scrubber popover styles
   const style = document.createElement("style");
   style.textContent = `
+    html, body { height: 100% !important; }
+    body {
+      height: 100dvh !important;
+      box-sizing: border-box !important;
+      padding-bottom: calc(42px + env(safe-area-inset-bottom)) !important;
+    }
+    .app, #app, #appRoot {
+      height: 100% !important;
+      max-height: 100% !important;
+      min-height: 0 !important;
+    }
     .ra-fab-bar {
       position: fixed;
-      bottom: max(10px, env(safe-area-inset-bottom));
-      right: max(10px, env(safe-area-inset-right));
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 9999;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 5px;
-      max-width: calc(100vw - 20px);
-      pointer-events: none;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      padding: 5px 10px max(6px, env(safe-area-inset-bottom));
+      background: rgba(7, 11, 24, 0.94);
+      border-top: 1px solid rgba(72, 229, 247, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: auto;
     }
     .ra-fab-pill {
       pointer-events: auto;
@@ -87,8 +103,8 @@
     }
     .ra-scrub-pop {
       position: fixed;
-      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 44px);
-      right: max(10px, env(safe-area-inset-right));
+      bottom: calc(46px + env(safe-area-inset-bottom));
+      right: 10px;
       z-index: 10000;
       width: min(330px, calc(100vw - 20px));
       padding: 10px 12px;
@@ -140,7 +156,7 @@
     }
     .ra-toast {
       position: fixed;
-      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 48px);
+      bottom: calc(50px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(10px);
       z-index: 10001;
@@ -161,6 +177,32 @@
       text-overflow: ellipsis;
     }
     .ra-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 640px) {
+      header.topbar {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        padding: 6px 8px !important;
+        gap: 5px !important;
+      }
+      header.topbar .tb-left,
+      header.topbar .tb-right,
+      header.topbar .tb-group,
+      header.topbar .toggles,
+      header.topbar .top-actions {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      header.topbar .tb-left { flex: 1 1 100% !important; }
+      header.topbar .tb-right { flex: 1 1 100% !important; justify-content: flex-start !important; }
+      header.topbar .btn,
+      header.topbar button,
+      header.topbar a {
+        padding: 4px 7px !important;
+        font-size: 10.5px !important;
+      }
+    }
     @media (max-width: 560px) {
       .ra-fab-pill { font-size: 10px; padding: 4px 7.5px; }
     }

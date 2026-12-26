@@ -2472,7 +2472,7 @@
     .nap-card--reading .seg-btn { font-size: 9.2px !important; padding: 4px 2px 3px !important; min-height: 46px !important; border-radius: 10px !important; gap: 2px; }
     .nap-card--reading .reader-avatar { width: 28px; height: 28px; border-width: 1.5px; }
     .nap-modes-row { gap: 4px; }
-    .nap-modes-row .pill-btn { font-size: 9.8px !important; padding: 0 5px !important; min-height: 36px !important; gap: 3px !important; }
+    .nap-modes-row .pill-btn { font-size: 9.8px !important; padding: 0 8px !important; min-height: 36px !important; gap: 3px !important; }
     .nap-sublabel { min-width: 78px; font-size: 9.5px; }
     .nap-music-stack .m-seg { font-size: 9.8px !important; padding: 3px 7px !important; min-height: 30px !important; }
     .nap-progress-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 9px; }
